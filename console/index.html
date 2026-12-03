@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rêves lucides · operator console</title>
+<style>
+:root{--bg:#111;--fg:#eee;--dim:#888;--acc:#e8b04a;--bad:#e5484d;--ok:#46a758;--line:#2a2a2a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,sans-serif}
+header{display:flex;gap:1rem;align-items:baseline;padding:.6rem 1rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+h1{font-size:1rem;margin:0;font-weight:600}
+#clock{font:700 1.6rem ui-monospace,monospace}
+#drift{font:600 1rem ui-monospace,monospace}
+main{display:grid;grid-template-columns:1.2fr 1fr;gap:1rem;padding:1rem}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+ol{list-style:none;margin:0;padding:0}
+li.cue{display:grid;grid-template-columns:4.2rem 1fr auto;gap:.5rem;padding:.5rem .6rem;border:1px solid var(--line);border-radius:6px;margin-bottom:.35rem}
+li.cue.done{opacity:.4}
+li.cue.now{border-color:var(--acc);background:#1d1a12}
+li.cue.next{border-style:dashed}
+.t{font:600 .95rem ui-monospace,monospace;color:var(--acc)}
+.cut{color:var(--bad);font-weight:700}
+.note{color:var(--dim);font-size:.85rem}
+button,label.btn{background:#222;color:var(--fg);border:1px solid #444;border-radius:6px;padding:.5rem .8rem;font:inherit;cursor:pointer}
+button:hover,label.btn:hover{border-color:var(--acc)}
+button.go{background:var(--acc);color:#000;font-weight:700;font-size:1.2rem;padding:.9rem 1.2rem}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}
+h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:1rem 0 .3rem}
+.slot{display:flex;justify-content:space-between;gap:.5rem;font-size:.9rem;padding:.25rem 0;border-bottom:1px solid var(--line)}
+.slot span.st{color:var(--dim)} .slot span.st.ok{color:var(--ok)}
+kbd{background:#222;border:1px solid #444;border-radius:4px;padding:0 .3rem;font:.8rem ui-monospace,monospace}
+#warn{color:var(--bad);font-weight:700;min-height:1.4em}
+#stage{position:fixed;inset:0;background:#000;display:none;z-index:10;align-items:center;justify-content:center}
+#stage.on{display:flex}
+#stage video{max-width:100%;max-height:100%}
+#overlay{position:absolute;left:50%;top:12%;transform:translateX(-50%);background:#f4f4f4;color:#111;border-radius:18px;padding:1rem 1.4rem;min-width:min(22rem,80vw);font:1.3rem system-ui;display:none;box-shadow:0 8px 40px #000a}
+#overlay.on{display:block}
+#overlay small{display:block;color:#666;font-size:.8rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Rêves lucides · operator console (far laptop)</h1>
+  <span id="clock">--:--:--</span>
+  <span id="drift"></span>
+  <span id="warn"></span>
+</header>
+<main>
+<section>
+  <div class="row">
+    <button class="go" id="go">GO <kbd>Space</kbd></button>
+    <button id="back">Back <kbd>←</kbd></button>
+    <button id="start">Start show clock</button>
+    <button id="rehearse">Rehearsal: start now</button>
+  </div>
+  <ol id="cues"></ol>
+  <p class="note">Offline. No network, no accounts, no data kept except local settings. Laptops stay in step by human cue: press GO when the stage cue happens.</p>
+</section>
+<section>
+  <h2>Screen</h2>
+  <div class="row">
+    <button id="black">Black <kbd>B</kbd></button>
+    <button id="full">Fullscreen <kbd>F</kbd></button>
+  </div>
+  <div class="row">
+    <button id="vib">Vibration + notification <kbd>V</kbd></button>
+    <button id="call">Incoming call <kbd>C</kbd></button>
+    <button id="clearov">Clear overlay <kbd>X</kbd></button>
+  </div>
+  <h2>Sound</h2>
+  <div class="row">
+    <button id="amb">Ambient on/off <kbd>A</kbd></button>
+    <button id="ambdown">Fade out <kbd>D</kbd></button>
+  </div>
+  <h2>Media (choose files from this laptop)</h2>
+  <div id="slots"></div>
+  <h2>Settings</h2>
+  <div class="row">
+    <label>Notification text <input id="notifText" value="Nouveau message"></label>
+    <label>Caller <input id="callerText" value="Numéro masqué"></label>
+  </div>
+  <p class="note">Planned cut marks (red) and drift show how far the live show is from the run of show.</p>
+</section>
+</main>
+<div id="stage"><video id="vid" playsinline></video><div id="overlay"></div></div>
+<audio id="amb-a" loop></audio><audio id="vib-a"></audio>
+<script>
+"use strict";
+// Run of show, minutes from the start (20:30). Update here if the doc changes.
+const START_H=20, START_M=30;
+const CUES=[
+ {id:"prologue", at:0,   dur:10, name:"Prologue, bedtime 1", note:"Sleeping bag, rant, falling asleep, the phone."},
+ {id:"film1",    at:10,  dur:11, name:"Film 1, Geek (10'14\")", note:"Cut off by the notification vibration; he stays asleep.", media:"film1", end:"vib"},
+ {id:"scene1",   at:21,  dur:25, name:"Scene 1, Fatou", note:"LeNoir asleep, voices « En jeu » via carry-on mic."},
+ {id:"bed2",     at:46,  dur:3,  name:"Bedtime 2", note:"No bike. Performers freeze, he turns over, street sounds.", cut:true, ambient:"on"},
+ {id:"film2",    at:49,  dur:11, name:"Film 2, Painter and Cleaner (10'34\")", note:"Cut off by an official phone call.", media:"film2", end:"call", ambient:"off"},
+ {id:"bed3",     at:60,  dur:10, name:"Bedtime 3, ID control", note:"Jacket marked FBI."},
+ {id:"scene2",   at:70,  dur:25, name:"Scene 2", note:"Improvised from a drawn event card."},
+ {id:"bed4",     at:95,  dur:6,  name:"Bedtime 4, Dégage", note:"Cyclist jersey in Belgian colours.", cut:true},
+ {id:"chorus",   at:101, dur:6,  name:"Chorus", note:"Mantra: « Je rêve d'une santé sans-papiers… » grows, then decays to a breath."},
+ {id:"closing",  at:107, dur:5,  name:"Closing", note:"Cleanup, « +5 € », « Pause », dim, ignored vibration, black.", ambient:"on", end:"vibsilent"}
+];
+const SLOTS=[["film1","Film 1 (video)"],["film2","Film 2 (video)"],["ambient","Street sounds (audio)"],["vibration","Vibration (audio)"]];
+const $=s=>document.querySelector(s);
+const media={}; // slot -> object URL
+let t0=null, idx=-1, ambOn=false, ambTimer=null;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("rl_"+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("rl_"+k,JSON.stringify(v))}catch(e){}}};
+const pad=n=>String(n).padStart(2,"0");
+const fmt=ms=>{const s=Math.round(Math.abs(ms)/1000);return(ms<0?"-":"+")+pad(Math.floor(s/60))+":"+pad(s%60)};
+function plannedStart(){const d=new Date();d.setHours(START_H,START_M,0,0);return d.getTime()}
+
+function render(){
+  const ol=$("#cues");ol.innerHTML="";
+  CUES.forEach((c,i)=>{
+    const li=document.createElement("li");
+    li.className="cue"+(i<idx?" done":"")+(i===idx?" now":"")+(i===idx+1?" next":"");
+    const h=Math.floor((START_M+c.at)/60)+START_H,m=(START_M+c.at)%60;
+    li.innerHTML=`<span class="t">${pad(h)}:${pad(m)}</span><div><b>${c.name}</b>${c.cut?' <span class="cut">CUT MARK</span>':""}<div class="note">${c.note}</div></div><span class="note">${c.dur}'</span>`;
+    ol.appendChild(li);
+  });
+}
+function tick(){
+  const now=new Date();
+  $("#clock").textContent=pad(now.getHours())+":"+pad(now.getMinutes())+":"+pad(now.getSeconds());
+  if(t0!==null&&idx>=0&&idx<CUES.length){
+    const planned=t0+CUES[idx].at*60000;
+    const live=now.getTime()-planned; // time since this cue was planned to begin
+    const d=$("#drift");
+    d.textContent="drift "+fmt(driftAt);
+    d.style.color=Math.abs(driftAt)>120000?"var(--bad)":"var(--ok)";
+    const next=CUES[idx+1];
+    if(next){
+      const toNext=(t0+next.at*60000+driftAt)-now.getTime();
+      $("#warn").textContent=next.cut&&toNext<90000&&toNext>-5000?`CUT MARK in ${Math.max(0,Math.ceil(toNext/1000))} s`:"";
+    } else $("#warn").textContent="";
+  }
+}
+let driftAt=0;
+function go(){
+  if(t0===null){startClock(false)}
+  if(idx>=CUES.length-1)return;
+  idx++;
+  const c=CUES[idx];
+  driftAt=Date.now()-(t0+c.at*60000);
+  if(c.ambient==="on")ambient(true);
+  if(c.ambient==="off")ambient(false,true);
+  if(c.media)playFilm(c);
+  else{stopFilm();if(c.id==="bed2"||c.id==="closing"){}}
+  render();tick();store.set("idx",idx);
+}
+function back(){if(idx>-1){idx--;render();store.set("idx",idx)}}
+function startClock(rehearsal){
+  t0=rehearsal?Date.now():plannedStart();
+  idx=-1;driftAt=0;render();store.set("t0",t0);
+}
+function playFilm(c){
+  const url=media[c.media];
+  if(!url){$("#warn").textContent="No file chosen for "+c.media;return}
+  const v=$("#vid");$("#stage").classList.add("on");
+  v.src=url;v.currentTime=0;v.play();
+  v.onended=()=>{
+    if(c.end==="vib")vibration(true);
+    if(c.end==="call")call();
+  };
+}
+function stopFilm(){const v=$("#vid");v.pause();v.onended=null}
+function showStage(on){$("#stage").classList.toggle("on",on)}
+function black(){stopFilm();$("#vid").removeAttribute("src");$("#vid").load();overlay(null);showStage(true)}
+function overlay(html){const o=$("#overlay");if(html){o.innerHTML=html;o.classList.add("on")}else o.classList.remove("on")}
+function vibration(blackAfter){
+  const a=$("#vib-a");if(media.vibration){a.src=media.vibration;a.currentTime=0;a.play()}
+  overlay(`<small>MESSAGES</small>${esc($("#notifText").value)}`);
+  setTimeout(()=>{overlay(null);if(blackAfter){black()}},2500);
+}
+function call(){
+  const a=$("#vib-a");if(media.vibration){a.src=media.vibration;a.currentTime=0;a.play()}
+  overlay(`<small>Appel entrant</small>${esc($("#callerText").value)}`);
+  setTimeout(()=>{overlay(null);black()},3500);
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function ambient(on,fade){
+  const a=$("#amb-a");
+  if(on){if(!media.ambient)return;if(!a.src||a.dataset.s!==media.ambient){a.src=media.ambient;a.dataset.s=media.ambient}
+    clearInterval(ambTimer);a.volume=0;a.play();ambOn=true;
+    ambTimer=setInterval(()=>{a.volume=Math.min(1,a.volume+.05);if(a.volume>=1)clearInterval(ambTimer)},200);}
+  else{clearInterval(ambTimer);ambOn=false;
+    ambTimer=setInterval(()=>{a.volume=Math.max(0,a.volume-.05);if(a.volume<=0){a.pause();clearInterval(ambTimer)}},fade?150:300);}
+}
+function mountSlots(){
+  const box=$("#slots");
+  SLOTS.forEach(([k,label])=>{
+    const row=document.createElement("div");row.className="slot";
+    row.innerHTML=`<span>${label}</span><span class="st" id="st-${k}">none</span>`;
+    const inp=document.createElement("input");inp.type="file";inp.accept=k.startsWith("film")?"video/*":"audio/*";
+    inp.onchange=()=>{const f=inp.files[0];if(!f)return;if(media[k])URL.revokeObjectURL(media[k]);media[k]=URL.createObjectURL(f);
+      const s=$("#st-"+k);s.textContent=f.name;s.classList.add("ok")};
+    row.appendChild(inp);box.appendChild(row);
+  });
+}
+$("#go").onclick=go;$("#back").onclick=back;
+$("#start").onclick=()=>startClock(false);
+$("#rehearse").onclick=()=>startClock(true);
+$("#black").onclick=black;
+$("#full").onclick=()=>document.documentElement.requestFullscreen?.();
+$("#vib").onclick=()=>vibration(false);
+$("#call").onclick=call;
+$("#clearov").onclick=()=>overlay(null);
+$("#amb").onclick=()=>ambient(!ambOn);
+$("#ambdown").onclick=()=>ambient(false,true);
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  const k=e.key.toLowerCase();
+  if(e.key===" "){e.preventDefault();go()}
+  else if(e.key==="ArrowLeft")back();
+  else if(k==="b")black();
+  else if(k==="f")$("#full").click();
+  else if(k==="v")vibration(false);
+  else if(k==="c")call();
+  else if(k==="x")overlay(null);
+  else if(k==="a")ambient(!ambOn);
+  else if(k==="d")ambient(false,true);
+  else if(e.key==="Escape")showStage(false);
+});
+mountSlots();render();setInterval(tick,500);tick();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Rêves lucides · operator console
+
+SASP digital companion (one repo, two pages): `stage/` for the onstage laptop, `console/` for the far laptop.
+Offline operator console for the far laptop of *Rêves lucides d'une santé sans-papiers*
+(Kaaistudios, Brussels, 9 December 2026). One file, no dependencies, no network, no accounts.
+
+## Use
+1. Open `console/index.html` in a browser on the far laptop (the one feeding the far beamer).
+2. Choose the media files from the laptop: film 1, film 2, street sounds, vibration sound.
+3. Press **Start show clock** (planned 20:30) or **Rehearsal: start now**.
+4. Press **GO** (Space) each time the stage cue happens. The console plays the film, the
+   notification or call overlay at the end of each film, and the ambient sound.
+5. Red CUT MARK warnings appear 90 s before 21:16 and 22:05 (planned time plus live drift).
+
+Keys: Space GO · ← back · B black · F fullscreen · V vibration · C call · X clear overlay · A ambient · D fade out · Esc leave stage view.
+
+## Edit the run of show
+The cue list is the `CUES` array at the top of the script in `index.html`
+(minutes from 20:30, mirroring the working structure document).
+
+## Not built yet
+- Onstage laptop: ledger, drawn event-card and projection mode (the existing script page).
+- NL subtitles by the page (films carry EN and FR, burned in).
+- FR/EN/AR interface strings (NL later), shared by both pages.
+
+## Licences
+Code: EUPL 1.2 (see LICENSE.md). Texts and script content: CC BY-NC 4.0, as on the original script page.
+Origin: adapted from https://github.com/daqhris/daqhris.github.io/blob/master/MASP_Script_Simulation.html
