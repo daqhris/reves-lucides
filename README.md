@@ -1,6 +1,6 @@
 # Rêves lucides · operator console
 
-SASP digital companion (one repo, two pages): `stage/` for the onstage laptop, `console/` for the far laptop.
+Digital companion of the play *Rêves lucides d'une santé sans-papiers* (one repo, two pages): `stage/` for the onstage laptop, `console/` for the far laptop.
 Offline operator console for the far laptop of *Rêves lucides d'une santé sans-papiers*
 (Kaaistudios, Brussels, 9 December 2026). One file, no dependencies, no network, no accounts.
 

@@ -1,0 +1,13 @@
+# Show media stays on the laptops, never in the repo
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.mkv
+*.wav
+*.mp3
+*.aiff
+*.m4a
+*.ogg
+*.srt
+*.vtt
