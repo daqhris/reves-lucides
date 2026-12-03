@@ -18,8 +18,12 @@ Keys: Space GO · ← back · B black · F fullscreen · V vibration · C call �
 The cue list is the `CUES` array at the top of the script in `index.html`
 (minutes from 20:30, mirroring the working structure document).
 
+## Onstage laptop (stage/index.html)
+Generated from the original script page by `python3 tools/build_stage.py SOURCE.html stage/index.html`
+(scene 1 Fatou, role cards, event cards, shared ledger with a « +5 € » closing-line button, projection mode with key P; FR/EN/AR).
+Fonts load from Google Fonts when online and fall back to system fonts offline.
+
 ## Not built yet
-- Onstage laptop: ledger, drawn event-card and projection mode (the existing script page).
 - NL subtitles by the page (films carry EN and FR, burned in).
 - FR/EN/AR interface strings (NL later), shared by both pages.
 

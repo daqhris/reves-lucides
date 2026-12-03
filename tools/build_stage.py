@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Build stage/index.html (onstage laptop) from the original script page.
+
+Source: https://github.com/daqhris/daqhris.github.io/blob/master/MASP_Script_Simulation.html
+Keeps only what the 9 December piece needs: scene 1 (Fatou), role cards, event cards,
+shared ledger (with the closing « +5 € » line) and projection mode. FR/EN/AR strings kept.
+Usage: python3 tools/build_stage.py SOURCE.html stage/index.html
+"""
+import json, re, sys
+from bs4 import BeautifulSoup
+
+src, out = sys.argv[1], sys.argv[2]
+html = open(src, encoding="utf-8").read()
+
+# 1. i18n dictionary (a JSON literal on one line) -> pulled out, pruned later
+m = re.search(r"const I18N = (\{.*\});\n", html)
+raw = m.group(1).replace("{ en: {", '{"en": {', 1).replace("}, ar: {", '}, "ar": {', 1)
+i18n = json.loads(raw)
+html = html.replace(m.group(0), "const I18N = __I18N__;\n")
+
+s = BeautifulSoup(html, "lxml")
+
+# 2. drop the name-change banner and its script
+s.find(id="notice").decompose()
+for sc in s.find_all("script"):
+    if sc.string and "--notice-h" in sc.string and "getElementById('notice')" in sc.string:
+        sc.decompose()
+
+# 3. sections: keep scenes (Fatou only), personnages, evenements, charte (ledger part)
+for sid in ["atelier", "decor", "deroulement", "cloture", "propositions"]:
+    s.find(id=sid).decompose()
+for d in s.find_all("details", class_="sim1"):
+    d.decompose()
+for sid in ["personnages", "scenes", "evenements", "charte"]:
+    sec = s.find(id=sid)
+    for c in sec.find_all(["div", "p"], class_=["intro-box", "amend-box"], recursive=False):
+        c.decompose()
+scenes = s.find(id="scenes")
+sc_list = scenes.find_all("div", class_="scene", recursive=False)
+for i, sc in enumerate(sc_list):
+    if i != 1:
+        sc.decompose()
+for b in scenes.find_all("div", class_="card-break", recursive=False):
+    b.decompose()
+scenes.find("h2").string = "Scène 1"
+scenes.find("h2")["data-i18n"] = "st_scene1"
+charte = s.find(id="charte")
+seen_h3 = 0
+for c in list(charte.find_all(recursive=False)):
+    if c.name == "h3":
+        seen_h3 += 1
+    if seen_h3 >= 2:  # drop "la charte en un coup d'oeil"
+        c.decompose()
+
+# 4. navigation: four tabs, scenes first
+nav = s.find(id="nav")
+keep = {"scenes": "Scène 1", "personnages": None, "evenements": None, "charte": None}
+btns = {b["data-target"]: b for b in nav.find_all("button")}
+for t, b in btns.items():
+    if t not in keep:
+        b.decompose()
+order = ["scenes", "personnages", "evenements", "charte"]
+for t in order:
+    nav.append(btns[t].extract())
+for t, b in btns.items():
+    if t in keep:
+        on = t == "scenes"
+        b["class"] = ["nav-btn"] + (["active"] if on else [])
+        b["aria-selected"] = "true" if on else "false"
+btns["scenes"]["data-i18n"] = "st_scene1"
+btns["scenes"].string = "Scène 1"
+for sec in s.find_all("section", class_="section"):
+    sec["class"] = ["section"] + (["active"] if sec["id"] == "scenes" else [])
+# order sections like the tabs
+body_secs = {sec["id"]: sec for sec in s.find_all("section", class_="section")}
+anchor = body_secs["scenes"]
+for t in ["personnages", "evenements", "charte"]:
+    anchor.insert_after(body_secs[t].extract())
+    anchor = body_secs[t]
+
+# 5. header + toolbar (sim1 buttons are hidden, not removed: the script still points at them)
+s.find("span", class_="header-tag").string = "Compagnon numérique · pièce du 9 décembre 2026"
+s.find("span", class_="header-tag")["data-i18n"] = "hdr1"
+h1 = s.find("h1"); h1.clear(); h1["data-i18n"] = "hdr2"
+h1.append(BeautifulSoup("Rêves lucides<br/>d'une santé sans-papiers", "lxml").body.contents[0] if False else "Rêves lucides")
+h1.append(s.new_tag("br")); h1.append("d'une santé sans-papiers")
+hp = s.find("header").find("p")
+hp.clear(); hp["data-i18n"] = "hdr3"
+hp.append("Santé autogérée des sans-papiers (SASP-BXL). Fichier, cartes et projection pour les scènes de théâtre-forum. Le nom d'asbl reste fictif tant que l'association n'est pas inscrite.")
+for bid in ["btn-sim1-open", "btn-sim1-hide"]:
+    s.find(id=bid)["hidden"] = True
+s.title.string = "SASP · Rêves lucides · ordinateur de scène"
+del s.title["data-i18n-key"]
+
+# 6. closing line button
+form = charte.find("details", class_="ledger-form")
+btn = s.new_tag("button", attrs={"class": "tool-btn dark", "id": "f-close", "type": "button", "data-i18n": "st_close"})
+btn.string = "Ligne de clôture : +5 €"
+form.insert_before(btn)
+
+html = str(s)
+
+# 7. neutral names for storage keys; MASP -> SASP in text (not in the source URL)
+html = html.replace("masp-sim2-lang", "sasp-reves-lang").replace("masp-sim2-fichier-v1", "sasp-reves-fichier-v1")
+html = re.sub(r"MASP(?!_Script)", "SASP", html)
+html = html.replace("<style>", "<style>\n  :root { --notice-h: 0px; }", 1)
+
+# 8. closing-line behaviour + prune i18n to the keys still referenced
+html = re.sub(r"[ \t]*\$\('props-(open|close)'\)\.addEventListener[^\n]*\n", "", html)
+extra_js = """
+  $('f-close').addEventListener('click', () => {
+    $('f-code').value = 'SASP'; $('f-type').value = 'don'; $('f-montant').value = '5'; $('f-add').click();
+  });
+"""
+html = html.replace("  /* état initial : langue sauvegardée", extra_js + "  /* état initial : langue sauvegardée", 1)
+
+used = set(re.findall(r'data-i18n(?:-[a-z-]+)?="([^"]+)"', html))
+new = {
+    "en": {"st_scene1": "Scene 1", "st_close": "Closing line: +5 €", "hdr1": "Digital companion · play of 9 December 2026",
+           "hdr2": "Lucid Dreams<br/>of a Health Without Papers",
+           "hdr3": "Self-managed health for undocumented people (SASP-BXL). Ledger, cards and projection for the forum-theatre scenes. The non-profit's name stays fictional until the association is registered."},
+    "ar": {"st_scene1": "المشهد 1", "st_close": "سطر الختام: +5 €", "hdr1": "الرفيق الرقمي · عرض 9 ديسمبر 2026",
+           "hdr2": "أحلام واعية<br/>عن صحة بلا أوراق",
+           "hdr3": "الصحة المُدارة ذاتيًا للأشخاص بلا أوراق (SASP-BXL). السجلّ والبطاقات والعرض لمشاهد مسرح المنتدى. يبقى اسم الجمعية خياليًا إلى حين تسجيلها."},
+}
+pruned = {}
+for lang, d in i18n.items():
+    pruned[lang] = {k: v for k, v in d.items() if k in used or k.startswith(("ttl_", "aria_", "ph_"))}
+    pruned[lang].update(new[lang])
+html = html.replace("__I18N__", json.dumps(pruned, ensure_ascii=False))
+open(out, "w", encoding="utf-8").write("<!doctype html>\n" + html if not html.lstrip().startswith("<!") else html)
+print(out, len(html), "bytes;", {k: len(v) for k, v in pruned.items()}, "keys")

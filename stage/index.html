@@ -1,2 +1,1417 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SASP · onstage laptop</title></head>
-<body><p>Placeholder: onstage laptop (ledger, role and event cards, projection mode). To be adapted from the script page.</p></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SASP · Rêves lucides · ordinateur de scène</title>
+<meta content="Script du jeu de rôle « Une permanence de la SASP » — simulation n°2, Feral 2026, Maison Pelgrims, Saint-Gilles." data-i18n-content="meta_a753" name="description"/>
+<meta content="Chris-Armel Iradukunda (daqhris)" name="author"/>
+<style>
+  :root { --notice-h: 0px; }
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;700;800&family=DM+Sans:wght@400;500&display=swap');
+
+  :root {
+    --red: #D85A30;
+    --red-light: #FAECE7;
+    --red-dark: #4A1B0C;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-dark: #04342C;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --amber-dark: #412402;
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --purple-dark: #26215C;
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --blue-dark: #042C53;
+    --gray: #5F5E5A;
+    --gray-light: #F1EFE8;
+    --gray-dark: #2C2C2A;
+    --bg: #FAFAF8;
+    --ink: #1a1917;
+    --border: rgba(30,28,26,0.12);
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── AVIS : CHANGEMENT DE NOM (fixe, non masquable, bande pleine largeur) ── */
+  :root { --notice-h: 5.5rem; }  /* hauteur réelle mesurée par le script placé après #notice */
+  body { padding-top: var(--notice-h); }
+  .notice {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+    background: var(--amber-light); color: var(--amber-dark);
+    border-bottom: 1px solid rgba(186,117,23,0.35);
+    box-shadow: 0 2px 8px rgba(30,28,26,0.10);
+  }
+  .notice::before {
+    content: ''; display: block; height: 4px;
+    background: linear-gradient(90deg, var(--red), var(--amber), var(--teal), var(--purple));
+  }
+  .notice-inner { max-width: 1100px; margin: 0 auto; padding: 0.5rem 1rem 0.6rem; font-size: 13px; line-height: 1.5; }
+  .notice-tag {
+    display: inline-block; vertical-align: 1px; margin-right: 0.5rem; padding: 0 0.5rem;
+    background: var(--amber-dark); color: var(--amber-light); border-radius: 3px;
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.7;
+  }
+  html[dir="rtl"] .notice-tag { margin-right: 0; margin-left: 0.5rem; }
+  .notice-text strong { font-weight: 700; color: var(--ink); }
+  @media (max-width: 600px) { .notice-inner { font-size: 12px; line-height: 1.45; padding: 0.4rem 0.75rem 0.5rem; } }
+  @media print {
+    body { padding-top: 0; }
+    .notice { position: static; box-shadow: none; }
+    body .topbar { position: static; }
+    body.printing-cards .notice { display: none !important; }
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: #fff;
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    border: 40px solid var(--red);
+    opacity: 0.25;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 60px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    border: 30px solid var(--teal);
+    opacity: 0.18;
+  }
+  .header-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.6rem;
+    display: block;
+  }
+  header h1 {
+    font-family: var(--font-head);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  header p {
+    color: rgba(255,255,255,0.6);
+    font-size: 14px;
+    max-width: 560px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    overflow-x: auto;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.85rem 1.1rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: var(--gray);
+    white-space: nowrap;
+    border-bottom: 2.5px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .nav-btn:hover { color: var(--ink); }
+  .nav-btn.active { color: var(--ink); border-bottom-color: var(--red); }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 2rem; max-width: 860px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  h2 {
+    font-family: var(--font-head);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    color: var(--ink);
+  }
+  h3 {
+    font-family: var(--font-head);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: var(--ink);
+  }
+  p { margin-bottom: 0.9rem; }
+
+  .intro-box {
+    background: var(--teal-light);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    font-size: 14px;
+    color: var(--teal-dark);
+  }
+  .intro-box strong { color: var(--teal-dark); }
+
+  .amend-box {
+    background: var(--amber-light);
+    border-left: 4px solid var(--amber);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+    margin-top: 1rem;
+    font-size: 13.5px;
+    color: var(--amber-dark);
+  }
+  .amend-box strong { color: var(--amber-dark); }
+  .amend-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  /* ── ROLE CARDS ── */
+  .role-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .role-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .role-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .role-card.rouge::before { background: var(--red); }
+  .role-card.vert::before { background: var(--teal); }
+  .role-card.bleu::before { background: var(--blue); }
+  .role-card.violet::before { background: var(--purple); }
+  .role-card.amber::before { background: var(--amber); }
+  .role-card.gris::before { background: var(--gray); }
+
+  .role-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 0.6rem;
+  }
+  .rouge .role-badge { background: var(--red-light); color: var(--red-dark); }
+  .vert .role-badge { background: var(--teal-light); color: var(--teal-dark); }
+  .bleu .role-badge { background: var(--blue-light); color: var(--blue-dark); }
+  .violet .role-badge { background: var(--purple-light); color: var(--purple-dark); }
+  .amber .role-badge { background: var(--amber-light); color: var(--amber-dark); }
+  .gris .role-badge { background: var(--gray-light); color: var(--gray-dark); }
+
+  .role-name {
+    font-family: var(--font-head);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+  .role-title {
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 0.8rem;
+  }
+  .role-tasks {
+    list-style: none;
+    font-size: 13px;
+  }
+  .role-tasks li {
+    padding: 3px 0;
+    padding-left: 1.1rem;
+    position: relative;
+  }
+  .role-tasks li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gray);
+    font-size: 11px;
+  }
+
+  /* ── SCENE CARDS ── */
+  .scene {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+  .scene-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--gray-light);
+  }
+  .scene-num {
+    font-family: var(--font-head);
+    font-size: 2.2rem;
+    font-weight: 600;
+    line-height: 1;
+    color: rgba(0,0,0,0.12);
+    min-width: 2.8rem;
+  }
+  .scene-meta { flex: 1; }
+  .scene-time {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 0.06em;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .scene-title {
+    font-family: var(--font-head);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  .scene-who {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 0.5rem;
+  }
+  .who-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.07em;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--gray);
+  }
+  .scene-body { padding: 1.2rem 1.5rem; }
+
+  .dialogue {
+    margin-bottom: 1rem;
+  }
+  .dialogue-who {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 0.25rem;
+  }
+  .dialogue-line {
+    background: var(--gray-light);
+    border-radius: 8px;
+    padding: 0.65rem 1rem;
+    font-size: 14px;
+    line-height: 1.55;
+    border-left: 3px solid transparent;
+    white-space: pre-wrap;
+  }
+  .dialogue-line.alex { border-left-color: var(--red); }
+  .dialogue-line.sam { border-left-color: var(--teal); }
+  .dialogue-line.fatou { border-left-color: var(--purple); }
+  .dialogue-line.mohamed { border-left-color: var(--blue); }
+  .dialogue-line.claire { border-left-color: var(--amber); }
+  .dialogue-line.rania { border-left-color: #E24B4A; }
+  .dialogue-line.narrateur {
+    background: var(--ink);
+    color: #fff;
+    border-left-color: #fff;
+    font-style: italic;
+    font-size: 13px;
+  }
+
+  .action-note {
+    font-size: 13px;
+    color: var(--gray);
+    font-style: italic;
+    padding: 0.4rem 0;
+    border-top: 1px dashed var(--border);
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+  }
+  .action-note::before { content: '[ '; }
+  .action-note::after { content: ' ]'; }
+
+  .checklist {
+    list-style: none;
+    margin: 0.8rem 0;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.35rem 0;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    background: #fff;
+  }
+
+  /* ── EVENT CARDS ── */
+  .event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .event-card {
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+    font-size: 14px;
+  }
+  .event-card.rouge { background: var(--red-light); border: 1px solid rgba(216,90,48,0.25); }
+  .event-card.amber { background: var(--amber-light); border: 1px solid rgba(186,117,23,0.25); }
+  .event-card.bleu { background: var(--blue-light); border: 1px solid rgba(24,95,165,0.25); }
+  .event-card.vert { background: var(--teal-light); border: 1px solid rgba(29,158,117,0.25); }
+  .event-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .rouge .event-label { color: var(--red); }
+  .amber .event-label { color: var(--amber); }
+  .bleu .event-label { color: var(--blue); }
+  .vert .event-label { color: var(--teal); }
+  .event-card h4 {
+    font-family: var(--font-head);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .rouge .event-card h4, .rouge h4 { color: var(--red-dark); }
+  .amber .event-card h4, .amber h4 { color: var(--amber-dark); }
+  .bleu .event-card h4, .bleu h4 { color: var(--blue-dark); }
+  .vert .event-card h4, .vert h4 { color: var(--teal-dark); }
+  .event-card p { margin-bottom: 0; font-size: 13.5px; }
+
+  /* ── AMENDMENTS ── */
+  .amend-list { list-style: none; margin: 0; }
+  .amend-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+  .amend-item-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .amend-num {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: rgba(0,0,0,0.1);
+    min-width: 2rem;
+  }
+  .amend-type {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 20px;
+    background: var(--amber-light);
+    color: var(--amber-dark);
+    margin-right: auto;
+  }
+  .amend-type.nouveau { background: var(--teal-light); color: var(--teal-dark); }
+  .amend-type.clarif { background: var(--blue-light); color: var(--blue-dark); }
+  .amend-item h4 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .amend-item-body {
+    padding: 1rem 1.25rem;
+    font-size: 14px;
+  }
+  .amend-item-body p { margin-bottom: 0.6rem; }
+  .amend-item-body p:last-child { margin-bottom: 0; }
+  .charter-quote {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--gray);
+    background: var(--gray-light);
+    border-radius: 6px;
+    padding: 0.5rem 0.8rem;
+    margin: 0.5rem 0;
+  }
+  .proposed-text {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    border-radius: 6px;
+    padding: 0.5rem 0.8rem;
+    margin: 0.5rem 0;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 2rem; margin-bottom: 1.5rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.55rem;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    width: 2px;
+    background: var(--border);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 1.1rem;
+    padding-left: 0.5rem;
+  }
+  .tl-dot {
+    position: absolute;
+    left: -1.85rem;
+    top: 0.35rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--border);
+  }
+  .tl-dot.active { background: var(--red); border-color: var(--red); }
+  .tl-time {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 0.06em;
+    display: block;
+    margin-bottom: 0.1rem;
+  }
+  .tl-title { font-weight: 500; font-size: 14px; }
+  .tl-note { font-size: 13px; color: var(--gray); }
+
+  /* ── DECOR (space setup) ── */
+  .space-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .space-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    background: #fff;
+    font-size: 13.5px;
+  }
+  .space-card .space-icon {
+    font-size: 20px;
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+  .space-card h4 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+  }
+  .space-card p { margin: 0; color: var(--gray); font-size: 13px; }
+
+  /* ── DEBRIEF ── */
+  .debrief-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 600px) { .debrief-grid { grid-template-columns: 1fr; } }
+  .debrief-col {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    background: #fff;
+  }
+  .debrief-col h4 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .dot-vert { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); display: inline-block; }
+  .dot-rouge { width: 10px; height: 10px; border-radius: 50%; background: var(--red); display: inline-block; }
+  .debrief-col ul {
+    list-style: none;
+    font-size: 13.5px;
+  }
+  .debrief-col ul li {
+    padding: 0.3rem 0;
+    border-bottom: 1px solid var(--border);
+    padding-left: 1rem;
+    position: relative;
+  }
+  .debrief-col ul li:last-child { border-bottom: none; }
+  .debrief-col ul li::before { content: '—'; position: absolute; left: 0; color: var(--gray); }
+
+  .big-note {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.5rem;
+    font-size: 15px;
+  }
+  .big-note h3 { color: var(--red); margin-bottom: 0.6rem; font-size: 1rem; letter-spacing: 0.05em; }
+
+  footer {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--gray);
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    letter-spacing: 0.05em;
+  }
+
+  /* ═══════════ SIMULATION N°2 — ajouts ═══════════ */
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  a { color: var(--blue); }
+  header a { color: #fff; }
+  body { font-family: var(--font-body), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  header h1, h2, h3, .role-name, .scene-title { font-family: var(--font-head), 'Trebuchet MS', system-ui, sans-serif; }
+  .dialogue-line.karim { border-left-color: #8a8880; }
+  .dialogue-line.keita { border-left-color: var(--teal); }
+
+  /* barre du haut */
+  .topbar { position: sticky; top: var(--notice-h); z-index: 100; background: #fff; box-shadow: 0 1px 0 var(--border); }
+  .topbar nav { position: static; border-bottom: none; }
+  #fundbar { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; align-items: baseline; padding: 0.4rem 1rem;
+    font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; letter-spacing: 0.03em;
+    background: var(--gray-light); color: var(--gray-dark); border-top: 1px solid var(--border); }
+  #fundbar b { font-weight: 500; color: var(--ink); }
+  #fundbar.warn { background: var(--amber-light); color: var(--amber-dark); }
+  #fundbar.low { background: var(--red-light); color: var(--red-dark); }
+  #fundbar .fb-link { margin-left: auto; background: none; border: none; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+
+  /* outils dans l'en-tête */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.2rem; position: relative; z-index: 1; }
+  .tool-btn { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; letter-spacing: 0.04em; padding: 7px 13px;
+    border-radius: 20px; border: 1px solid rgba(255,255,255,0.4); background: transparent; color: #fff; cursor: pointer; }
+  .tool-btn:hover { background: rgba(255,255,255,0.15); }
+  .tool-btn[aria-pressed="true"] { background: #fff; color: var(--ink); }
+  .tool-btn.dark { border-color: var(--border); color: var(--ink); background: #fff; }
+  .tool-btn.dark:hover { background: var(--gray-light); }
+  .toolbar-inline, .deck-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 1.2rem; }
+  .deck-hint { font-size: 13px; color: var(--gray); }
+
+  /* 1ère simulation : blocs repliables */
+  details.sim1 { border: 1px dashed rgba(30,28,26,0.3); border-radius: 12px; background: #fff; margin: 2rem 0 1rem; }
+  details.sim1 > summary { cursor: pointer; padding: 0.9rem 1.25rem; list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; font-size: 14px; }
+  details.sim1 > summary::-webkit-details-marker { display: none; }
+  details.sim1 > summary::before { content: '▸'; color: var(--gray); transition: transform 0.15s; }
+  details.sim1[open] > summary::before { transform: rotate(90deg); }
+  .sim1-tag { font-family: var(--font-mono), ui-monospace, monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 20px; background: var(--gray-light); color: var(--gray-dark); }
+  .sim1-title { font-weight: 500; }
+  .sim1-body { padding: 0.25rem 1.25rem 1.25rem; border-top: 1px dashed var(--border); }
+  .sim1-body > *:first-child { margin-top: 1rem; }
+  body.hide-sim1 details.sim1 { display: none; }
+
+  /* discussion, repères */
+  .discuss { background: var(--amber-light); border-left: 4px solid var(--amber); border-radius: 0 8px 8px 0; padding: 0.9rem 1.25rem; margin-top: 1rem; font-size: 13.5px; color: var(--amber-dark); }
+  .discuss ul, .repere-body ul { margin: 0.2rem 0 0 1.1rem; }
+  .discuss li, .repere-body li { margin-bottom: 0.25rem; }
+  details.repere { border: 1px solid var(--border); border-radius: 8px; background: #fff; margin-top: 0.8rem; font-size: 13.5px; }
+  details.repere > summary { cursor: pointer; padding: 0.55rem 0.9rem; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; letter-spacing: 0.05em; color: var(--teal-dark); }
+  .repere-body { padding: 0.2rem 0.9rem 0.8rem; }
+  .repere-body p { margin-bottom: 0.4rem; }
+  .repere-open { color: var(--gray); font-size: 13px; margin-top: 0.4rem; }
+  .rot { color: var(--red); }
+  .card-break { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; border: 2px dashed var(--border); border-radius: 12px; padding: 0.9rem 1.25rem; margin-bottom: 1.5rem; background: #fff; font-size: 14px; }
+  .card-break-icon { font-size: 26px; }
+  .card-break-hint { font-size: 12.5px; color: var(--gray); }
+  .card-break .tool-btn { margin-left: auto; }
+
+  /* cartes */
+  .card-who, .card-ask { margin-top: 0.5rem; font-size: 13px; }
+  .event-card details.repere { background: rgba(255,255,255,0.6); }
+
+  /* plan */
+  figure.plan { margin: 1.5rem 0; }
+  figure.plan img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; }
+  figure.plan figcaption { font-size: 12.5px; color: var(--gray); margin-top: 0.4rem; }
+
+  /* fichier partagé */
+  .fund-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+  .fund-tile { border: 1px solid var(--border); border-radius: 10px; background: #fff; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 2px; }
+  .fund-k { font-family: var(--font-mono), ui-monospace, monospace; font-size: 10px; letter-spacing: 0.06em; color: var(--gray); }
+  .fund-v { font-family: var(--font-head), 'Trebuchet MS', sans-serif; font-size: 1.5rem; font-weight: 600; }
+  .fund-s { font-size: 12.5px; color: var(--gray); }
+  .fund-tile.warn { background: var(--amber-light); }
+  .fund-tile.low { background: var(--red-light); }
+  .table-scroll { overflow-x: auto; margin-bottom: 1rem; }
+  table.ledger { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--border); font-size: 13.5px; }
+  table.ledger th, table.ledger td { text-align: left; padding: 0.5rem 0.8rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.ledger th { font-family: var(--font-mono), ui-monospace, monospace; font-size: 10.5px; letter-spacing: 0.06em; background: var(--gray-light); font-weight: 500; }
+  table.ledger .num { text-align: right; white-space: nowrap; font-family: var(--font-mono), ui-monospace, monospace; }
+  table.ledger tr.old td { color: var(--gray); }
+  table.ledger tr.open-row td { background: var(--gray-light); font-weight: 500; }
+  table.ledger tr.now td { background: var(--teal-light); }
+  .form-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; margin-top: 0.6rem; }
+  .form-row label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--gray); }
+  .form-row input, .form-row select { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--ink); min-width: 110px; }
+  .form-label { font-size: 12px; color: var(--gray); align-self: center; }
+  .rep-grid .space-card ul { margin: 0.3rem 0 0 1rem; font-size: 13px; color: var(--gray); }
+  .rep-grid .space-card li { margin-bottom: 0.25rem; }
+  .rep-grid .space-card h4 { margin-bottom: 0.2rem; }
+
+  /* propositions */
+  details.amend-item > summary.amend-item-head { cursor: pointer; list-style: none; border-bottom: none; }
+  details.amend-item > summary::-webkit-details-marker { display: none; }
+  details.amend-item[open] > summary.amend-item-head { border-bottom: 1px solid var(--border); }
+  .amend-type.st-repris { background: var(--teal-light); color: var(--teal-dark); }
+  .amend-type.st-partiel { background: var(--blue-light); color: var(--blue-dark); }
+  .amend-type.st-ouvert { background: var(--amber-light); color: var(--amber-dark); }
+  .amend-type.st-nouveau { background: var(--red-light); color: var(--red-dark); }
+  summary.amend-item-head .amend-type { margin-right: 0; flex-shrink: 0; }
+  summary.amend-item-head h4 { flex: 1; text-align: left; }
+  table.frag td:nth-child(2) { white-space: nowrap; }
+
+  /* mode projection */
+  .float-exit { display: none; }
+  body.projection header, body.projection footer { display: none; }
+  body.projection .section { max-width: 1240px; zoom: 1.3; }
+  body.projection details.sim1 { display: none; }
+  body.projection #fundbar { font-size: 14px; }
+  body.projection .nav-btn { font-size: 12.5px; }
+  body.projection .float-exit { display: block; position: fixed; right: 12px; bottom: 12px; z-index: 200; opacity: 0.4; background: var(--ink); color: #fff; border-color: var(--ink); }
+  body.projection .float-exit:hover, body.projection .float-exit:focus { opacity: 1; }
+
+  /* impression des cartes */
+  @media print {
+    body.printing-cards header, body.printing-cards .topbar, body.printing-cards footer,
+    body.printing-cards .section:not(#evenements), body.printing-cards #evenements > *:not(.deck-wrap),
+    body.printing-cards .float-exit { display: none !important; }
+    body.printing-cards #evenements { display: block !important; padding: 0; max-width: none; }
+    body.printing-cards .deck { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0; }
+    body.printing-cards .deck .event-card { height: 139mm; margin: 0; border: 1px dashed #888; border-radius: 0; padding: 12mm 10mm;
+      break-inside: avoid; page-break-inside: avoid; font-size: 15px; overflow: hidden;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body.printing-cards .deck .event-card h4 { font-size: 1.35rem; }
+    body.printing-cards .deck .event-card p { font-size: 15px; }
+    body.printing-cards .deck details.repere { display: none !important; }
+    @page { size: A4 portrait; margin: 8mm; }
+  }
+  @media (max-width: 600px) {
+    #fundbar { font-size: 10.5px; }
+    .section { padding: 1.25rem 1rem; }
+  }
+
+  /* ═══════════ i18n — language switcher, RTL, Arabic type ═══════════ */
+  .lang-toolbar { margin-top: 0.6rem; }
+  .lang-btn[aria-pressed="true"] { background: #fff; color: var(--ink); }
+  .float-lang { display: block; position: fixed; left: 12px; bottom: 12px; z-index: 200; opacity: 0.55;
+    background: var(--ink); color: #fff; border-color: var(--ink); min-width: 40px; text-align: center; }
+  .float-lang:hover, .float-lang:focus { opacity: 1; }
+  body.projection .float-lang { opacity: 0.3; }
+
+  :root[dir="rtl"] { --dir-mult: -1; }
+  html[dir="rtl"] body { text-align: right; }
+  html[dir="rtl"] .dialogue-line,
+  html[dir="rtl"] .discuss,
+  html[dir="rtl"] .amend-box,
+  html[dir="rtl"] details.repere,
+  html[dir="rtl"] .event-card,
+  html[dir="rtl"] .scene,
+  html[dir="rtl"] .intro-box { border-left: none; }
+  html[dir="rtl"] .dialogue-line.narrateur,
+  html[dir="rtl"] .dialogue-line.alex,
+  html[dir="rtl"] .dialogue-line.sam,
+  html[dir="rtl"] .dialogue-line.fatou,
+  html[dir="rtl"] .dialogue-line.mohamed,
+  html[dir="rtl"] .dialogue-line.claire,
+  html[dir="rtl"] .dialogue-line.rania,
+  html[dir="rtl"] .dialogue-line.karim,
+  html[dir="rtl"] .dialogue-line.keita { border-right: 3px solid; border-left: none; }
+  html[dir="rtl"] .discuss { border-right: 4px solid var(--amber); border-left: none; border-radius: 8px 0 0 8px; }
+  html[dir="rtl"] .checklist li,
+  html[dir="rtl"] .discuss ul,
+  html[dir="rtl"] .repere-body ul,
+  html[dir="rtl"] .role-tasks { padding-left: 0; }
+  html[dir="rtl"] .card-break .tool-btn { margin-left: 0; margin-right: auto; }
+  html[dir="rtl"] #fundbar .fb-link { margin-left: 0; margin-right: auto; }
+  html[dir="rtl"] .float-lang { left: auto; right: 12px; }
+  html[dir="rtl"] .float-exit { right: auto; left: 12px; }
+  html[dir="rtl"] table.ledger .num,
+  html[dir="rtl"] table.frag td:nth-child(2) { text-align: left; }
+  html[dir="rtl"] .sim1-tag::before,
+  html[dir="rtl"] details.sim1 > summary::before { transform: scaleX(-1); }
+  html[dir="rtl"] details.sim1[open] > summary::before { transform: scaleX(-1) rotate(90deg); }
+
+  html[lang="ar"] body,
+  html[lang="ar"] button,
+  html[lang="ar"] input,
+  html[lang="ar"] select {
+    font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+  }
+  html[lang="ar"] header h1,
+  html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] h4,
+  html[lang="ar"] .role-name, html[lang="ar"] .scene-title {
+    font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 700;
+  }
+  html[lang="ar"] .header-tag, html[lang="ar"] .nav-btn, html[lang="ar"] #fundbar,
+  html[lang="ar"] .sim1-tag, html[lang="ar"] .amend-type, html[lang="ar"] table.ledger th,
+  html[lang="ar"] .dialogue-who, html[lang="ar"] details.repere > summary {
+    font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+    letter-spacing: 0;
+  }
+</style>
+</head>
+<body>
+
+
+<header>
+<span class="header-tag" data-i18n="hdr1">Compagnon numérique · pièce du 9 décembre 2026</span>
+<h1 data-i18n="hdr2" data-i18n-mode="html">Rêves lucides<br/>d'une santé sans-papiers</h1>
+<p data-i18n="hdr3" data-i18n-mode="html">Santé autogérée des sans-papiers (SASP-BXL). Fichier, cartes et projection pour les scènes de théâtre-forum. Le nom d'asbl reste fictif tant que l'association n'est pas inscrite.</p>
+<div aria-label="Affichage" class="toolbar" data-i18n-aria-label="aria_a755" role="group">
+<button aria-pressed="false" class="tool-btn" data-i18n="hdr4" data-i18n-title="ttl_a754" id="btn-proj" title="Raccourci : P" type="button">Mode projection</button>
+<button aria-pressed="false" class="tool-btn" data-i18n="hdr5" hidden="True" id="btn-sim1-open" type="button">Déplier la 1ère simulation</button>
+<button aria-pressed="false" class="tool-btn" data-i18n="hdr6" hidden="True" id="btn-sim1-hide" type="button">Masquer la 1ère simulation</button>
+</div><div aria-label="Language / Langue / اللغة" class="toolbar lang-toolbar" role="group"><button aria-pressed="true" class="tool-btn lang-btn" data-lang="fr" type="button">Français</button><button aria-pressed="false" class="tool-btn lang-btn" data-lang="en" type="button">English</button><button aria-pressed="false" class="tool-btn lang-btn" data-lang="ar" type="button">العربية</button></div>
+</header>
+<div class="topbar">
+<nav aria-label="Sections" data-i18n-aria-label="aria_a756" id="nav" role="tablist">
+
+
+
+
+
+
+
+
+
+<button aria-selected="true" class="nav-btn active" data-i18n="st_scene1" data-target="scenes" onclick="show('scenes')" role="tab">Scène 1</button><button aria-selected="false" class="nav-btn" data-i18n="nav8" data-target="personnages" onclick="show('personnages')" role="tab">Personnages</button><button aria-selected="false" class="nav-btn" data-i18n="nav12" data-target="evenements" onclick="show('evenements')" role="tab">Cartes-événement</button><button aria-selected="false" class="nav-btn" data-i18n="nav13" data-target="charte" onclick="show('charte')" role="tab">Charte &amp; fichier</button></nav>
+<div id="fundbar" role="status"></div>
+</div>
+<button class="tool-btn float-exit" data-i18n="hdr16" id="btn-exit-proj" type="button">Quitter le mode projection (P)</button><button aria-label="Change language / Changer de langue / تغيير اللغة" class="tool-btn dark float-lang" id="btn-lang-float" type="button">FR</button>
+
+
+
+
+<section class="section active" id="scenes" role="tabpanel">
+<h2 data-i18n="st_scene1">Scène 1</h2>
+
+<!-- SCÈNE 0 -->
+
+<!-- SCÈNE 1 -->
+<div class="scene">
+<div class="scene-header">
+<div class="scene-num">2</div>
+<div class="scene-meta">
+<span class="scene-time" data-i18n="sc261">Bloc 1 · Remboursement standard</span>
+<div class="scene-title" data-i18n="sc262">Fatou — médicaments non remboursés par l'AMU</div>
+<div class="scene-who" data-i18n="sc263" data-i18n-mode="html">
+<span class="who-tag">Alex</span>
+<span class="who-tag">Fatou</span>
+</div>
+</div>
+</div>
+<div class="scene-body">
+<div class="dialogue">
+<div class="dialogue-who" data-i18n="sc264">Fatou (s'approche de la table d'Alex avec une enveloppe)</div>
+<div class="dialogue-line fatou" data-i18n="sc265">Bonsoir. Je viens pour… les médicaments. J'ai le papier. Mon code, c'est R4T9.</div>
+</div>
+<div class="dialogue">
+<div class="dialogue-who" data-i18n="sc266">Alex (souriant·e)</div>
+<div class="dialogue-line alex" data-i18n="sc267">Bonsoir Fatou ! Bienvenue. Vous pouvez me montrer votre preuve de paiement ? L'ordonnance et le reçu de la pharmacie, si vous les avez.</div>
+</div>
+<div class="dialogue">
+<div class="dialogue-who" data-i18n="sc268">Fatou (sort les documents)</div>
+<div class="dialogue-line fatou" data-i18n="sc269">Voilà. J'ai payé 22 euros. J'ai demandé l'AMU à mon CPAS, mais la pharmacienne m'a dit que l'AMU ne rembourse pas ça.</div>
+</div>
+<div class="dialogue">
+<div class="dialogue-who" data-i18n="sc270">Alex (cherche R4T9 dans le fichier projeté)</div>
+<div class="dialogue-line alex" data-i18n="sc271">Je vois : vous êtes membre depuis 4 mois, vos cotisations sont à jour et le stage d'attente est passé. Le médicament est sur ordonnance, l'AMU ne le prend pas en charge, et il est dans la liste de ce que la SASP rembourse. Vous êtes aussi loin du plafond annuel. Donc oui, la SASP peut rembourser.
+
+[Alex note sur la feuille de permanence : code, date, montant. Pas de nom, pas de type de soin : le fichier partagé n'affiche que des montants.]</div>
+</div>
+<div class="dialogue">
+<div class="dialogue-who">Fatou</div>
+<div class="dialogue-line fatou" data-i18n="sc272">Merci. Est-ce que je peux avoir l'argent ce soir ou par virement ?</div>
+</div>
+<div class="dialogue">
+<div class="dialogue-who">Alex</div>
+<div class="dialogue-line alex" data-i18n="sc273">On préfère les virements — c'est plus sûr et plus transparent. Vous avez un compte Nickel ou un autre compte ? Écrivez-moi votre IBAN sur ce papier, sans le dire à voix haute. Je fais le virement maintenant, avec votre code en référence.</div>
+</div>
+<div class="action-note" data-i18n="sc274">Au clavier, l'équipe (dans le rôle du comité des finances) ajoute la ligne dans le fichier projeté : R4T9, remboursement, 22 €. Alex confirme la transaction à Fatou par écrit (petit bordereau simple). Durée idéale de la scène : 8 à 12 minutes.</div>
+<div class="discuss">
+<span class="amend-label" data-i18n="sc275">Moment de discussion</span>
+<ul><li data-i18n="sc276">Qu'est-ce qu'Alex a vérifié, et dans quel ordre ? A-t-il oublié quelque chose ?</li><li data-i18n="sc277">Quelle preuve de paiement accepter : le reçu original, une photo, un relevé de banque ?</li><li data-i18n="sc278">Qui a accès au compte pour faire le virement ?</li></ul>
+</div>
+<details class="repere">
+<summary data-i18n="sc279">Ce que dit la charte</summary>
+<div class="repere-body">
+<p data-i18n="sc280" data-i18n-mode="html">Il faut d'abord solliciter l'AMU. La SASP rembourse les médicaments prescrits <em>et</em> non remboursés par l'AMU, après un stage d'attente d'1 mois, si la personne est en ordre de cotisation. Le remboursement se fait sur présentation d'une preuve de paiement. Il existe un plafond annuel par personne. Les transactions se font a priori par virement. Le fichier partagé n'affiche que des montants, de façon anonyme.</p>
+<p class="repere-open" data-i18n="sc281" data-i18n-mode="html"><strong>Pas précisé par la charte :</strong></p>
+<ul><li data-i18n="sc282">Les formats de preuve de paiement acceptés</li><li data-i18n="sc283">Le montant du plafond annuel</li><li data-i18n="sc284">Qui exécute les virements pendant la permanence (la charte confie au comité des finances la mise à jour du fichier)</li></ul>
+</div>
+</details>
+</div>
+</div>
+
+<!-- SCÈNE 4 -->
+
+
+<!-- SCÈNE 2 -->
+
+
+
+</section><section class="section" id="personnages" role="tabpanel">
+<h2 data-i18n="pn54">Les personnages</h2>
+
+
+<div class="role-grid">
+<div class="role-card rouge">
+<span class="role-badge" data-i18n="pn57">Permanence</span>
+<div class="role-name">Alex</div>
+<div class="role-title" data-i18n="pn58">Animateur·rice A — Accueil &amp; remboursements</div>
+<ul class="role-tasks">
+<li data-i18n="pn59">Accueille les personnes à l'entrée</li>
+<li data-i18n="pn60">Cherche le code de la personne dans le fichier projeté : cotisations à jour ? stage d'attente écoulé ?</li>
+<li data-i18n="pn61">Vérifie que l'AMU a d'abord été sollicitée et que le soin est dans la liste</li>
+<li data-i18n="pn62">Prépare le remboursement (virement) et note code, date et montant</li>
+<li data-i18n="pn63">Transmet les cas exceptionnels et urgents au comité de gestion</li>
+</ul>
+</div>
+<div class="role-card vert">
+<span class="role-badge" data-i18n="pn64">Permanence</span>
+<div class="role-name">Sam</div>
+<div class="role-title" data-i18n="pn65">Animateur·rice B — Inscriptions &amp; information</div>
+<ul class="role-tasks">
+<li data-i18n="pn66">Accueille les nouvelles personnes, explique la SASP et l'AMU</li>
+<li data-i18n="pn67">Vérifie les critères : sans papiers, habite en Région bruxelloise</li>
+<li data-i18n="pn68">Regarde dans le fichier si la réserve permet d'accueillir (250 € par personne) ; sinon, liste d'attente</li>
+<li data-i18n="pn69">Inscrit sur la liste, donne un code, oriente vers Medimmigrant, propose d'accompagner l'ouverture d'un compte</li>
+<li data-i18n="pn70">Prend les notes de la permanence</li>
+</ul>
+</div>
+<div class="role-card violet">
+<span class="role-badge" data-i18n="pn71">Bénéficiaire</span>
+<div class="role-name">Fatou</div>
+<div class="role-title" data-i18n="pn72">Membre établi·e — Demande de remboursement</div>
+<ul class="role-tasks">
+<li data-i18n="pn73" data-i18n-mode="html">Membre depuis 4 mois, cotisations à jour. Code : <strong>R4T9</strong></li>
+<li data-i18n="pn74">Apporte une ordonnance et le reçu de pharmacie</li>
+<li data-i18n="pn75">Médicaments non remboursés par l'AMU : 22 €</li>
+<li data-i18n="pn76">A demandé l'AMU à son CPAS. Stage d'attente écoulé (1 mois)</li>
+<li data-i18n="pn77">Parle peu français, à l'aise si on parle lentement</li>
+</ul>
+</div>
+<div class="role-card bleu">
+<span class="role-badge" data-i18n="pn78">Bénéficiaire</span>
+<div class="role-name">Mohamed</div>
+<div class="role-title" data-i18n="pn79">Nouveau·elle venu·e — Première visite</div>
+<ul class="role-tasks">
+<li data-i18n="pn80">Sans papiers, habite à Bruxelles, vient pour la première fois</li>
+<li data-i18n="pn81">A entendu parler de la SASP par un ami</li>
+<li data-i18n="pn82">Ne connaît pas l'AMU et ne l'a pas encore demandée</li>
+<li data-i18n="pn83">A un fils de 8 ans à charge</li>
+<li data-i18n="pn84">Veut s'inscrire et comprendre ses droits</li>
+</ul>
+</div>
+<div class="role-card amber">
+<span class="role-badge" data-i18n="pn85">Soutien</span>
+<div class="role-name">Claire</div>
+<div class="role-title" data-i18n="pn86">Alliée solidaire — Cotisation &amp; don</div>
+<ul class="role-tasks">
+<li data-i18n="pn87">Cotise 15 €/mois, ne bénéficie pas des remboursements</li>
+<li data-i18n="pn88">Vient faire un don ponctuel de 50 € pour le fonds de réserve</li>
+<li data-i18n="pn89">Pose des questions sur l'état des finances</li>
+<li data-i18n="pn90">Voudrait aider à tenir une prochaine permanence</li>
+</ul>
+</div>
+<div class="role-card rouge">
+<span class="role-badge" data-i18n="pn91">Comité de gestion</span>
+<div class="role-name">Rania</div>
+<div class="role-title" data-i18n="pn92">Membre du comité — Pour les cartes-événement</div>
+<ul class="role-tasks">
+<li data-i18n="pn93">Intervient quand une carte-événement le demande</li>
+<li data-i18n="pn94">Étudie les demandes exceptionnelles et urgentes</li>
+<li data-i18n="pn95">Prépare l'ordre du jour de la prochaine AG</li>
+<li data-i18n="pn96">Reste en contact avec les comités des finances et des permanences</li>
+</ul>
+</div>
+</div>
+
+</section><section class="section" id="evenements" role="tabpanel">
+<h2 data-i18n="ev423">Cartes-événement</h2>
+
+<div class="deck-tools">
+<button class="tool-btn dark" data-i18n="ev425" id="print-cards" type="button">Imprimer les cartes (A4, 4 par page, 8 cartes)</button>
+</div>
+<div class="deck-wrap">
+<div class="event-grid deck">
+<div class="event-card amber">
+<span class="event-label" data-i18n="ev426">Carte n°1 · Règle floue</span>
+<h4 data-i18n="ev427">Une personne a perdu sa preuve de paiement</h4>
+<p data-i18n="ev428">Un·e bénéficiaire a payé ses médicaments mais n'a pas gardé le reçu. Il ou elle a seulement un SMS de sa banque. Est-ce suffisant ?</p>
+<p class="card-who" data-i18n="ev429" data-i18n-mode="html"><strong>Qui joue :</strong> Alex + une personne bénéficiaire</p>
+<p class="card-ask" data-i18n="ev430" data-i18n-mode="html"><strong>À discuter :</strong> Original, photo ou relevé : qu'accepte-t-on ? Qui décide en cas de doute ?</p>
+<details class="repere">
+<summary data-i18n="ev431">Ce que dit la charte</summary>
+<div class="repere-body"><p data-i18n="ev432">La charte demande une preuve de paiement pour rembourser, sans dire quels formats sont acceptés.</p></div>
+</details>
+</div>
+<div class="event-card rouge">
+<span class="event-label" data-i18n="ev433">Carte n°2 · Urgence financière</span>
+<h4 data-i18n="ev434">Le fonds passe sous la réserve minimale</h4>
+<p data-i18n="ev435">En regardant le fichier, Alex voit que le solde est passé sous la réserve minimale (250 € par personne et par an). Qui prévient qui ? Que devient l'inscription des nouvelles personnes ? Continue-t-on les remboursements ?</p>
+<p class="card-who" data-i18n="ev436" data-i18n-mode="html"><strong>Qui joue :</strong> Alex, Sam + un·e membre du comité de gestion (Rania)</p>
+<p class="card-ask" data-i18n="ev437" data-i18n-mode="html"><strong>À discuter :</strong> Quelle est la première décision ? Qui la prend ?</p>
+<details class="repere">
+<summary data-i18n="ev438">Ce que dit la charte</summary>
+<div class="repere-body"><p data-i18n="ev439">Une nouvelle personne n'est accueillie que si le fonds est suffisant. Les montants des cotisations et des remboursements peuvent être ajustés selon l'argent disponible. Une AG exceptionnelle est possible en cas d'urgence. La charte ne prévoit pas d'alerte automatique.</p></div>
+</details>
+</div>
+<div class="event-card rouge">
+<span class="event-label" data-i18n="ev440">Carte n°3 · Cas exceptionnel</span>
+<h4 data-i18n="ev441">Cotisation en retard, médicaments urgents</h4>
+<p data-i18n="ev442">Un membre a 2 mois de retard de cotisation. Il a besoin de médicaments à 75 € pour un traitement chronique. Le comité de gestion n'est pas au complet ce soir. Peut-on rembourser ? Qui décide ?</p>
+<p class="card-who" data-i18n="ev443" data-i18n-mode="html"><strong>Qui joue :</strong> Alex, une personne bénéficiaire + Rania</p>
+<p class="card-ask" data-i18n="ev444" data-i18n-mode="html"><strong>À discuter :</strong> Rembourse-t-on en partie, en totalité, pas du tout ? Quel plan pour les cotisations ?</p>
+<details class="repere">
+<summary data-i18n="ev445">Ce que dit la charte</summary>
+<div class="repere-body"><p data-i18n="ev446">Il faut être en ordre de cotisation pour être remboursé. Le comité de gestion étudie les demandes exceptionnelles et urgentes. La charte propose deux options : soit il ne décide pas (décision en AG, y compris une AG exceptionnelle), soit il a un mandat jusqu'à un montant à définir, avec compte rendu à la prochaine AG. L'AG analyse aussi le cas des personnes qui ne cotisent plus.</p></div>
+</details>
+</div>
+<div class="event-card bleu">
+<span class="event-label" data-i18n="ev447">Carte n°4 · Conflit interne</span>
+<h4 data-i18n="ev448">Un·e bénéficiaire conteste un refus</h4>
+<p data-i18n="ev449">Une personne estime qu'elle aurait dû être remboursée. Elle est en colère et le dit fort. Comment garder le calme ? Vers qui l'orienter ? Qui a le dernier mot ?</p>
+<p class="card-who" data-i18n="ev450" data-i18n-mode="html"><strong>Qui joue :</strong> Alex + une personne bénéficiaire + un·e membre du comité de résolution des conflits</p>
+<p class="card-ask" data-i18n="ev451" data-i18n-mode="html"><strong>À discuter :</strong> Que dit-on sur le moment ? Quand saisit-on le comité ?</p>
+<details class="repere">
+<summary data-i18n="ev452">Ce que dit la charte</summary>
+<div class="repere-body"><p data-i18n="ev453">Le comité de résolution des conflits accompagne les bénéficiaires en conflit pour trouver un compromis, ou fait appel à des intervenant·es extérieur·es. L'AG tranche en cas de conflit. La charte ne fixe pas de délai.</p></div>
+</details>
+</div>
+<div class="event-card vert">
+<span class="event-label" data-i18n="ev454">Carte n°5 · Bonne surprise</span>
+<h4 data-i18n="ev455">Un grand don inattendu arrive</h4>
+<p data-i18n="ev456">Un·e allié·e envoie 500 € sans prévenir. Qui décide de l'usage ? Faut-il l'annoncer ? Ce don peut-il servir à autre chose qu'au fonds de réserve ?</p>
+<p class="card-who" data-i18n="ev457" data-i18n-mode="html"><strong>Qui joue :</strong> Sam, Claire + un·e membre du comité des finances</p>
+<p class="card-ask" data-i18n="ev458" data-i18n-mode="html"><strong>À discuter :</strong> Que note-t-on dans le fichier ? Qui en parle à l'AG ?</p>
+<details class="repere">
+<summary data-i18n="ev459">Ce que dit la charte</summary>
+<div class="repere-body"><p data-i18n="ev460">Les dons ponctuels (montant libre) alimentent le fonds de réserve. La gestion du fonds est discutée en AG. La charte ne prévoit rien de spécial pour les gros dons.</p></div>
+</details>
+</div>
+<div class="event-card vert">
+<span class="event-label" data-i18n="ev461">Carte n°6 · Question inattendue</span>
+<h4 data-i18n="ev462">Un·e journaliste veut interviewer des membres</h4>
+<p data-i18n="ev463">Quelqu'un se présente comme journaliste et veut documenter la SASP. Les membres sont anonymes et vulnérables. Comment réagit-on ? Qui décide d'accepter ou de refuser ?</p>
+<p class="card-who" data-i18n="ev464" data-i18n-mode="html"><strong>Qui joue :</strong> Alex, Sam + un·e journaliste</p>
+<p class="card-ask" data-i18n="ev465" data-i18n-mode="html"><strong>À discuter :</strong> Que répond-on ce soir ? À qui transmet-on la demande ?</p>
+<details class="repere">
+<summary data-i18n="ev466">Ce que dit la charte</summary>
+<div class="repere-body"><p data-i18n="ev467">L'anonymat des membres est maintenu. Les décisions collectives se prennent par consentement en AG. La charte ne parle pas de la presse.</p></div>
+</details>
+</div>
+<div class="event-card rouge">
+<span class="event-label" data-i18n="ev468">Carte n°7 · Plafond</span>
+<h4 data-i18n="ev469">Une personne atteint son plafond annuel</h4>
+<p data-i18n="ev470">Alex constate qu'un membre a atteint son plafond annuel de remboursement et présente une nouvelle demande. Que répond-on ? Qui cherche une solution ?</p>
+<p class="card-who" data-i18n="ev471" data-i18n-mode="html"><strong>Qui joue :</strong> Alex + une personne bénéficiaire + Rania</p>
+<p class="card-ask" data-i18n="ev472" data-i18n-mode="html"><strong>À discuter :</strong> Quelle réponse donner à la personne, ce soir ?</p>
+<details class="repere">
+<summary data-i18n="ev473">Ce que dit la charte</summary>
+<div class="repere-body"><p data-i18n="ev474">Un plafond annuel de remboursement par personne est établi. En cas de dépassement, les organes de gestion se réunissent pour proposer une solution, que l'AG doit approuver. Le montant du plafond n'est pas fixé.</p></div>
+</details>
+</div>
+<div class="event-card amber">
+<span class="event-label" data-i18n="ev475">Carte n°8 · Pratique</span>
+<h4 data-i18n="ev476">Une personne n'a pas de compte bancaire</h4>
+<p data-i18n="ev477">Une personne sans compte a besoin d'un remboursement rapide et ne peut pas recevoir de virement. La SASP n'a pas de caisse en espèces. Que propose-t-on ?</p>
+<p class="card-who" data-i18n="ev478" data-i18n-mode="html"><strong>Qui joue :</strong> Alex, Sam + une personne bénéficiaire</p>
+<p class="card-ask" data-i18n="ev479" data-i18n-mode="html"><strong>À discuter :</strong> Comment aider aujourd'hui ? Que prévoir pour la suite ?</p>
+<details class="repere">
+<summary data-i18n="ev480">Ce que dit la charte</summary>
+<div class="repere-body"><p data-i18n="ev481">Les transactions se font a priori par virement, sinon en espèces. La gestion d'une caisse en espèces est jugée trop contraignante pour le moment. Les permanences accompagnent l'ouverture d'un compte bancaire (par exemple Nickel).</p></div>
+</details>
+</div>
+</div>
+</div>
+
+</section><section class="section" id="charte" role="tabpanel">
+<h2 data-i18n="ch511">Charte &amp; fichier</h2>
+
+<h3 data-i18n="ch513">Fichier partagé de la caisse (simulé)</h3>
+<p data-i18n="ch514" data-i18n-mode="html" style="font-size:13.5px;color:var(--gray);">La charte prévoit un tableur partagé, consultable par tout le monde pendant les permanences et les AG. Seuls les montants apparaissent, avec des codes à la place des noms. Ici, le solde de départ est de <span data-sim="solde">4 200 €</span>.</p>
+<div aria-live="polite" class="fund-grid">
+<div class="fund-tile" data-i18n="ch515" data-i18n-mode="html"><span class="fund-k">Solde</span><span class="fund-v" id="t-solde">—</span></div>
+<div class="fund-tile" data-i18n="ch516" data-i18n-mode="html"><span class="fund-k">Membres bénéficiaires</span><span class="fund-v" id="t-membres">—</span></div>
+<div class="fund-tile" data-i18n="ch517" data-i18n-mode="html"><span class="fund-k">Réserve minimale (250 € × membres)</span><span class="fund-v" id="t-seuil">—</span></div>
+<div class="fund-tile" data-i18n="ch518" data-i18n-mode="html" id="t-marge-tile"><span class="fund-k">Marge</span><span class="fund-v" id="t-marge">—</span><span class="fund-s" id="t-places"></span></div>
+</div>
+<div class="table-scroll">
+<table class="ledger">
+<thead><tr><th data-i18n="ch745">Quand</th><th data-i18n="ch746">Code</th><th data-i18n="ch747">Opération</th><th class="num" data-i18n="ch748">Montant</th></tr></thead>
+<tbody>
+<tr class="old"><td data-i18n="ch734">mois dernier</td><td>T3K8</td><td data-i18n="ch735">Cotisation</td><td class="num">+5 €</td></tr>
+<tr class="old"><td data-i18n="ch736">mois dernier</td><td>H6P2</td><td data-i18n="ch737">Remboursement</td><td class="num">−18 €</td></tr>
+<tr class="old"><td data-i18n="ch738">mois dernier</td><td>Q9M4</td><td data-i18n="ch739">Cotisation de soutien</td><td class="num">+15 €</td></tr>
+<tr class="old"><td data-i18n="ch740">mois dernier</td><td>R4T9</td><td data-i18n="ch741">Cotisation</td><td class="num">+5 €</td></tr>
+<tr class="old"><td data-i18n="ch742">mois dernier</td><td>W2D5</td><td data-i18n="ch743">Remboursement</td><td class="num">−30 €</td></tr>
+<tr class="open-row"><td colspan="3" data-i18n="ch744">Solde à l'ouverture de la permanence</td><td class="num"><span data-sim="solde">4 200 €</span></td></tr>
+</tbody>
+<tbody id="ledger-now"></tbody>
+</table>
+</div>
+<button class="tool-btn dark" data-i18n="st_close" id="f-close" type="button">Ligne de clôture : +5 €</button><details class="repere ledger-form">
+<summary data-i18n="ch523">Mettre à jour le fichier (rôle du comité des finances)</summary>
+<div class="repere-body">
+<div class="form-row">
+<label>Code<input autocomplete="off" data-i18n-placeholder="ph_a759" id="f-code" maxlength="6" placeholder="ex. R4T9" type="text"/></label>
+<label>Opération
+          <select id="f-type">
+<option data-i18n="ch749" value="cotisation">Cotisation</option>
+<option data-i18n="ch750" value="soutien">Cotisation de soutien</option>
+<option data-i18n="ch751" value="don">Don ponctuel</option>
+<option data-i18n="ch752" value="remboursement">Remboursement</option>
+</select>
+</label>
+<label>Montant (€)<input data-i18n-placeholder="ph_a760" id="f-montant" min="0" placeholder="22" step="0.5" type="number"/></label>
+<button class="tool-btn dark" data-i18n="ch528" id="f-add" type="button">Ajouter la ligne</button>
+</div>
+<div class="form-row">
+<span class="form-label" data-i18n="ch529">Membres bénéficiaires</span>
+<button aria-label="Retirer un membre" class="tool-btn dark" data-i18n-aria-label="aria_a757" id="m-minus" type="button">−</button>
+<button aria-label="Ajouter un membre" class="tool-btn dark" data-i18n-aria-label="aria_a758" id="m-plus" type="button">+</button>
+<button class="tool-btn dark" data-i18n="ch530" id="f-undo" type="button">Annuler la dernière ligne</button>
+<button class="tool-btn dark" data-i18n="ch531" id="f-reset" type="button">Tout réinitialiser</button>
+</div>
+<p class="repere-open" data-i18n="ch532" data-i18n-mode="html">Le fichier est gardé dans ce navigateur. « Tout réinitialiser » remet <span data-sim="solde">4 200 €</span> et <span data-sim="membres">14</span> membres.</p>
+</div>
+</details>
+
+
+</section>
+
+
+
+
+<footer>
+<p data-i18n="ft729">SASP — Santé autogérée des sans-papiers à Bruxelles (SASP-BXL) · masp-bxl@bruxxel.org · Script de Simulation Théâtrale</p>
+<p data-i18n="ft730" data-i18n-mode="html">Jeu de rôle conçu et conduit par <a href="https://daqhris.com/" rel="noopener" target="_blank">Chris-Armel Iradukunda</a>, artiste en résidence à <a href="https://www.hectolitre.space/" rel="noopener" target="_blank">Hectolitre</a> (Marolles, Bruxelles). La SASP est créditée comme co-autrice.</p>
+<p data-i18n="ft731" data-i18n-mode="html">1ère simulation : le 4è jour de la résidence de <a href="https://www.instagram.com/p/DYXqUk2DPYW/" rel="noopener" target="_blank">Désorceler la Finance</a> avec des artistes de <a href="https://www.instagram.com/voixdesanspapiersbxl/" rel="noopener" target="_blank">La Voix des Sans Papiers</a> au Studio de <a href="https://bellone.be/" rel="noopener" target="_blank">La Bellone</a> · 15 Mai 2026</p>
+<p data-i18n="ft732" data-i18n-mode="html">2ème simulation : festival <a href="https://cifas.be/fr/event/2026/feral-2026/on-le-fait.html" rel="noopener" target="_blank">Feral 2026 (Cifas)</a>, Maison Pelgrims, Saint-Gilles · 24 septembre 2026 · co-conduite avec Camille Guiheneuf, du groupe initiateur de la SASP</p>
+<p data-i18n="ft733" data-i18n-mode="html">Droits de publication et réutilisation de l'outil dramaturgique &amp; interface web : <a href="https://github.com/daqhris/daqhris.github.io/blob/master/MASP_Script_Simulation.html" rel="noopener" target="_blank">Open Source sur GitHub</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en" rel="noopener" target="_blank">CC BY-NC 4.0</a> &amp; <a href="https://interoperable-europe.ec.europa.eu/sites/default/files/custom-page/attachment/2020-03/EUPL-1.2%20EN.txt" rel="noopener" target="_blank">EUPL 1.2</a></p>
+</footer>
+<script>
+/* ═════ Chiffres de la simulation ═════
+   Ils alimentent le fichier projeté et les scènes 0, 4 et 2.
+   Les modifier ici met à jour tous les textes marqués data-sim. */
+const SIM = { membres: 14, enRetard: 3, solde: 4200, reserve: 250, don: 50, nouveaux: 2 };
+
+/* ═════ i18n : dictionnaires EN / AR ═════
+   Le français est capturé depuis le DOM au chargement (voir harvestFr ci-dessous) :
+   il n'a donc pas besoin d'être dupliqué ici. */
+const I18N = {"en": {"aria_notice": "Name change notice", "hdr1": "Digital companion · play of 9 December 2026", "hdr2": "Lucid Dreams<br/>of a Health Without Papers", "hdr3": "Self-managed health for undocumented people (SASP-BXL). Ledger, cards and projection for the forum-theatre scenes. The non-profit's name stays fictional until the association is registered.", "hdr4": "Projection mode", "hdr5": "Expand the 1st simulation", "hdr6": "Hide the 1st simulation", "hdr16": "Exit projection mode (P)", "nav8": "Characters", "nav12": "Event Cards", "nav13": "Charter & Ledger", "pn54": "The Characters", "pn57": "Drop-in session", "pn64": "Drop-in session", "pn58": "Facilitator A — Reception & Reimbursements", "pn59": "Welcomes people at the entrance", "pn60": "Looks up the person's code in the projected ledger: dues up to date? waiting period over?", "pn61": "Checks that AMU was requested first and that the care is on the list", "pn62": "Prepares the reimbursement (bank transfer) and notes the code, date and amount", "pn63": "Refers exceptional and urgent cases to the management committee", "pn65": "Facilitator B — Registration & Information", "pn66": "Welcomes newcomers, explains SASP and AMU", "pn67": "Checks the criteria: undocumented, lives in the Brussels Region", "pn68": "Checks in the ledger whether the reserve allows a new admission (€250 per person); if not, waiting list", "pn69": "Adds them to the list, gives a code, refers to Medimmigrant, offers help opening a bank account", "pn70": "Takes notes for the session", "pn71": "Beneficiary", "pn78": "Beneficiary", "pn72": "Established member — Reimbursement request", "pn73": "Member for 4 months, dues up to date. Code: <strong>R4T9</strong>", "pn74": "Brings a prescription and the pharmacy receipt", "pn75": "Medication not reimbursed by AMU: €22", "pn76": "Applied for AMU at her CPAS. Waiting period over (1 month)", "pn77": "Speaks little French, comfortable if you speak slowly", "pn79": "Newcomer — First visit", "pn80": "Undocumented, lives in Brussels, coming for the first time", "pn81": "Heard about SASP from a friend", "pn82": "Doesn't know about AMU and hasn't applied yet", "pn83": "Has an 8-year-old son as a dependent", "pn84": "Wants to register and understand his rights", "pn85": "Ally member", "pn86": "Solidarity ally — Dues & donation", "pn87": "Pays €15/month, doesn't benefit from reimbursements", "pn88": "Comes to make a one-off donation of €50 for the reserve fund", "pn89": "Asks questions about the state of the finances", "pn90": "Would like to help run a future session", "pn91": "Management committee", "pn92": "Committee member — For the event cards", "pn93": "Steps in when an event card calls for it", "pn94": "Reviews exceptional and urgent requests", "pn95": "Prepares the agenda for the next General Assembly", "pn96": "Stays in contact with the finance and drop-in-sessions committees", "sc261": "Block 1 · Standard Reimbursement", "sc262": "Fatou — Medication Not Reimbursed by AMU", "sc263": "<span class=\"who-tag\">Alex</span>\n<span class=\"who-tag\">Fatou</span>", "sc264": "Fatou (approaches Alex's table with an envelope)", "sc265": "Good evening. I'm here for… the medication. I have the paper. My code is R4T9.", "sc266": "Alex (smiling)", "sc267": "Good evening Fatou! Welcome. Can you show me your proof of payment? The prescription and the pharmacy receipt, if you have them.", "sc268": "Fatou (takes out the documents)", "sc269": "Here. I paid 22 euros. I applied for AMU at my CPAS, but the pharmacist told me AMU doesn't cover this.", "sc270": "Alex (looks up R4T9 in the projected ledger)", "sc271": "I see: you've been a member for 4 months, your dues are up to date and the waiting period is over. The medication is on prescription, AMU doesn't cover it, and it's on the SASP's reimbursement list. You're also far from the annual cap. So yes, SASP can reimburse.\n\n[Alex notes it on the session log sheet: code, date, amount. No name, no type of care: the shared ledger shows only amounts.]", "sc272": "Thank you. Can I get the money tonight, or by bank transfer?", "sc273": "We prefer bank transfers — it's safer and more transparent. Do you have a Nickel account or another account? Write your IBAN on this paper for me, without saying it out loud. I'll make the transfer now, with your code as the reference.", "sc274": "At the keyboard, the team (playing the finance committee) adds the line to the projected ledger: R4T9, reimbursement, €22. Alex confirms the transaction to Fatou in writing (a simple little slip). Ideal scene length: 8 to 12 minutes.", "sc275": "Discussion Moment", "sc276": "What did Alex check, and in what order? Did he forget anything?", "sc277": "Which proof of payment to accept: the original receipt, a photo, a bank statement?", "sc278": "Who has access to the account to make the transfer?", "sc279": "What the Charter Says", "sc280": "AMU must be requested first. SASP reimburses medication that is prescribed <em>and</em> not reimbursed by AMU, after a 1-month waiting period, if the person's dues are up to date. Reimbursement requires proof of payment. There's an annual cap per person. Transactions are, in principle, made by bank transfer. The shared ledger shows only amounts, anonymously.", "sc281": "<strong>Not specified by the charter:</strong>", "sc282": "The accepted formats for proof of payment", "sc283": "The amount of the annual cap", "sc284": "Who carries out the transfers during the session (the charter entrusts the finance committee with keeping the ledger up to date)", "ev423": "Event Cards", "ev425": "Print the Cards (A4, 4 per page, 8 cards)", "ev426": "Card No. 1 · Unclear Rule", "ev427": "Someone Has Lost Their Proof of Payment", "ev428": "A beneficiary paid for their medication but didn't keep the receipt. They only have a text message from their bank. Is that enough?", "ev429": "<strong>Who plays:</strong> Alex + a beneficiary", "ev430": "<strong>To discuss:</strong> Original, photo, or statement: what do we accept? Who decides in case of doubt?", "ev431": "What the Charter Says", "ev438": "What the Charter Says", "ev445": "What the Charter Says", "ev452": "What the Charter Says", "ev459": "What the Charter Says", "ev466": "What the Charter Says", "ev473": "What the Charter Says", "ev480": "What the Charter Says", "ev432": "The charter requires proof of payment for reimbursement, without saying which formats are accepted.", "ev433": "Card No. 2 · Financial Emergency", "ev434": "The Fund Drops Below the Minimum Reserve", "ev435": "Looking at the ledger, Alex sees the balance has dropped below the minimum reserve (€250 per person per year). Who tells whom? What happens to new registrations? Do reimbursements continue?", "ev436": "<strong>Who plays:</strong> Alex, Sam + a management committee member (Rania)", "ev437": "<strong>To discuss:</strong> What's the first decision? Who makes it?", "ev439": "A new person is only admitted if the fund is sufficient. Dues and reimbursement amounts can be adjusted based on available money. An exceptional General Assembly is possible in an emergency. The charter doesn't provide for an automatic alert.", "ev440": "Card No. 3 · Exceptional Case", "ev441": "Dues in Arrears, Urgent Medication", "ev442": "A member is 2 months behind on dues. He needs €75 of medication for a chronic treatment. The management committee isn't at full strength tonight. Can he be reimbursed? Who decides?", "ev443": "<strong>Who plays:</strong> Alex, a beneficiary + Rania", "ev444": "<strong>To discuss:</strong> Do we reimburse partially, fully, not at all? What plan for the dues?", "ev446": "You must be up to date on dues to be reimbursed. The management committee reviews exceptional and urgent requests. The charter proposes two options: either it doesn't decide (the decision goes to the General Assembly, including an exceptional one), or it has a mandate up to an amount to be defined, reporting back at the next Assembly. The Assembly also reviews the case of people who no longer pay dues.", "ev447": "Card No. 4 · Internal Conflict", "ev448": "A Beneficiary Disputes a Refusal", "ev449": "Someone believes they should have been reimbursed. They're angry and saying so loudly. How do you stay calm? Who do you refer them to? Who has the final word?", "ev450": "<strong>Who plays:</strong> Alex + a beneficiary + a conflict resolution committee member", "ev451": "<strong>To discuss:</strong> What do you say in the moment? When do you bring in the committee?", "ev453": "The conflict resolution committee helps beneficiaries in conflict find a compromise, or calls on outside mediators. The Assembly settles disputes. The charter sets no deadline.", "ev454": "Card No. 5 · Good Surprise", "ev455": "A Large Unexpected Donation Arrives", "ev456": "An ally sends €500 without warning. Who decides how to use it? Should it be announced? Can this donation be used for something other than the reserve fund?", "ev457": "<strong>Who plays:</strong> Sam, Claire + a finance committee member", "ev458": "<strong>To discuss:</strong> What gets noted in the ledger? Who reports it to the General Assembly?", "ev460": "One-off donations (any amount) feed the reserve fund. Fund management is discussed at the General Assembly. The charter makes no special provision for large donations.", "ev461": "Card No. 6 · Unexpected Question", "ev462": "A Journalist Wants to Interview Members", "ev463": "Someone introduces themselves as a journalist and wants to document SASP. Members are anonymous and vulnerable. How do you react? Who decides to accept or refuse?", "ev464": "<strong>Who plays:</strong> Alex, Sam + a journalist", "ev465": "<strong>To discuss:</strong> What do you answer tonight? Who does the request get passed to?", "ev467": "Members' anonymity is preserved. Collective decisions are made by consensus at the General Assembly. The charter says nothing about the press.", "ev468": "Card No. 7 · Cap", "ev469": "Someone Reaches Their Annual Cap", "ev470": "Alex notices a member has reached their annual reimbursement cap and is submitting a new request. What do you say? Who looks for a solution?", "ev471": "<strong>Who plays:</strong> Alex + a beneficiary + Rania", "ev472": "<strong>To discuss:</strong> What answer do you give the person, tonight?", "ev474": "An annual reimbursement cap per person is set. If exceeded, the governing bodies meet to propose a solution, which the Assembly must approve. The amount of the cap isn't fixed.", "ev475": "Card No. 8 · Practical", "ev476": "Someone Doesn't Have a Bank Account", "ev477": "Someone without an account needs a quick reimbursement and can't receive a bank transfer. SASP has no cash box. What do you suggest?", "ev478": "<strong>Who plays:</strong> Alex, Sam + a beneficiary", "ev479": "<strong>To discuss:</strong> How do you help today? What should be planned for next time?", "ev481": "Transactions are, in principle, made by bank transfer, otherwise in cash. Managing a cash box is considered too cumbersome for now. Sessions help with opening a bank account (a Nickel account, for instance).", "ch511": "Charter & Ledger", "ch513": "Shared Fund Ledger (simulated)", "ch514": "The charter provides for a shared spreadsheet, viewable by everyone during sessions and General Assemblies. Only amounts appear, with codes instead of names. Here, the starting balance is <span data-sim=\"solde\">4 200 €</span>.", "ch515": "<span class=\"fund-k\">Balance</span><span class=\"fund-v\" id=\"t-solde\">—</span>", "ch516": "<span class=\"fund-k\">Beneficiary Members</span><span class=\"fund-v\" id=\"t-membres\">—</span>", "ch517": "<span class=\"fund-k\">Minimum Reserve (€250 × members)</span><span class=\"fund-v\" id=\"t-seuil\">—</span>", "ch518": "<span class=\"fund-k\">Margin</span><span class=\"fund-v\" id=\"t-marge\">—</span><span class=\"fund-s\" id=\"t-places\"></span>", "ch745": "When", "ch746": "Code", "ch747": "Operation", "ch748": "Amount", "ch523": "Update the Ledger (finance committee's role)", "ch735": "Dues", "ch741": "Dues", "ch749": "Dues", "ch739": "Ally Dues", "ch750": "Ally Dues", "ch751": "One-off Donation", "ch737": "Reimbursement", "ch743": "Reimbursement", "ch752": "Reimbursement", "ch528": "Add the Line", "ch529": "Beneficiary Members", "ch530": "Undo Last Line", "ch531": "Reset Everything", "ch532": "The ledger is kept in this browser. “Reset Everything” restores <span data-sim=\"solde\">4 200 €</span> and <span data-sim=\"membres\">14</span> members.", "ch734": "last month", "ch736": "last month", "ch738": "last month", "ch740": "last month", "ch742": "last month", "ch744": "Balance at the Start of the Session", "ft729": "SASP — Self-managed health for undocumented people in Brussels (SASP-BXL) · masp-bxl@bruxxel.org · Theatrical Simulation Script", "ft730": "Role-play devised and led by <a href=\"https://daqhris.com/\" rel=\"noopener\" target=\"_blank\">Chris-Armel Iradukunda</a>, artist in residence at <a href=\"https://www.hectolitre.space/\" rel=\"noopener\" target=\"_blank\">Hectolitre</a> (Marolles, Brussels). SASP is credited as co-author.", "ft731": "1st simulation: the 4th day of the <a href=\"https://www.instagram.com/p/DYXqUk2DPYW/\" rel=\"noopener\" target=\"_blank\">Désorceler la Finance</a> residency, with artists from <a href=\"https://www.instagram.com/voixdesanspapiersbxl/\" rel=\"noopener\" target=\"_blank\">La Voix des Sans Papiers</a>, at the Studio of <a href=\"https://bellone.be/\" rel=\"noopener\" target=\"_blank\">La Bellone</a> · 15 May 2026", "ft732": "2nd simulation: <a href=\"https://cifas.be/fr/event/2026/feral-2026/on-le-fait.html\" rel=\"noopener\" target=\"_blank\">Feral 2026 (Cifas)</a> festival, Maison Pelgrims, Saint-Gilles · 24 September 2026 · co-led with Camille Guiheneuf, from SASP's founding group", "ft733": "Publication and reuse rights for the dramaturgical tool &amp; web interface: <a href=\"https://github.com/daqhris/daqhris.github.io/blob/master/MASP_Script_Simulation.html\" rel=\"noopener\" target=\"_blank\">Open Source on GitHub</a> · <a href=\"https://creativecommons.org/licenses/by-nc/4.0/deed.en\" rel=\"noopener\" target=\"_blank\">CC BY-NC 4.0</a> &amp; <a href=\"https://interoperable-europe.ec.europa.eu/sites/default/files/custom-page/attachment/2020-03/EUPL-1.2%20EN.txt\" rel=\"noopener\" target=\"_blank\">EUPL 1.2</a>", "meta_a753": "Script for the role-play “A Drop-in Session of the SASP” — simulation No. 2, Feral 2026, Maison Pelgrims, Saint-Gilles.", "ttl_a754": "Shortcut: P", "aria_a755": "Display", "aria_a756": "Sections", "aria_a757": "Remove a member", "aria_a758": "Add a member", "ph_a759": "e.g. R4T9", "ph_a760": "22", "st_scene1": "Scene 1", "st_close": "Closing line: +5 €"}, "ar": {"aria_notice": "إشعار بتغيير الاسم", "hdr1": "الرفيق الرقمي · عرض 9 ديسمبر 2026", "hdr2": "أحلام واعية<br/>عن صحة بلا أوراق", "hdr3": "الصحة المُدارة ذاتيًا للأشخاص بلا أوراق (SASP-BXL). السجلّ والبطاقات والعرض لمشاهد مسرح المنتدى. يبقى اسم الجمعية خياليًا إلى حين تسجيلها.", "hdr4": "وضع العرض", "hdr5": "فتح المحاكاة الأولى", "hdr6": "إخفاء المحاكاة الأولى", "hdr16": "الخروج من وضع العرض (P)", "nav8": "الشخصيات", "nav12": "بطاقات الأحداث", "nav13": "الميثاق والسجل", "pn54": "الشخصيات", "pn57": "جلسة الاستقبال", "pn64": "جلسة الاستقبال", "pn58": "الميسّر/ة أ — الاستقبال واسترداد المصاريف", "pn59": "يستقبل الأشخاص عند المدخل", "pn60": "يبحث عن رمز الشخص في السجل المعروض: هل الاشتراكات محدّثة؟ هل انتهت فترة الانتظار؟", "pn61": "يتحقق من أن AMU طُلبت أولًا وأن نوع الرعاية مدرج في القائمة", "pn62": "يُجهّز الاسترداد (تحويل بنكي) ويدوّن الرمز والتاريخ والمبلغ", "pn63": "يحيل الحالات الاستثنائية والعاجلة إلى لجنة التسيير", "pn65": "الميسّر/ة ب — التسجيل والمعلومات", "pn66": "يستقبل القادمين الجدد، ويشرح SASP وAMU", "pn67": "يتحقق من الشروط: بدون أوراق، ويقيم في إقليم بروكسل", "pn68": "يتحقق من السجل إن كان الاحتياطي يسمح باستقبال عضو جديد (250 € للشخص)؛ وإلا، فقائمة الانتظار", "pn69": "يُدرجه في القائمة، ويمنحه رمزًا، ويوجّهه إلى Medimmigrant، ويقترح مرافقته لفتح حساب بنكي", "pn70": "يدوّن ملاحظات الجلسة", "pn71": "مستفيد/ة", "pn78": "مستفيد/ة", "pn72": "عضو مستقر/ة — طلب استرداد", "pn73": "عضو منذ 4 أشهر، والاشتراكات محدّثة. الرمز: <strong>R4T9</strong>", "pn74": "تُحضر وصفة طبية وإيصال الصيدلية", "pn75": "أدوية غير مُسترجعة من AMU: 22 €", "pn76": "طلبت AMU من CPAS الخاص بها. انتهت فترة الانتظار (شهر واحد)", "pn77": "تتحدث الفرنسية قليلًا، وتشعر بارتياح إن تحدثتم ببطء", "pn79": "قادم/ة جديد/ة — الزيارة الأولى", "pn80": "بدون أوراق، يقيم في بروكسل، يأتي لأول مرة", "pn81": "سمع عن SASP من صديق", "pn82": "لا يعرف AMU ولم يطلبها بعد", "pn83": "لديه ابن يبلغ 8 سنوات يعيله", "pn84": "يريد التسجيل وفهم حقوقه", "pn85": "عضو داعم", "pn86": "حليفة متضامنة — اشتراك وتبرّع", "pn87": "تدفع اشتراكًا شهريًا قدره 15 €، ولا تستفيد من الاستردادات", "pn88": "تأتي لتقديم تبرّع لمرة واحدة بقيمة 50 € لصندوق الاحتياطي", "pn89": "تطرح أسئلة حول الوضع المالي", "pn90": "تودّ المساعدة في إدارة جلسة قادمة", "pn91": "لجنة التسيير", "pn92": "عضو في اللجنة — من أجل بطاقات الأحداث", "pn93": "يتدخّل عندما تستدعي بطاقة حدث ذلك", "pn94": "يدرس الطلبات الاستثنائية والعاجلة", "pn95": "يُعدّ جدول أعمال الجمعية العامة القادمة", "pn96": "يبقى على تواصل مع اللجنة المالية ولجنة جلسات الاستقبال", "sc261": "المحور 1 · استرداد عادي", "sc262": "فاتو — أدوية غير مسترجعة من AMU", "sc263": "<span class=\"who-tag\">أليكس</span>\n<span class=\"who-tag\">فاتو</span>", "sc264": "فاتو (تقترب من طاولة أليكس بظرف بيدها)", "sc265": "مساء الخير. أتيت من أجل... الأدوية. معي الورقة. رمزي هو R4T9.", "sc266": "أليكس (مبتسمًا/ة)", "sc267": "مساء الخير فاتو! أهلًا بك. هل يمكنك أن تُريني إثبات الدفع؟ الوصفة الطبية وإيصال الصيدلية، إن كانا معك.", "sc268": "فاتو (تُخرج الوثائق)", "sc269": "تفضّل. دفعتُ 22 يورو. طلبتُ AMU من CPAS الخاص بي، لكن الصيدلانية قالت لي إن AMU لا تُسترجع هذا.", "sc270": "أليكس (يبحث عن R4T9 في السجل المعروض)", "sc271": "أرى: أنتِ عضو منذ 4 أشهر، واشتراكاتك محدّثة، وانتهت فترة الانتظار. الدواء بوصفة طبية، ولا تغطيه AMU، وهو ضمن قائمة ما تسترده SASP. كما أنك بعيدة عن السقف السنوي. إذن نعم، يمكن لـ SASP أن تسترد ثمنه.\n\n[يدوّن أليكس على ورقة متابعة الجلسة: الرمز، التاريخ، المبلغ. دون اسم، ودون نوع الرعاية: السجل المشترك يُظهر المبالغ فقط.]", "sc272": "شكرًا. هل يمكنني الحصول على المال الليلة أم عبر تحويل بنكي؟", "sc273": "نفضّل التحويلات البنكية — فهي أكثر أمانًا وشفافية. هل لديك حساب Nickel أو حساب آخر؟ اكتبي لي رقم IBAN على هذه الورقة، دون قوله بصوت عالٍ. سأقوم بالتحويل الآن، مع رمزك كمرجع.", "sc274": "عند لوحة المفاتيح، يضيف الفريق (بدور اللجنة المالية) السطر إلى السجل المعروض: R4T9، استرداد، 22 €. يؤكد أليكس المعاملة لفاتو كتابيًا (إيصال بسيط صغير). المدة المثالية للمشهد: من 8 إلى 12 دقيقة.", "sc275": "لحظة نقاش", "sc276": "ما الذي تحقق منه أليكس، وبأي ترتيب؟ هل نسي شيئًا؟", "sc277": "أي إثبات دفع نقبله: الإيصال الأصلي، أم صورة له، أم كشف حساب بنكي؟", "sc278": "من لديه صلاحية الوصول إلى الحساب لإجراء التحويل؟", "sc279": "ما يقوله الميثاق", "sc280": "يجب طلب AMU أولًا. تسترد SASP ثمن الأدوية الموصوفة <em>و</em>غير المُسترجعة من AMU، بعد فترة انتظار شهر واحد، إذا كان الشخص في وضع اشتراك سليم. يتم الاسترداد بتقديم إثبات دفع. هناك سقف سنوي لكل شخص. تتم المعاملات مبدئيًا عبر التحويل البنكي. يُظهر السجل المشترك المبالغ فقط، بشكل مجهول.", "sc281": "<strong>لم يحدده الميثاق:</strong>", "sc282": "الصيغ المقبولة لإثبات الدفع", "sc283": "قيمة السقف السنوي", "sc284": "من ينفّذ التحويلات أثناء الجلسة (يُسند الميثاق إلى اللجنة المالية مهمة تحديث السجل)", "ev423": "بطاقات الأحداث", "ev425": "طباعة البطاقات (A4، 4 في كل صفحة، 8 بطاقات)", "ev426": "البطاقة رقم 1 · قاعدة غامضة", "ev427": "شخص فقد إثبات الدفع الخاص به", "ev428": "دفع مستفيد ثمن أدويته لكنه لم يحتفظ بالإيصال. لديه فقط رسالة نصية من بنكه. هل يكفي ذلك؟", "ev429": "<strong>من يلعب:</strong> أليكس + شخص مستفيد", "ev430": "<strong>للنقاش:</strong> الأصل، أم صورة، أم كشف حساب: ماذا نقبل؟ ومن يقرر في حال الشك؟", "ev431": "ما يقوله الميثاق", "ev438": "ما يقوله الميثاق", "ev445": "ما يقوله الميثاق", "ev452": "ما يقوله الميثاق", "ev459": "ما يقوله الميثاق", "ev466": "ما يقوله الميثاق", "ev473": "ما يقوله الميثاق", "ev480": "ما يقوله الميثاق", "ev432": "يتطلّب الميثاق إثبات دفع من أجل الاسترداد، دون تحديد الصيغ المقبولة.", "ev433": "البطاقة رقم 2 · طارئ مالي", "ev434": "الصندوق ينخفض دون الاحتياطي الأدنى", "ev435": "بالنظر إلى السجل، يلاحظ أليكس أن الرصيد انخفض دون الاحتياطي الأدنى (250 € للشخص في السنة). من يُبلغ من؟ ماذا يحدث لتسجيل الأشخاص الجدد؟ هل تستمر الاستردادات؟", "ev436": "<strong>من يلعب:</strong> أليكس، سام + عضو من لجنة التسيير (رانيا)", "ev437": "<strong>للنقاش:</strong> ما هو القرار الأول؟ ومن يتخذه؟", "ev439": "لا يُقبل شخص جديد إلا إذا كان الصندوق كافيًا. يمكن تعديل مبالغ الاشتراكات والاستردادات وفق الأموال المتاحة. يمكن عقد جمعية عامة استثنائية في حال الطوارئ. لا ينص الميثاق على تنبيه تلقائي.", "ev440": "البطاقة رقم 3 · حالة استثنائية", "ev441": "اشتراك متأخر، أدوية عاجلة", "ev442": "عضو متأخر شهرين في اشتراكه. يحتاج إلى أدوية بقيمة 75 € لعلاج مزمن. لجنة التسيير غير مكتملة الليلة. هل يمكن استرداد المبلغ؟ ومن يقرر؟", "ev443": "<strong>من يلعب:</strong> أليكس، شخص مستفيد + رانيا", "ev444": "<strong>للنقاش:</strong> هل نسترد جزئيًا، أم كليًا، أم لا نسترد شيئًا؟ وما هي الخطة بخصوص الاشتراكات؟", "ev446": "يجب أن تكون في وضع اشتراك سليم لتحصل على الاسترداد. تدرس لجنة التسيير الطلبات الاستثنائية والعاجلة. يقترح الميثاق خيارين: إما ألا تقرر اللجنة (يعود القرار للجمعية العامة، بما فيها جمعية استثنائية)، أو أن يكون لها تفويض حتى مبلغ يُحدَّد لاحقًا، مع تقرير للجمعية العامة القادمة. كما تدرس الجمعية العامة حالة من توقفوا عن الاشتراك.", "ev447": "البطاقة رقم 4 · نزاع داخلي", "ev448": "مستفيد يعترض على رفض", "ev449": "يعتقد شخص أنه كان يجب استرداد مبلغه. إنه غاضب ويعبّر عن ذلك بصوت عالٍ. كيف نحافظ على الهدوء؟ إلى من نوجّهه؟ ومن له الكلمة الفصل؟", "ev450": "<strong>من يلعب:</strong> أليكس + شخص مستفيد + عضو من لجنة حل النزاعات", "ev451": "<strong>للنقاش:</strong> ماذا نقول في تلك اللحظة؟ ومتى نلجأ إلى اللجنة؟", "ev453": "ترافق لجنة حل النزاعات المستفيدين المتنازعين لإيجاد حل توافقي، أو تستعين بمتدخلين خارجيين. تفصل الجمعية العامة في حال النزاع. لا يحدد الميثاق مهلة زمنية لذلك.", "ev454": "البطاقة رقم 5 · مفاجأة سارة", "ev455": "يصل تبرّع كبير غير متوقع", "ev456": "يرسل داعم 500 € دون سابق إنذار. من يقرر كيفية استخدامه؟ هل يجب الإعلان عنه؟ هل يمكن استخدام هذا التبرّع لغير صندوق الاحتياطي؟", "ev457": "<strong>من يلعب:</strong> سام، كلير + عضو من اللجنة المالية", "ev458": "<strong>للنقاش:</strong> ماذا يُدوَّن في السجل؟ ومن يُبلغ الجمعية العامة بذلك؟", "ev460": "تغذّي التبرّعات لمرة واحدة (بأي مبلغ) صندوق الاحتياطي. تُناقش إدارة الصندوق في الجمعية العامة. لا ينص الميثاق على شيء خاص بالتبرّعات الكبيرة.", "ev461": "البطاقة رقم 6 · سؤال غير متوقع", "ev462": "صحفي/ة يريد إجراء مقابلة مع أعضاء", "ev463": "يقدّم شخص نفسه كصحفي ويريد توثيق SASP. الأعضاء مجهولو الهوية وفي وضع هش. كيف نتصرف؟ ومن يقرر القبول أو الرفض؟", "ev464": "<strong>من يلعب:</strong> أليكس، سام + صحفي/ة", "ev465": "<strong>للنقاش:</strong> بماذا نجيب الليلة؟ ولمن يُحال الطلب؟", "ev467": "يُحافَظ على سرية هوية الأعضاء. تُتخذ القرارات الجماعية بالتوافق في الجمعية العامة. لا يتطرّق الميثاق إلى الصحافة.", "ev468": "البطاقة رقم 7 · السقف", "ev469": "شخص يبلغ سقفه السنوي", "ev470": "يلاحظ أليكس أن عضوًا بلغ سقفه السنوي للاسترداد ويقدّم طلبًا جديدًا. بماذا نجيب؟ ومن يبحث عن حل؟", "ev471": "<strong>من يلعب:</strong> أليكس + شخص مستفيد + رانيا", "ev472": "<strong>للنقاش:</strong> بأي جواب نردّ على الشخص، الليلة؟", "ev474": "تم تحديد سقف سنوي للاسترداد لكل شخص. في حال تجاوزه، تجتمع الهيئات الإدارية لاقتراح حل، يجب أن توافق عليه الجمعية العامة. لم يُحدَّد مبلغ السقف.", "ev475": "البطاقة رقم 8 · عملي", "ev476": "شخص ليس لديه حساب بنكي", "ev477": "شخص بلا حساب بحاجة إلى استرداد سريع ولا يمكنه استقبال تحويل بنكي. لا تملك SASP صندوقًا نقديًا. ماذا نقترح؟", "ev478": "<strong>من يلعب:</strong> أليكس، سام + شخص مستفيد", "ev479": "<strong>للنقاش:</strong> كيف نساعد اليوم؟ وماذا نُعدّ لما بعد؟", "ev481": "تتم المعاملات مبدئيًا عبر التحويل البنكي، وإلا فنقدًا. تُعتبر إدارة صندوق نقدي مرهقة أكثر من اللازم في الوقت الراهن. تساعد الجلسات في فتح حساب بنكي (مثل حساب Nickel).", "ch511": "الميثاق والسجل", "ch513": "السجل المشترك للصندوق (محاكى)", "ch514": "ينص الميثاق على جدول مشترك، يمكن للجميع الاطلاع عليه أثناء الجلسات والجمعيات العامة. تظهر فيه المبالغ فقط، مع رموز بدل الأسماء. هنا، الرصيد الأولي هو <span data-sim=\"solde\">4 200 €</span>.", "ch515": "<span class=\"fund-k\">الرصيد</span><span class=\"fund-v\" id=\"t-solde\">—</span>", "ch516": "<span class=\"fund-k\">الأعضاء المستفيدون</span><span class=\"fund-v\" id=\"t-membres\">—</span>", "ch517": "<span class=\"fund-k\">الاحتياطي الأدنى (250 € × عدد الأعضاء)</span><span class=\"fund-v\" id=\"t-seuil\">—</span>", "ch518": "<span class=\"fund-k\">الهامش</span><span class=\"fund-v\" id=\"t-marge\">—</span><span class=\"fund-s\" id=\"t-places\"></span>", "ch745": "متى", "ch746": "الرمز", "ch747": "العملية", "ch748": "المبلغ", "ch523": "تحديث السجل (دور اللجنة المالية)", "ch735": "اشتراك", "ch741": "اشتراك", "ch749": "اشتراك", "ch739": "اشتراك داعم", "ch750": "اشتراك داعم", "ch751": "تبرّع لمرة واحدة", "ch737": "استرداد", "ch743": "استرداد", "ch752": "استرداد", "ch528": "إضافة السطر", "ch529": "الأعضاء المستفيدون", "ch530": "التراجع عن آخر سطر", "ch531": "إعادة ضبط كل شيء", "ch532": "يُحفظ السجل في هذا المتصفح. «إعادة ضبط كل شيء» تعيده إلى <span data-sim=\"solde\">4 200 €</span> و<span data-sim=\"membres\">14</span> عضوًا.", "ch734": "الشهر الماضي", "ch736": "الشهر الماضي", "ch738": "الشهر الماضي", "ch740": "الشهر الماضي", "ch742": "الشهر الماضي", "ch744": "الرصيد عند افتتاح الجلسة", "ft729": "SASP — الصحة ذاتية التسيير للأشخاص بدون أوراق في بروكسل (SASP-BXL) · masp-bxl@bruxxel.org · نص محاكاة مسرحية", "ft730": "تصميم وإدارة لعبة الأدوار: <a href=\"https://daqhris.com/\" rel=\"noopener\" target=\"_blank\">كريس-أرميل إيراديكوندا</a>، فنان مقيم في <a href=\"https://www.hectolitre.space/\" rel=\"noopener\" target=\"_blank\">Hectolitre</a> (Marolles، بروكسل). وتُنسَب SASP كمؤلفة مشاركة.", "ft731": "المحاكاة الأولى: اليوم الرابع من إقامة <a href=\"https://www.instagram.com/p/DYXqUk2DPYW/\" rel=\"noopener\" target=\"_blank\">Désorceler la Finance</a>، مع فنانين من <a href=\"https://www.instagram.com/voixdesanspapiersbxl/\" rel=\"noopener\" target=\"_blank\">La Voix des Sans Papiers</a>، في استوديو <a href=\"https://bellone.be/\" rel=\"noopener\" target=\"_blank\">La Bellone</a> · 15 مايو 2026", "ft732": "المحاكاة الثانية: مهرجان <a href=\"https://cifas.be/fr/event/2026/feral-2026/on-le-fait.html\" rel=\"noopener\" target=\"_blank\">Feral 2026 (Cifas)</a>، Maison Pelgrims، Saint-Gilles · 24 سبتمبر 2026 · بإدارة مشتركة مع كاميل غيهنوف، من المجموعة المؤسِّسة لـ SASP", "ft733": "حقوق النشر وإعادة الاستخدام لأداة الدراماتورجيا وواجهة الويب: <a href=\"https://github.com/daqhris/daqhris.github.io/blob/master/MASP_Script_Simulation.html\" rel=\"noopener\" target=\"_blank\">مفتوحة المصدر على GitHub</a> · <a href=\"https://creativecommons.org/licenses/by-nc/4.0/deed.en\" rel=\"noopener\" target=\"_blank\">CC BY-NC 4.0</a> &amp; <a href=\"https://interoperable-europe.ec.europa.eu/sites/default/files/custom-page/attachment/2020-03/EUPL-1.2%20EN.txt\" rel=\"noopener\" target=\"_blank\">EUPL 1.2</a>", "meta_a753": "نص لعبة تمثيل الأدوار «جلسة استقبال تابعة لـ SASP» — المحاكاة رقم 2، Feral 2026، Maison Pelgrims، Saint-Gilles.", "ttl_a754": "اختصار: P", "aria_a755": "العرض", "aria_a756": "الأقسام", "aria_a757": "إزالة عضو", "aria_a758": "إضافة عضو", "ph_a759": "مثال: R4T9", "ph_a760": "22", "st_scene1": "المشهد 1", "st_close": "سطر الختام: +5 €"}};
+
+/* petites chaînes propres au JS (barre de fonds, libellés d'opération, bascules) */
+const UI = {
+  fr: {
+    fundsLabel: 'Fonds simulé · solde', membresLabel: 'membres', reserveLabel: 'réserve minimale',
+    manque: 'manque', marge: 'marge', admissionsClosed: '— plus de nouvelles admissions',
+    place1: 'place', places: 'places', voirFichier: 'Voir le fichier',
+    sousReserve: 'Sous la réserve : pas de nouvelles admissions',
+    placesPour: 'pour de nouveaux membres', ceSoir: 'ce soir',
+    sim1Hide: 'Masquer la 1ère simulation', sim1Show: 'Afficher la 1ère simulation',
+    sim1Open: 'Déplier la 1ère simulation', sim1Close: 'Replier la 1ère simulation',
+    op: { cotisation: 'Cotisation', soutien: 'Cotisation de soutien', don: 'Don ponctuel', remboursement: 'Remboursement' }
+  },
+  en: {
+    fundsLabel: 'Simulated fund · balance', membresLabel: 'members', reserveLabel: 'minimum reserve',
+    manque: 'shortfall', marge: 'margin', admissionsClosed: '\u2014 no more new admissions',
+    place1: 'spot', places: 'spots', voirFichier: 'See the ledger',
+    sousReserve: 'Below reserve: no new admissions',
+    placesPour: 'for new members', ceSoir: 'tonight',
+    sim1Hide: 'Hide the 1st simulation', sim1Show: 'Show the 1st simulation',
+    sim1Open: 'Expand the 1st simulation', sim1Close: 'Collapse the 1st simulation',
+    op: { cotisation: 'Dues', soutien: 'Ally Dues', don: 'One-off Donation', remboursement: 'Reimbursement' }
+  },
+  ar: {
+    fundsLabel: 'الصندوق المحاكى · الرصيد', membresLabel: 'أعضاء', reserveLabel: 'الاحتياطي الأدنى',
+    manque: 'نقص', marge: 'هامش', admissionsClosed: '— لا مزيد من القبول الجديد',
+    place1: 'مكان', places: 'مكان', voirFichier: 'عرض السجل',
+    sousReserve: 'دون الاحتياطي: لا قبول جديد',
+    placesPour: 'لأعضاء جدد', ceSoir: 'الليلة',
+    sim1Hide: 'إخفاء المحاكاة الأولى', sim1Show: 'إظهار المحاكاة الأولى',
+    sim1Open: 'فتح المحاكاة الأولى', sim1Close: 'طي المحاكاة الأولى',
+    op: { cotisation: 'اشتراك', soutien: 'اشتراك داعم', don: 'تبرّع لمرة واحدة', remboursement: 'استرداد' }
+  }
+};
+
+(function () {
+  'use strict';
+  const nf = new Intl.NumberFormat('fr-BE', { maximumFractionDigits: 2 });
+  const eur = n => nf.format(n) + '\u00a0€';
+  const $ = id => document.getElementById(id);
+
+  /* textes dérivés (data-sim) : le formatage des nombres reste identique dans les trois langues,
+     pour que les montants restent directement comparables pendant l'atelier. */
+  (function fillSim() {
+    const seuil = SIM.membres * SIM.reserve, solde1 = SIM.solde + SIM.don, m2 = SIM.membres + SIM.nouveaux;
+    const d = {
+      solde: eur(SIM.solde), membres: String(SIM.membres), ajour: String(SIM.membres - SIM.enRetard),
+      retard: String(SIM.enRetard), seuil: eur(seuil), solde1: eur(solde1),
+      places1: String(Math.max(0, Math.floor((solde1 - seuil) / SIM.reserve))),
+      membres2: String(m2), seuil2: eur(m2 * SIM.reserve), don: eur(SIM.don), reserve: eur(SIM.reserve)
+    };
+    document.querySelectorAll('[data-sim]').forEach(el => { const k = el.getAttribute('data-sim'); if (k in d) el.textContent = d[k]; });
+  })();
+
+  /* onglets */
+  const TABS = Array.from(document.querySelectorAll('.nav-btn')).map(b => b.dataset.target);
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.show = function (id, noScroll, noHash) {
+    if (!TABS.includes(id)) id = TABS[0];
+    document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === id));
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      const on = b.dataset.target === id;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) { const nv = $('nav'); if (nv.scrollWidth > nv.clientWidth) nv.scrollTo({ left: Math.max(0, b.offsetLeft - (nv.clientWidth - b.offsetWidth) / 2) }); }
+    });
+    if (!noHash) { try { history.replaceState(null, '', '#' + id); } catch (e) {} }
+    if (!noScroll) window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  const current = () => (TABS.find(t => document.getElementById(t).classList.contains('active')) || TABS[0]);
+
+  /* ═════ i18n : moteur de traduction ═════ */
+  const FR = {}; // capturé depuis le DOM tel qu'écrit à l'origine (voir plus bas)
+  const FR_ATTR = {};
+  const I18N_ATTRS = ['title', 'aria-label', 'placeholder', 'alt', 'content'];
+
+  function harvestFr() {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      FR[key] = el.getAttribute('data-i18n-mode') === 'html' ? el.innerHTML : el.textContent;
+    });
+    I18N_ATTRS.forEach(attr => {
+      document.querySelectorAll('[data-i18n-' + attr + ']').forEach(el => {
+        const key = el.getAttribute('data-i18n-' + attr);
+        FR_ATTR[key] = el.getAttribute(attr === 'content' ? 'content' : attr);
+      });
+    });
+    const titleEl = document.querySelector('title[data-i18n-key]');
+    if (titleEl) FR_ATTR[titleEl.getAttribute('data-i18n-key')] = document.title;
+  }
+  harvestFr();
+
+  let lang = 'fr';
+  try { const saved = localStorage.getItem('sasp-reves-lang'); if (saved === 'en' || saved === 'ar') lang = saved; } catch (e) {}
+
+  function dict() { return lang === 'fr' ? FR : (I18N[lang] || FR); }
+  function attrDict() { return lang === 'fr' ? FR_ATTR : Object.assign({}, FR_ATTR, I18N[lang] || {}); }
+
+  function applyLang(next, opts) {
+    opts = opts || {};
+    lang = next;
+    const D = dict(), DA = attrDict();
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      const val = D[key];
+      if (val === undefined) return;
+      if (el.getAttribute('data-i18n-mode') === 'html') el.innerHTML = val; else el.textContent = val;
+    });
+    I18N_ATTRS.forEach(attr => {
+      document.querySelectorAll('[data-i18n-' + attr + ']').forEach(el => {
+        const key = el.getAttribute('data-i18n-' + attr);
+        const val = DA[key];
+        if (val === undefined) return;
+        if (attr === 'content') el.setAttribute('content', val); else el.setAttribute(attr, val);
+      });
+    });
+    const titleEl = document.querySelector('title[data-i18n-key]');
+    if (titleEl) { const v = DA[titleEl.getAttribute('data-i18n-key')]; if (v) document.title = v; }
+
+    document.documentElement.setAttribute('lang', next);
+    document.documentElement.setAttribute('dir', next === 'ar' ? 'rtl' : 'ltr');
+    document.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === next ? 'true' : 'false'));
+    const fl = $('btn-lang-float'); if (fl) fl.textContent = next.toUpperCase();
+
+    refreshToggleLabels();
+    render();
+    if (!opts.silent) { try { localStorage.setItem('sasp-reves-lang', next); } catch (e) {} }
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+  const LANG_CYCLE = ['fr', 'en', 'ar'];
+  const flBtn = $('btn-lang-float');
+  if (flBtn) flBtn.addEventListener('click', () => applyLang(LANG_CYCLE[(LANG_CYCLE.indexOf(lang) + 1) % LANG_CYCLE.length]));
+
+  /* affichage : projection, 1ère simulation */
+  const bProj = $('btn-proj'), bOpen = $('btn-sim1-open'), bHide = $('btn-sim1-hide');
+  function setProj(on) { document.body.classList.toggle('projection', on); bProj.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  let hideState = false, openState = false;
+  function setHide(on) { hideState = on; document.body.classList.toggle('hide-sim1', on); bHide.setAttribute('aria-pressed', on ? 'true' : 'false'); bHide.textContent = on ? UI[lang].sim1Show : UI[lang].sim1Hide; }
+  function setOpen(on) { openState = on; document.querySelectorAll('details.sim1').forEach(d => { d.open = on; }); bOpen.setAttribute('aria-pressed', on ? 'true' : 'false'); bOpen.textContent = on ? UI[lang].sim1Close : UI[lang].sim1Open; }
+  function refreshToggleLabels() { setHide(hideState); setOpen(openState); }
+  bProj.addEventListener('click', () => setProj(!document.body.classList.contains('projection')));
+  $('btn-exit-proj').addEventListener('click', () => setProj(false));
+  bHide.addEventListener('click', () => setHide(!hideState));
+  bOpen.addEventListener('click', () => setOpen(!openState));
+
+  /* clavier : ← → changent d'onglet (→ devient précédent en arabe, RTL), P bascule la projection */
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const rtl = document.documentElement.getAttribute('dir') === 'rtl';
+      const forward = rtl ? e.key === 'ArrowLeft' : e.key === 'ArrowRight';
+      const i = TABS.indexOf(current()), n = forward ? Math.min(TABS.length - 1, i + 1) : Math.max(0, i - 1);
+      if (n !== i) { e.preventDefault(); window.show(TABS[n]); }
+    } else if (e.key === 'p' || e.key === 'P') { setProj(!document.body.classList.contains('projection')); }
+  });
+
+  /* impression des cartes-événement */
+  $('print-cards').addEventListener('click', () => {
+    document.body.classList.add('printing-cards');
+    const done = () => { document.body.classList.remove('printing-cards'); window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    window.print();
+  });
+
+  /* fichier partagé simulé */
+  const STORE = 'sasp-reves-fichier-v1';
+  let state = { membres: SIM.membres, ops: [] };
+  try {
+    const raw = localStorage.getItem(STORE);
+    if (raw) { const s = JSON.parse(raw); if (s && Array.isArray(s.ops) && Number.isFinite(s.membres)) state = s; }
+  } catch (e) {}
+  const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} };
+  const signed = o => (o.type === 'remboursement' ? -o.montant : o.montant);
+  function totals() {
+    const solde = SIM.solde + state.ops.reduce((a, o) => a + signed(o), 0);
+    const seuil = state.membres * SIM.reserve, marge = solde - seuil;
+    return { solde, seuil, marge, places: Math.max(0, Math.floor(marge / SIM.reserve)) };
+  }
+  function render() {
+    const t = totals(), u = UI[lang] || UI.fr;
+    const lvl = t.marge < 0 ? 'low' : (t.places < 1 ? 'warn' : '');
+    const bar = $('fundbar');
+    bar.className = lvl;
+    bar.textContent = '';
+    const add = (label, val) => { const s = document.createElement('span'); s.append(label + ' '); const b = document.createElement('b'); b.textContent = val; s.append(b); bar.append(s); };
+    add(u.fundsLabel, eur(t.solde));
+    add(u.membresLabel, String(state.membres));
+    add(u.reserveLabel, eur(t.seuil));
+    const placeWord = t.places > 1 ? u.places : u.place1;
+    add(t.marge < 0 ? u.manque : u.marge, eur(Math.abs(t.marge)) + (t.marge >= 0 ? ' (' + t.places + ' ' + placeWord + ')' : ' ' + u.admissionsClosed));
+    const lk = document.createElement('button'); lk.type = 'button'; lk.className = 'fb-link'; lk.textContent = u.voirFichier; lk.addEventListener('click', () => window.show('charte')); bar.append(lk);
+
+    $('t-solde').textContent = eur(t.solde);
+    $('t-membres').textContent = String(state.membres);
+    $('t-seuil').textContent = eur(t.seuil);
+    $('t-marge').textContent = (t.marge < 0 ? '−' : '') + eur(Math.abs(t.marge));
+    $('t-places').textContent = t.marge < 0 ? u.sousReserve : (t.places + ' ' + placeWord + ' ' + u.placesPour);
+    $('t-marge-tile').className = 'fund-tile ' + lvl;
+
+    const body = $('ledger-now'); body.textContent = '';
+    state.ops.forEach(o => {
+      const tr = document.createElement('tr'); tr.className = 'now';
+      const opLabel = (u.op && u.op[o.type]) || o.type;
+      [[u.ceSoir], [o.code || '—'], [opLabel], [(signed(o) >= 0 ? '+' : '−') + eur(Math.abs(o.montant)), 'num']].forEach(([txt, cls]) => {
+        const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = txt; tr.append(td);
+      });
+      body.append(tr);
+    });
+  }
+  $('f-add').addEventListener('click', () => {
+    const montant = parseFloat($('f-montant').value);
+    if (!Number.isFinite(montant) || montant <= 0) { $('f-montant').focus(); return; }
+    state.ops.push({ code: $('f-code').value.trim().toUpperCase().slice(0, 6), type: $('f-type').value, montant });
+    $('f-code').value = ''; $('f-montant').value = ''; save(); render(); $('f-code').focus();
+  });
+  $('f-undo').addEventListener('click', () => { state.ops.pop(); save(); render(); });
+  $('m-plus').addEventListener('click', () => { state.membres += 1; save(); render(); });
+  $('m-minus').addEventListener('click', () => { state.membres = Math.max(0, state.membres - 1); save(); render(); });
+  $('f-reset').addEventListener('click', () => { state = { membres: SIM.membres, ops: [] }; save(); render(); });
+  ['f-code', 'f-montant'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') $('f-add').click(); }));
+
+
+  $('f-close').addEventListener('click', () => {
+    $('f-code').value = 'SASP'; $('f-type').value = 'don'; $('f-montant').value = '5'; $('f-add').click();
+  });
+  /* état initial : langue sauvegardée (silencieux, ne réécrit pas le localStorage), puis onglet indiqué dans l'adresse */
+  if (lang !== 'fr') applyLang(lang, { silent: true }); else { refreshToggleLabels(); render(); }
+  window.show((location.hash || '').replace('#', '') || TABS[0], true, true);
+})();
+</script>
+</body>
+</html>
