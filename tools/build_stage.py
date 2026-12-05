@@ -177,7 +177,7 @@ for pp in s.find_all("p", class_="repere-open"):
     if nxt is not None and nxt.name == "ul": nxt.decompose()
     pp.decompose()
 
-html = str(s)
+html = str(s).replace(" (dans le rôle du comité des finances)", "")
 for old, nw in DREAMS["cast"].items():
     html = re.sub(r"\b%s\b" % old, nw["n"], html)
 
@@ -212,14 +212,34 @@ for lang, d in i18n.items():
     pruned[lang].update(new[lang])
 for lang in ("en", "ar"):
     for k, tr in PATCH.items():
-        pruned[lang][k] = tr[lang]
+        if k in used: pruned[lang][k] = tr[lang]
 for lang in ("en", "ar"):
     for k, v in pruned[lang].items():
         for old, nw in DREAMS["cast"].items():
             v = v.replace(old, nw["n"]) if lang == "en" else v.replace({"Alex": "أليكس", "Claire": "كلير", "Rania": "رانيا"}[old], nw["ar"])
         pruned[lang][k] = v
+for lang, rx in (("en", " (playing the finance committee)"), ("ar", " (بدور اللجنة المالية)")):
+    for k, v in pruned[lang].items(): pruned[lang][k] = v.replace(rx, "")
+NL = json.load(open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), "nl.json"), encoding="utf-8"))
+pruned["nl"] = {k: v for k, v in NL.items() if k in used or k.startswith(("ttl_", "aria_", "ph_"))}
+missing = [k for k in pruned["en"] if k not in pruned["nl"] and not k.startswith(("meta_",))]
+print("missing NL keys:", missing)
 for k in ("st_scene1",):
     pruned["en"][k] = PATCH[k]["en"]; pruned["ar"][k] = PATCH[k]["ar"]
 html = html.replace("__I18N__", json.dumps(pruned, ensure_ascii=False))
+UI_NL = """  nl: {
+    fundsLabel: 'Gesimuleerd fonds · saldo', membresLabel: 'leden', reserveLabel: 'minimumreserve',
+    manque: 'tekort', marge: 'marge', admissionsClosed: '\\u2014 geen nieuwe toelatingen meer',
+    place1: 'plaats', places: 'plaatsen', voirFichier: 'Het register bekijken',
+    sousReserve: 'Onder de reserve: geen nieuwe toelatingen',
+    placesPour: 'voor nieuwe leden', ceSoir: 'vanavond',
+    sim1Hide: 'De 1e simulatie verbergen', sim1Show: 'De 1e simulatie tonen',
+    sim1Open: 'De 1e simulatie uitklappen', sim1Close: 'De 1e simulatie inklappen',
+    op: { cotisation: 'Bijdrage', soutien: 'Steunbijdrage', don: 'Eenmalige gift', remboursement: 'Terugbetaling' }
+  },
+"""
+html = html.replace("  ar: {\n    fundsLabel", UI_NL + "  ar: {\n    fundsLabel", 1)
+html = html.replace('data-lang="ar" type="button">العربية</button>', 'data-lang="ar" type="button">العربية</button><button aria-pressed="false" class="tool-btn lang-btn" data-lang="nl" type="button">Nederlands</button>', 1)
+html = html.replace("saved === 'en' || saved === 'ar'", "saved === 'en' || saved === 'ar' || saved === 'nl'").replace("const LANG_CYCLE = ['fr', 'en', 'ar'];", "const LANG_CYCLE = ['fr', 'en', 'nl', 'ar'];").replace("Language / Langue / اللغة", "Language / Langue / Taal / اللغة")
 open(out, "w", encoding="utf-8").write("<!doctype html>\n" + html if not html.lstrip().startswith("<!") else html)
 print(out, len(html), "bytes;", {k: len(v) for k, v in pruned.items()}, "keys")
