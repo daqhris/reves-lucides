@@ -23,7 +23,7 @@ See `docs/reine-check.md` for the comparison with the December 2026 charter and 
 
 ## Onstage laptop (stage/index.html)
 Generated from the original script page by `python3 tools/build_stage.py SOURCE.html stage/index.html`
-(scene 1 Fatou, night theme, role cards, event cards, shared ledger with a « +5 € » closing-line button, projection mode with key P; FR/EN/AR).
+(four dreams: overview, Dream II Fatou, four roles, Dream IV drawn card, common fund with a « +5 € » closing-line button, projection mode with key P; FR/EN/AR). Role names live in `tools/dreams.py`; after changing them run `python3 tools/dreams.py` then the build.
 Fonts load from Google Fonts when online and fall back to system fonts offline.
 
 ## Not built yet
