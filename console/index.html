@@ -56,7 +56,7 @@ button.arm{border-color:var(--bad);background:#3a1416;color:#fff}
   <h1><a href="../" style="color:var(--acc);text-decoration:none">←</a> Rêves lucides · operator console (far laptop)</h1>
   <span id="clock">--:--:--</span>
   <span id="drift"></span>
-  <span id="ready" title="Films and sounds chosen">media 0/8</span>
+  <span id="ready" title="Films and sounds chosen">media 0/9</span>
   <span id="warn"></span>
 </header>
 <main>
@@ -104,16 +104,17 @@ const START_H=20, START_M=30;
 const CUES=[
  {id:"prologue", at:0,   dur:10, name:"Prologue, bedtime 1", note:"Street sound 1.", amb:"bed1"},
  {id:"film1",    at:10,  dur:11, name:"Film 1 (10'14\")", note:"Plays to the end, then black.", media:"film1", amb:"off"},
- {id:"scene1",   at:21,  dur:25, name:"Scene 1", note:"No media."},
- {id:"bed2",     at:46,  dur:3,  name:"Bedtime 2", note:"Street sound 2.", cut:true, amb:"bed2"},
- {id:"film2",    at:49,  dur:11, name:"Film 2 (10'34\")", note:"Plays to the end, then black.", media:"film2", amb:"off"},
- {id:"bed3",     at:60,  dur:10, name:"Bedtime 3", note:"Street sound 3.", amb:"bed3"},
- {id:"scene2",   at:70,  dur:25, name:"Scene 2", note:"No media.", amb:"off"},
- {id:"bed4",     at:95,  dur:6,  name:"Bedtime 4", note:"Street sound 4. Cut mark: ends scene 2 on time.", cut:true, amb:"bed4"},
- {id:"chorus",   at:101, dur:6,  name:"Chorus", note:"No media.", amb:"off"},
- {id:"closing",  at:107, dur:5,  name:"Closing", note:"Street sound 5; jackpot and black by hand (J, B).", amb:"closing"}
+ {id:"bed2",     at:21,  dur:3,  name:"Bedtime 2", note:"Street sound 2.", amb:"bed2"},
+ {id:"scene1",   at:24,  dur:25, name:"Scene 1", note:"No media."},
+ {id:"bed3",     at:49,  dur:3,  name:"Bedtime 3", note:"Street sound 3.", cut:true, amb:"bed3"},
+ {id:"film2",    at:52,  dur:11, name:"Film 2 (10'34\")", note:"Plays to the end, then black.", media:"film2", amb:"off"},
+ {id:"bed4",     at:63,  dur:10, name:"Bedtime 4", note:"Street sound 4.", amb:"bed4"},
+ {id:"scene2",   at:73,  dur:25, name:"Scene 2", note:"No media.", amb:"off"},
+ {id:"bed5",     at:98,  dur:6,  name:"Bedtime 5", note:"Street sound 5. Cut mark: ends scene 2 on time.", cut:true, amb:"bed5"},
+ {id:"chorus",   at:104, dur:6,  name:"Chorus", note:"No media.", amb:"off"},
+ {id:"closing",  at:110, dur:5,  name:"Closing", note:"Street sound 6; jackpot and black by hand (J, B).", amb:"closing"}
 ];
-const SLOTS=[["film1","Film 1 (video, sounds included)"],["film2","Film 2 (video, sounds included)"],["bed1","Street sound, bedtime 1 (audio)"],["bed2","Street sound, bedtime 2 (audio)"],["bed3","Street sound, bedtime 3 (audio)"],["bed4","Street sound, bedtime 4 (audio)"],["closing","Street sound, closing (audio)"],["jackpot","Jackpot sound (audio)"]];
+const SLOTS=[["film1","Film 1 (video, sounds included)"],["film2","Film 2 (video, sounds included)"],["bed1","Street sound, bedtime 1 (audio)"],["bed2","Street sound, bedtime 2 (audio)"],["bed3","Street sound, bedtime 3 (audio)"],["bed4","Street sound, bedtime 4 (audio)"],["bed5","Street sound, bedtime 5 (audio)"],["closing","Street sound, closing (audio)"],["jackpot","Jackpot sound (audio)"]];
 const $=s=>document.querySelector(s);
 const media={}; // slot -> object URL
 let t0=null, idx=-1, ambOn=false, ambTimer=null;
