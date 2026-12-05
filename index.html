@@ -41,6 +41,7 @@ footer a{color:#f2c46d}
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-l="en" aria-pressed="true">English</button>
     <button type="button" data-l="fr" aria-pressed="false">Français</button>
+    <button type="button" data-l="nl" aria-pressed="false">Nederlands</button>
   </div>
 
   <section class="synopsis" data-l="en">
@@ -60,6 +61,16 @@ footer a{color:#f2c46d}
     <p class="cta">Rêvez avec nous !</p>
     <div class="practical"><b>Pratique :</b> en français et en anglais, avec surtitres néerlandais · 2 heures (20h30–22h30)<br>
       Mercredi 9 décembre 2026 · Kaaistudios, Onze-Lieve-Vrouw van Vaakstraat 81, Bruxelles · festival Globe Aroma «&nbsp;Seeds for Story, Trees for Telling&nbsp;»</div>
+  </section>
+
+  <section class="synopsis" data-l="nl" hidden>
+    <p class="draft">Nederlandse versie: conceptvertaling van de gepubliceerde tekst, nog te valideren.</p>
+    <p>Monsieur LeNoir valt in slaap op het podium, in een slaapzak, als aan de rand van een straat. Vanavond dirigeert hij de dromen: die van een wereld waarin een medische kaart voor het leven helemaal geen papieren vraagt.</p>
+    <p>Wat als je geen verblijfsvergunning nodig had om zorg te krijgen? Wat als wie door de gezondheidszorg buiten wordt gezet, die zorg zelf organiseerde? En wat als autoriteiten zelfs in je bed en in je dromen binnendrongen?</p>
+    <p>In dit afro-surrealistische stuk kijk je eerst toe, onzichtbaar als een geest, terwijl de dromen voorbijtrekken als korte films die telkens worden onderbroken. Daarna valt de vierde wand: in scènes van forumtheater stap je het stuk binnen, onderbreek je en speel je opnieuw, op weg naar zelfbeheerde gezondheid.</p>
+    <p class="cta">Droom mee!</p>
+    <div class="practical"><b>Praktisch:</b> in het Frans en het Engels, met Nederlandse boventiteling · 2 uur (20.30–22.30 u.)<br>
+      Woensdag 9 december 2026 · Kaaistudios, Onze-Lieve-Vrouw van Vaakstraat 81, Brussel · Globe Aroma-festival «&nbsp;Seeds for Story, Trees for Telling&nbsp;»</div>
   </section>
 
   <nav class="tools" aria-label="Digital companion">
@@ -83,7 +94,7 @@ footer a{color:#f2c46d}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-l'))})});
   var s='en';try{s=localStorage.getItem('reves-lang')||(navigator.language||'en').slice(0,2)}catch(e){}
-  set(s==='fr'?'fr':'en');
+  set(s==='fr'||s==='nl'?s:'en');
 })();
 </script>
 </body>
