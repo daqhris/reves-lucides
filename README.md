@@ -12,7 +12,7 @@ Offline operator console for the far laptop of *Rêves lucides d'une santé sans
    notification or call overlay at the end of each film, and the ambient sound.
 5. Red CUT MARK warnings appear 90 s before 21:16 and 22:05 (planned time plus live drift).
 
-Keys: Space GO · ← back · B black · F fullscreen · V vibration · C call · X clear overlay · A ambient · D fade out · Esc leave stage view.
+Keys: Space GO · ← back · B black · F fullscreen · V vibration · J jackpot · C call · X clear overlay · A ambient · D fade out · Esc leave stage view.
 
 ## Edit the run of show
 The cue list is the `CUES` array at the top of the script in `index.html`
