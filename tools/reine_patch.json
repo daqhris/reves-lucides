@@ -1,0 +1,147 @@
+{
+ "sc279": {
+  "fr": "Ce que dit le règlement",
+  "en": "What the Rules Say",
+  "ar": "ما يقوله النظام الداخلي"
+ },
+ "ev431": {
+  "fr": "Ce que dit le règlement",
+  "en": "What the Rules Say",
+  "ar": "ما يقوله النظام الداخلي"
+ },
+ "ev438": {
+  "fr": "Ce que dit le règlement",
+  "en": "What the Rules Say",
+  "ar": "ما يقوله النظام الداخلي"
+ },
+ "ev445": {
+  "fr": "Ce que dit le règlement",
+  "en": "What the Rules Say",
+  "ar": "ما يقوله النظام الداخلي"
+ },
+ "ev452": {
+  "fr": "Ce que dit le règlement",
+  "en": "What the Rules Say",
+  "ar": "ما يقوله النظام الداخلي"
+ },
+ "ev459": {
+  "fr": "Ce que dit le règlement",
+  "en": "What the Rules Say",
+  "ar": "ما يقوله النظام الداخلي"
+ },
+ "ev466": {
+  "fr": "Ce que dit le règlement",
+  "en": "What the Rules Say",
+  "ar": "ما يقوله النظام الداخلي"
+ },
+ "ev473": {
+  "fr": "Ce que dit le règlement",
+  "en": "What the Rules Say",
+  "ar": "ما يقوله النظام الداخلي"
+ },
+ "ev480": {
+  "fr": "Ce que dit le règlement",
+  "en": "What the Rules Say",
+  "ar": "ما يقوله النظام الداخلي"
+ },
+ "sc271": {
+  "fr": "Je vois : vous êtes membre depuis 4 mois, vos cotisations sont à jour et le stage d'attente d'un mois est passé. Le médicament est sur ordonnance, l'AMU ne le prend pas en charge, et il est dans la liste de ce que la SASP rembourse. Vous êtes aussi loin du plafond annuel de 250 €. Donc oui, la SASP peut rembourser.\n\n[Alex note sur la feuille de permanence : code, date, montant. Pas de nom, pas de type de soin : le fichier partagé n'affiche que des montants.]",
+  "en": "I see: you've been a member for 4 months, your dues are up to date and the one-month waiting period is over. The medication is on prescription, AMU doesn't cover it, and it's on the SASP's reimbursement list. You're also well below the annual cap of €250. So yes, SASP can reimburse.\n\n[Alex notes it on the session log sheet: code, date, amount. No name, no type of care: the shared ledger shows only amounts.]",
+  "ar": "أرى أنك عضو منذ 4 أشهر، واشتراكاتك مسدَّدة وانقضت فترة الانتظار البالغة شهرًا واحدًا. الدواء بوصفة طبية، ولا يغطّيه نظام AMU، وهو ضمن قائمة ما تسدّده SASP. كما أنك لم تقترب من السقف السنوي البالغ 250 €. إذن نعم، يمكن لـ SASP أن تسدّد.\n\n[يسجّل أليكس في ورقة الجلسة: الرمز والتاريخ والمبلغ. دون اسم ودون نوع العلاج: السجل المشترك لا يعرض إلا المبالغ.]"
+ },
+ "sc280": {
+  "fr": "Il faut d'abord solliciter l'AMU. La SASP rembourse les médicaments prescrits <em>et</em> non remboursés par l'AMU, après un stage d'attente d'1 mois, si la personne est en ordre de cotisation. Le remboursement se fait sur présentation d'une preuve de paiement. Le plafond annuel est de 250 € par personne. Les transactions se font a priori par virement. Le fichier partagé n'affiche que des montants, de façon anonyme.",
+  "en": "AMU must be requested first. SASP reimburses medication that is prescribed <em>and</em> not reimbursed by AMU, after a 1-month waiting period, if the person's dues are up to date. Reimbursement requires proof of payment. The annual cap is €250 per person. Transactions are, in principle, made by bank transfer. The shared ledger shows only amounts, anonymously.",
+  "ar": "يجب طلب AMU أولًا. تسدّد SASP الأدوية الموصوفة <em>وغير</em> المغطّاة من AMU، بعد فترة انتظار شهر واحد، إذا كانت اشتراكات الشخص مسدَّدة. يتم الاسترداد بتقديم إثبات الدفع. السقف السنوي 250 € للشخص الواحد. تتم المعاملات مبدئيًا عبر التحويل البنكي. ولا يعرض السجل المشترك إلا المبالغ، دون هوية."
+ },
+ "sc281": {
+  "fr": "<strong>Pas précisé par le règlement :</strong>",
+  "en": "<strong>Not specified by the rules:</strong>",
+  "ar": "<strong>لم يحدده النظام الداخلي:</strong>"
+ },
+ "sc283": {
+  "fr": "Les formats de preuve de paiement acceptés",
+  "en": "The proof-of-payment formats accepted",
+  "ar": "صيغ إثبات الدفع المقبولة"
+ },
+ "sc284": {
+  "fr": "Qui exécute les virements pendant la permanence (le comité des permanences enregistre les remboursements ; le comité des finances suit les comptes)",
+  "en": "Who carries out the transfers during the session (the sessions committee records reimbursements; the finance committee follows the accounts)",
+  "ar": "من ينفّذ التحويلات أثناء الجلسة (تسجّل لجنة الجلسات الاستردادات، وتتابع اللجنة المالية الحسابات)"
+ },
+ "pn88": {
+  "fr": "Vient faire un don ponctuel de 50 € pour la caisse commune",
+  "en": "Comes to make a one-off donation of €50 for the common fund",
+  "ar": "تأتي لتقديم تبرّع لمرة واحدة بقيمة 50 € للصندوق المشترك"
+ },
+ "ev432": {
+  "fr": "Le règlement demande une preuve de paiement pour rembourser, sans dire quels formats sont acceptés.",
+  "en": "The rules require proof of payment for reimbursement, without saying which formats are accepted.",
+  "ar": "يشترط النظام الداخلي إثبات الدفع للاسترداد، دون أن يحدد الصيغ المقبولة."
+ },
+ "ev439": {
+  "fr": "Une nouvelle personne n'est accueillie que si le fonds est suffisant (réserve d'au moins 250 € par personne et par an, et cotisations de soutien de 15 €/mois). Les montants des cotisations et des remboursements peuvent être ajustés selon l'argent disponible. Une AG exceptionnelle est possible en cas d'urgence. Le règlement ne prévoit pas d'alerte automatique.",
+  "en": "A new person is only admitted if the fund is sufficient (a reserve of at least €250 per person per year, and supporters' contributions of €15 a month). Dues and reimbursement amounts can be adjusted based on available money. An exceptional General Assembly is possible in an emergency. The rules don't provide for an automatic alert.",
+  "ar": "لا يُقبل شخص جديد إلا إذا كان الصندوق كافيًا (احتياطي لا يقل عن 250 € للشخص في السنة، واشتراكات دعم بقيمة 15 € شهريًا). يمكن تعديل مبالغ الاشتراكات والاستردادات وفق الأموال المتاحة. يمكن عقد جمعية عامة استثنائية في حال الطوارئ. لا ينص النظام الداخلي على تنبيه تلقائي."
+ },
+ "ev446": {
+  "fr": "Il faut être en ordre de cotisation pour être remboursé. Les comités n'ont aucun pouvoir de décision propre, sauf mandat exprès de l'AG, qui discute elle-même les demandes exceptionnelles. Une AG exceptionnelle est possible en cas de situation urgente. L'AG analyse aussi le cas des personnes qui ne cotisent plus.",
+  "en": "You must be up to date on dues to be reimbursed. Committees have no decision-making power of their own unless the General Assembly gives them an express mandate, and the Assembly itself discusses exceptional requests. An exceptional Assembly is possible in an urgent situation. The Assembly also reviews the case of people who no longer pay dues.",
+  "ar": "يجب أن تكون اشتراكاتك مسدَّدة لتحصل على الاسترداد. ليس للجان أي سلطة قرار خاصة بها إلا بتفويض صريح من الجمعية العامة، وهي التي تناقش الطلبات الاستثنائية. يمكن عقد جمعية عامة استثنائية في حالة طارئة. كما تدرس الجمعية العامة حالة من توقفوا عن الاشتراك."
+ },
+ "ev450": {
+  "fr": "<strong>Qui joue :</strong> Alex + une personne bénéficiaire + un·e membre du comité de la bonne entente",
+  "en": "<strong>Who plays:</strong> Alex + a beneficiary + a member of the good-understanding committee",
+  "ar": "<strong>من يلعب:</strong> أليكس + شخص مستفيد + عضو من لجنة حسن التفاهم"
+ },
+ "ev453": {
+  "fr": "Le comité de la bonne entente favorise le règlement amiable des différends, dans le respect de la confidentialité, de l'impartialité, de l'écoute et de la justice restaurative. Il peut organiser des médiations, entendre les personnes et formuler des recommandations, mais ne peut prononcer aucune sanction ni retirer de droits : cela relève de l'AG seule.",
+  "en": "The good-understanding committee (comité de la bonne entente) promotes amicable settlement of disputes, with confidentiality, impartiality, listening and restorative justice. It can organise mediations, hear the people involved and make recommendations, but it cannot impose sanctions or remove rights: only the General Assembly can.",
+  "ar": "تعمل لجنة حسن التفاهم على التسوية الودّية للخلافات، مع احترام السرّية والحياد والإصغاء والعدالة التصالحية. يمكنها تنظيم وساطات والاستماع إلى المعنيّين وتقديم توصيات، لكنها لا تفرض عقوبات ولا تسحب حقوقًا: ذلك من اختصاص الجمعية العامة وحدها."
+ },
+ "ev456": {
+  "fr": "Un·e allié·e envoie 500 € sans prévenir. Qui décide de l'usage ? Faut-il l'annoncer ? Ce don peut-il servir à autre chose qu'aux remboursements prévus ?",
+  "en": "An ally sends €500 without warning. Who decides how to use it? Should it be announced? Can this donation be used for something other than the planned reimbursements?",
+  "ar": "يرسل حليف 500 € دون سابق إنذار. من يقرر كيفية استخدامها؟ هل يجب الإعلان عنها؟ هل يمكن استخدام هذا التبرّع لغير الاستردادات المقررة؟"
+ },
+ "ev460": {
+  "fr": "Les dons ponctuels (montant libre) font partie du financement ; toutes les sommes versées sont mises en commun et jamais restituées. La gestion du fonds est discutée en AG, au moins tous les quatre mois. Le règlement ne prévoit rien de spécial pour les gros dons.",
+  "en": "One-off donations (any amount) are part of the funding; everything paid in is pooled and never returned. Fund management is discussed at the General Assembly, at least every four months. The rules make no special provision for large donations.",
+  "ar": "التبرّعات لمرة واحدة (بأي مبلغ) جزء من التمويل؛ وكل المبالغ المدفوعة تُجمع في صندوق مشترك ولا تُرَدّ. تُناقش إدارة الصندوق في الجمعية العامة مرة كل أربعة أشهر على الأقل. لا ينص النظام الداخلي على شيء خاص بالتبرّعات الكبيرة."
+ },
+ "ev467": {
+  "fr": "L'anonymat des membres est maintenu. Les décisions collectives se prennent par consentement en AG. Nul ne peut utiliser le nom, le logo ou l'image de la SASP sans l'accord préalable des membres ou un vote en AG. Le règlement ne parle pas de la presse.",
+  "en": "Members' anonymity is preserved. Collective decisions are made by consent at the General Assembly. Nobody may use SASP's name, logo or image without the members' prior agreement or a General Assembly vote. The rules say nothing about the press.",
+  "ar": "تُصان سرّية هوية الأعضاء. تُتخذ القرارات الجماعية بالتوافق في الجمعية العامة. لا يجوز لأحد استخدام اسم SASP أو شعارها أو صورتها دون موافقة مسبقة من الأعضاء أو تصويت في الجمعية العامة. لا يتناول النظام الداخلي الصحافة."
+ },
+ "ev474": {
+  "fr": "Le plafond annuel de remboursement est de 250 € par personne. En cas de dépassement, les organes de gestion se réunissent pour proposer une solution, que l'AG doit approuver.",
+  "en": "The annual reimbursement cap is €250 per person. If exceeded, the governing bodies meet to propose a solution, which the Assembly must approve.",
+  "ar": "السقف السنوي للاسترداد 250 € للشخص الواحد. في حال تجاوزه، تجتمع الهيئات الإدارية لاقتراح حل، يجب أن توافق عليه الجمعية العامة."
+ },
+ "ev477": {
+  "fr": "Une personne sans compte a besoin d'un remboursement rapide et ne peut pas recevoir de virement. La gestion du cash est plus contraignante. Que propose-t-on ?",
+  "en": "Someone without an account needs a quick reimbursement and can't receive a bank transfer. Handling cash is more cumbersome. What do you suggest?",
+  "ar": "شخص بلا حساب بحاجة إلى استرداد سريع ولا يمكنه استقبال تحويل بنكي. إدارة النقد أكثر إرهاقًا. ماذا نقترح؟"
+ },
+ "ev481": {
+  "fr": "Les transactions se font a priori par virement, sinon en cash, dont la gestion est plus contraignante. Les permanences accompagnent l'ouverture d'un compte bancaire (par exemple Nickel).",
+  "en": "Transactions are, in principle, made by bank transfer, otherwise in cash, which is more cumbersome to handle. Sessions help with opening a bank account (a Nickel account, for instance).",
+  "ar": "تتم المعاملات مبدئيًا عبر التحويل البنكي، وإلا فنقدًا، وإدارته أكثر إرهاقًا. تساعد الجلسات في فتح حساب بنكي (مثل حساب Nickel)."
+ },
+ "ch514": {
+  "fr": "Le règlement prévoit que l'état du compte et les virements soient consultables par tout le monde pendant les permanences et les AG. Seuls les montants apparaissent, avec des codes à la place des noms. Ici, le solde de départ est de <span data-sim=\"solde\">4 200 €</span>.",
+  "en": "The rules provide that the account balance and transfers can be viewed by everyone during sessions and General Assemblies. Only amounts appear, with codes instead of names. Here, the starting balance is <span data-sim=\"solde\">4 200 €</span>.",
+  "ar": "ينص النظام الداخلي على أن رصيد الحساب والتحويلات يمكن للجميع الاطلاع عليها أثناء الجلسات والجمعيات العامة. تظهر المبالغ فقط، مع رموز بدل الأسماء. هنا، الرصيد الأولي هو <span data-sim=\"solde\">4 200 €</span>."
+ },
+ "nav13": {
+  "fr": "Règlement &amp; fichier",
+  "en": "Rules & Ledger",
+  "ar": "النظام الداخلي والسجل"
+ },
+ "ch511": {
+  "fr": "Règlement &amp; fichier",
+  "en": "Rules & Ledger",
+  "ar": "النظام الداخلي والسجل"
+ }
+}

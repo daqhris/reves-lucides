@@ -18,9 +18,12 @@ Keys: Space GO · ← back · B black · F fullscreen · V vibration · C call �
 The cue list is the `CUES` array at the top of the script in `index.html`
 (minutes from 20:30, mirroring the working structure document).
 
+## Content check
+See `docs/reine-check.md` for the comparison with the December 2026 charter and REINE.
+
 ## Onstage laptop (stage/index.html)
 Generated from the original script page by `python3 tools/build_stage.py SOURCE.html stage/index.html`
-(scene 1 Fatou, role cards, event cards, shared ledger with a « +5 € » closing-line button, projection mode with key P; FR/EN/AR).
+(scene 1 Fatou, night theme, role cards, event cards, shared ledger with a « +5 € » closing-line button, projection mode with key P; FR/EN/AR).
 Fonts load from Google Fonts when online and fall back to system fonts offline.
 
 ## Not built yet

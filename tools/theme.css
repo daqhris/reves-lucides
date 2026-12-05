@@ -1,0 +1,22 @@
+/* Night theme for the 9 December 2026 piece (screen only; printing keeps the light palette) */
+@media screen {
+  :root{--bg:#0e1016;--ink:#efe9dd;--gray:#a39f95;--gray-light:#181b24;--gray-dark:#efe9dd;--border:rgba(239,233,221,.14);
+    --red:#ff8f63;--red-light:#2b1b15;--red-dark:#ffd8c6;--teal:#4cc9a0;--teal-light:#10291f;--teal-dark:#c2f2e0;
+    --amber:#e9b24f;--amber-light:#2a2213;--amber-dark:#ffe6b5;--purple:#a29aff;--purple-light:#1e1b36;--purple-dark:#dcd9ff;
+    --blue:#72b6ff;--blue-light:#13253b;--blue-dark:#d0e7ff}
+  body{background:radial-gradient(1100px 520px at 85% -8%,#1d2140 0,transparent 62%),radial-gradient(800px 460px at -8% 12%,#2c1a28 0,transparent 58%),var(--bg);background-attachment:fixed}
+  header{background:linear-gradient(135deg,#171430 0,#2a1730 58%,#3b1e2c 100%);color:#fff;border-bottom:1px solid var(--border)}
+  header h1{letter-spacing:.01em}
+  .topbar,nav,details.sim1,details.repere,.fund-tile,table.ledger,.role-card,.scene,.who-tag,.check-box,.amend-item,.space-card,.debrief-col{background:var(--gray-light)}
+  .tool-btn.dark,.form-row input,.form-row select{background:#0e1016;color:var(--ink);border-color:var(--border)}
+  .tool-btn[aria-pressed="true"],.lang-btn[aria-pressed="true"]{background:var(--amber);color:#111;border-color:var(--amber)}
+  .float-lang,#btn-lang-float{background:var(--amber);color:#111;border-color:var(--amber)}
+  .nav-btn.active{color:var(--ink);border-bottom-color:var(--amber)}
+  table.ledger tr.open-row td{background:#20242f}
+  table.ledger tr.now td{background:var(--teal-light);color:var(--teal-dark)}
+  a{color:#f2c46d}
+  footer{background:rgba(0,0,0,.25)}
+  footer a{color:#f2c46d}
+  .back-link{display:inline-block;margin-bottom:.8rem;color:#f2c46d;font:12px/1 var(--font-mono),monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+}
+@media screen{.scene-num{color:var(--amber);opacity:.9}}
