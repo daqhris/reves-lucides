@@ -17,9 +17,3 @@ The script's scene, roles and event cards were written for the earlier charter. 
 | Tab "Charte & fichier" | charter | "Règlement & fichier" |
 | Claire's donation | "fonds de réserve" | common fund |
 
-## Not changed, to review
-- Ledger starting figures (14 members, 4,200 €, 3 late payers) are invented for the simulation.
-- Mohamed's card (child of 8): under the rules a person with dependents pays 5 € for themselves and those in their care; not yet written on the card.
-- New rules without a card: 3-month waiting period for regularisation costs and the 30 % contribution; vitamin D; 15 € per child per holiday camp; the four committees (management, finance, permanences, good understanding) and 6-month mandates.
-- Arabic strings were written by Claude and need a native proofreader.
-- The REINE reserves the use of SASP's name, logo and image "for personal purposes" to prior agreement of the members or an Assembly vote, and says sums earned through the name for economic purposes go to the common fund. Whether this applies to the performance is for the collective and the artist to settle; nothing here decides it.
