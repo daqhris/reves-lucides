@@ -26,6 +26,7 @@ D = {
  "ch514": t("La caisse est ouverte à toutes et tous : le solde et les virements se consultent pendant les permanences et les AG. Seuls les montants apparaissent, avec des codes à la place des noms. Ici, le solde de départ est de <span data-sim=\"solde\">4 200 €</span>.",
             "The fund is open to all: the balance and transfers can be viewed during sessions and General Assemblies. Only amounts appear, with codes instead of names. Here, the starting balance is <span data-sim=\"solde\">4 200 €</span>.",
             "الصندوق مفتوح للجميع: يمكن الاطلاع على الرصيد والتحويلات أثناء الجلسات والجمعيات العامة. تظهر المبالغ فقط، مع رموز بدل الأسماء. هنا، الرصيد الأولي هو <span data-sim=\"solde\">4 200 €</span>."),
+ "ch523": t("Mettre à jour le fichier", "Update the ledger", "تحديث السجل"),
  # overview
  "rv1": t("Les rêves", "The dreams", "الأحلام"),
  "rv2": t("Ce soir, quatre rêves se suivent : deux films, deux scènes jouées en direct. Entre eux, le sommeil de Monsieur LeNoir. Cette page ne contient que ce dont les interprètes ont besoin.",

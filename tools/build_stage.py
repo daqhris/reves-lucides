@@ -12,9 +12,9 @@ from bs4 import BeautifulSoup
 
 FOOTER_FR = (
  '<p data-i18n="ft729">Rêves lucides d\'une santé sans-papiers · pièce de Chris-Armel Iradukunda · Kaaistudios, Bruxelles · 9 décembre 2026</p>'
- '<p data-i18n="ft730" data-i18n-mode="html">Écrite, mise en scène et jouée par <a href="https://daqhris.com/" rel="noopener" target="_blank">Chris-Armel Iradukunda</a>, dans le cadre du festival Globe Aroma « Seeds for Story, Trees for Telling » (Kaaitheater). La SASP n\'est pas co-autrice de cette pièce.</p>'
+ '<p data-i18n="ft730" data-i18n-mode="html">Écrite, mise en scène et jouée par <a href="https://daqhris.com/" rel="noopener" target="_blank">Chris-Armel Iradukunda</a>, dans le cadre du festival Globe Aroma « Seeds for Story, Trees for Telling » (Kaaitheater).</p>'
  '<p data-i18n="ft731" data-i18n-mode="html">Outil adapté du script de simulation théâtrale conçu pour les ateliers de la SASP : 1ère simulation, <a href="https://bellone.be/" rel="noopener" target="_blank">La Bellone</a>, 15 mai 2026 · 2ème simulation, <a href="https://cifas.be/fr/event/2026/feral-2026/on-le-fait.html" rel="noopener" target="_blank">Feral 2026 (Cifas)</a>, Maison Pelgrims, 24 septembre 2026.</p>'
- '<p data-i18n="ft734" data-i18n-mode="html">Compagnon numérique : code ouvert, écrit par Chris-Armel Iradukunda avec Claude (Anthropic), comme le montre l\'historique des commits du <a href="https://github.com/daqhris/reves-lucides" rel="noopener" target="_blank">dépôt</a>.</p>'
+ '<p data-i18n="ft734" data-i18n-mode="html">Compagnon numérique : code ouvert, écrit par Chris-Armel Iradukunda avec Claude (Anthropic).</p>'
  '<p data-i18n="ft733" data-i18n-mode="html">Droits de publication et réutilisation de l\'outil dramaturgique &amp; interface web : <a href="https://github.com/daqhris/reves-lucides" rel="noopener" target="_blank">Open Source sur GitHub</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en" rel="noopener" target="_blank">CC BY-NC 4.0</a> &amp; <a href="https://interoperable-europe.ec.europa.eu/sites/default/files/custom-page/attachment/2020-03/EUPL-1.2%20EN.txt" rel="noopener" target="_blank">EUPL 1.2</a></p>'
 )
 
@@ -171,11 +171,11 @@ for bid in ["btn-sim1-open", "btn-sim1-hide"]:
 s.title.string = "Rêves lucides · ordinateur de scène"
 del s.title["data-i18n-key"]
 
-# 6. closing line button
-form = charte.find("details", class_="ledger-form")
-btn = s.new_tag("button", attrs={"class": "tool-btn dark", "id": "f-close", "type": "button", "data-i18n": "st_close"})
-btn.string = "Ligne de clôture : +5 €"
-form.insert_before(btn)
+# 6. ledger section: drop the unspecified-by-the-rules lists (not needed onstage)
+for pp in s.find_all("p", class_="repere-open"):
+    nxt = pp.find_next_sibling()
+    if nxt is not None and nxt.name == "ul": nxt.decompose()
+    pp.decompose()
 
 html = str(s)
 for old, nw in DREAMS["cast"].items():
@@ -190,25 +190,19 @@ html = html.replace("</head>", "<style>\n" + THEME + "</style>\n</head>", 1)
 
 # 8. closing-line behaviour + prune i18n to the keys still referenced
 html = re.sub(r"[ \t]*\$\('props-(open|close)'\)\.addEventListener[^\n]*\n", "", html)
-extra_js = """
-  $('f-close').addEventListener('click', () => {
-    $('f-code').value = 'SASP'; $('f-type').value = 'don'; $('f-montant').value = '5'; $('f-add').click();
-  });
-"""
-html = html.replace("  /* état initial : langue sauvegardée", extra_js + "  /* état initial : langue sauvegardée", 1)
 
 used = set(re.findall(r'data-i18n(?:-[a-z-]+)?="([^"]+)"', html))
 new = {
-    "en": {"ft734": "Digital companion: open source, written by Chris-Armel Iradukunda with Claude (Anthropic), as the <a href=\"https://github.com/daqhris/reves-lucides\" rel=\"noopener\" target=\"_blank\">repository</a>'s commit history shows.", "ft729": "Lucid Dreams of a Health Without Papers · a play by Chris-Armel Iradukunda · Kaaistudios, Brussels · 9 December 2026",
-           "ft730": "Written, directed and performed by <a href=\"https://daqhris.com/\" rel=\"noopener\" target=\"_blank\">Chris-Armel Iradukunda</a>, as part of the Globe Aroma festival \"Seeds for Story, Trees for Telling\" (Kaaitheater). SASP is not a co-author of this play.",
+    "en": {"ft734": "Digital companion: open source, written by Chris-Armel Iradukunda with Claude (Anthropic).", "ft729": "Lucid Dreams of a Health Without Papers · a play by Chris-Armel Iradukunda · Kaaistudios, Brussels · 9 December 2026",
+           "ft730": "Written, directed and performed by <a href=\"https://daqhris.com/\" rel=\"noopener\" target=\"_blank\">Chris-Armel Iradukunda</a>, as part of the Globe Aroma festival \"Seeds for Story, Trees for Telling\" (Kaaitheater).",
            "ft731": "Tool adapted from the theatrical simulation script made for SASP workshops: 1st simulation, <a href=\"https://bellone.be/\" rel=\"noopener\" target=\"_blank\">La Bellone</a>, 15 May 2026 · 2nd simulation, <a href=\"https://cifas.be/fr/event/2026/feral-2026/on-le-fait.html\" rel=\"noopener\" target=\"_blank\">Feral 2026 (Cifas)</a>, Maison Pelgrims, 24 September 2026.",
-           "st_scene1": "Scene 1", "st_close": "Closing line: +5 €", "hdr1": "Digital companion · play of 9 December 2026",
+           "st_scene1": "Scene 1", "hdr1": "Digital companion · play of 9 December 2026",
            "hdr2": "Lucid Dreams<br/>of a Health Without Papers",
            "hdr3": "The dreams, roles, cards, common fund and projection for the play."},
-    "ar": {"ft734": "الرفيق الرقمي: مفتوح المصدر، كتبه Chris-Armel Iradukunda بمساعدة Claude (Anthropic)، كما يظهر في سجلّ التعديلات في <a href=\"https://github.com/daqhris/reves-lucides\" rel=\"noopener\" target=\"_blank\">المستودع</a>.", "ft729": "أحلام واعية عن صحة بلا أوراق · عمل لكريس-أرمل إيرادوكوندا · كايستوديوس، بروكسل · 9 ديسمبر 2026",
-           "ft730": "كتبه وأخرجه وأدّاه <a href=\"https://daqhris.com/\" rel=\"noopener\" target=\"_blank\">Chris-Armel Iradukunda</a> ضمن مهرجان Globe Aroma «Seeds for Story, Trees for Telling» (Kaaitheater). جمعية SASP ليست مشاركة في تأليف هذا العمل.",
+    "ar": {"ft734": "الرفيق الرقمي: مفتوح المصدر، كتبه Chris-Armel Iradukunda بمساعدة Claude (Anthropic).", "ft729": "أحلام واعية عن صحة بلا أوراق · عمل لكريس-أرمل إيرادوكوندا · كايستوديوس، بروكسل · 9 ديسمبر 2026",
+           "ft730": "كتبه وأخرجه وأدّاه <a href=\"https://daqhris.com/\" rel=\"noopener\" target=\"_blank\">Chris-Armel Iradukunda</a> ضمن مهرجان Globe Aroma «Seeds for Story, Trees for Telling» (Kaaitheater).",
            "ft731": "أداة مقتبسة من نص المحاكاة المسرحية المُعدّ لورش SASP: المحاكاة الأولى، <a href=\"https://bellone.be/\" rel=\"noopener\" target=\"_blank\">La Bellone</a>، 15 ماي 2026 · المحاكاة الثانية، <a href=\"https://cifas.be/fr/event/2026/feral-2026/on-le-fait.html\" rel=\"noopener\" target=\"_blank\">Feral 2026 (Cifas)</a>، Maison Pelgrims، 24 سبتمبر 2026.",
-           "st_scene1": "المشهد 1", "st_close": "سطر الختام: +5 €", "hdr1": "الرفيق الرقمي · عرض 9 ديسمبر 2026",
+           "st_scene1": "المشهد 1", "hdr1": "الرفيق الرقمي · عرض 9 ديسمبر 2026",
            "hdr2": "أحلام واعية<br/>عن صحة بلا أوراق",
            "hdr3": "الأحلام والأدوار والبطاقات والصندوق والعرض الخاص بالمسرحية."},
 }
