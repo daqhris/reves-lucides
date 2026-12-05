@@ -64,6 +64,11 @@
    "en": "The fund is open to all: the balance and transfers can be viewed during sessions and General Assemblies. Only amounts appear, with codes instead of names. Here, the starting balance is <span data-sim=\"solde\">4 200 €</span>.",
    "ar": "الصندوق مفتوح للجميع: يمكن الاطلاع على الرصيد والتحويلات أثناء الجلسات والجمعيات العامة. تظهر المبالغ فقط، مع رموز بدل الأسماء. هنا، الرصيد الأولي هو <span data-sim=\"solde\">4 200 €</span>."
   },
+  "ch523": {
+   "fr": "Mettre à jour le fichier",
+   "en": "Update the ledger",
+   "ar": "تحديث السجل"
+  },
   "rv1": {
    "fr": "Les rêves",
    "en": "The dreams",
