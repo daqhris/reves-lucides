@@ -6,7 +6,7 @@ Offline operator console for the far laptop of *Rêves lucides d'une santé sans
 
 ## Use
 1. Open `console/index.html` in a browser on the far laptop (the one feeding the far beamer).
-2. Choose the media files from the laptop: film 1 and film 2 (their end sounds are in the videos), one street sound per bedtime moment (5), the jackpot sound.
+2. Choose the media files from the laptop: film 1 and film 2 (their end sounds are in the videos), one street sound per bedtime moment (6), the jackpot sound.
 3. Press **Start show clock** (planned 20:30) or **Rehearsal: start now**.
 4. Press **GO** (Space) each time the stage cue happens. The console plays the film, the
    notification or call overlay at the end of each film, and the ambient sound.
