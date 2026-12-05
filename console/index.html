@@ -66,6 +66,7 @@ kbd{background:#222;border:1px solid #444;border-radius:4px;padding:0 .3rem;font
   <div class="row">
     <button id="vib">Vibration + notification <kbd>V</kbd></button>
     <button id="call">Incoming call <kbd>C</kbd></button>
+    <button id="jack">Jackpot flash + sound <kbd>J</kbd></button>
     <button id="clearov">Clear overlay <kbd>X</kbd></button>
   </div>
   <h2>Sound</h2>
@@ -79,6 +80,7 @@ kbd{background:#222;border:1px solid #444;border-radius:4px;padding:0 .3rem;font
   <div class="row">
     <label>Notification text <input id="notifText" value="Nouveau message"></label>
     <label>Caller <input id="callerText" value="Numéro masqué"></label>
+    <label>Jackpot text <input id="jackText" value="+ 5 000 €"></label>
   </div>
   <p class="note">Planned cut marks (red) and drift show how far the live show is from the run of show.</p>
 </section>
@@ -90,18 +92,18 @@ kbd{background:#222;border:1px solid #444;border-radius:4px;padding:0 .3rem;font
 // Run of show, minutes from the start (20:30). Update here if the doc changes.
 const START_H=20, START_M=30;
 const CUES=[
- {id:"prologue", at:0,   dur:10, name:"Prologue, bedtime 1", note:"Sleeping bag, rant, falling asleep, the phone."},
- {id:"film1",    at:10,  dur:11, name:"Film 1, Geek (10'14\")", note:"Cut off by the notification vibration; he stays asleep.", media:"film1", end:"vib"},
- {id:"scene1",   at:21,  dur:25, name:"Scene 1, Fatou", note:"LeNoir asleep, voices « En jeu » via carry-on mic."},
- {id:"bed2",     at:46,  dur:3,  name:"Bedtime 2", note:"No bike. Performers freeze, he turns over, street sounds.", cut:true, ambient:"on"},
- {id:"film2",    at:49,  dur:11, name:"Film 2, Painter and Cleaner (10'34\")", note:"Cut off by an official phone call.", media:"film2", end:"call", ambient:"off"},
- {id:"bed3",     at:60,  dur:10, name:"Bedtime 3, ID control", note:"Jacket marked FBI."},
- {id:"scene2",   at:70,  dur:25, name:"Scene 2", note:"Improvised from a drawn event card."},
- {id:"bed4",     at:95,  dur:6,  name:"Bedtime 4, Dégage", note:"Cyclist jersey in Belgian colours.", cut:true},
- {id:"chorus",   at:101, dur:6,  name:"Chorus", note:"Mantra: « Je rêve d'une santé sans-papiers… » grows, then decays to a breath."},
- {id:"closing",  at:107, dur:5,  name:"Closing", note:"Cleanup, « +5 € », « Pause », dim, ignored vibration, black.", ambient:"on", end:"vibsilent"}
+ {id:"prologue", at:0,   dur:10, name:"Prologue, bedtime 1", note:"Ambient on if wanted."},
+ {id:"film1",    at:10,  dur:11, name:"Film 1 (10'14\")", note:"Plays, then notification.", media:"film1", end:"vib"},
+ {id:"scene1",   at:21,  dur:25, name:"Scene 1", note:"No media."},
+ {id:"bed2",     at:46,  dur:3,  name:"Bedtime 2", note:"Ambient on.", cut:true, ambient:"on"},
+ {id:"film2",    at:49,  dur:11, name:"Film 2 (10'34\")", note:"Plays, then call.", media:"film2", end:"call", ambient:"off"},
+ {id:"bed3",     at:60,  dur:10, name:"Bedtime 3", note:"No media."},
+ {id:"scene2",   at:70,  dur:25, name:"Scene 2", note:"No media."},
+ {id:"bed4",     at:95,  dur:6,  name:"Bedtime 4", note:"Cut mark: ends scene 2 on time.", cut:true},
+ {id:"chorus",   at:101, dur:6,  name:"Chorus", note:"No media."},
+ {id:"closing",  at:107, dur:5,  name:"Closing", note:"Sound and screen cues by hand (J, B).", ambient:"on"}
 ];
-const SLOTS=[["film1","Film 1 (video)"],["film2","Film 2 (video)"],["ambient","Street sounds (audio)"],["vibration","Vibration (audio)"]];
+const SLOTS=[["film1","Film 1 (video)"],["film2","Film 2 (video)"],["ambient","Street sounds (audio)"],["vibration","Vibration (audio)"],["jackpot","Jackpot sound (audio)"]];
 const $=s=>document.querySelector(s);
 const media={}; // slot -> object URL
 let t0=null, idx=-1, ambOn=false, ambTimer=null;
@@ -178,6 +180,11 @@ function call(){
   overlay(`<small>Appel entrant</small>${esc($("#callerText").value)}`);
   setTimeout(()=>{overlay(null);black()},3500);
 }
+function jackpot(){
+  const a=$("#vib-a");if(media.jackpot){a.src=media.jackpot;a.currentTime=0;a.play()}
+  overlay(`<small>Paiement reçu</small>${esc($("#jackText").value)}`);
+  setTimeout(()=>overlay(null),4000);
+}
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function ambient(on,fade){
   const a=$("#amb-a");
@@ -205,6 +212,7 @@ $("#black").onclick=black;
 $("#full").onclick=()=>document.documentElement.requestFullscreen?.();
 $("#vib").onclick=()=>vibration(false);
 $("#call").onclick=call;
+$("#jack").onclick=jackpot;
 $("#clearov").onclick=()=>overlay(null);
 $("#amb").onclick=()=>ambient(!ambOn);
 $("#ambdown").onclick=()=>ambient(false,true);
@@ -217,6 +225,7 @@ document.addEventListener("keydown",e=>{
   else if(k==="f")$("#full").click();
   else if(k==="v")vibration(false);
   else if(k==="c")call();
+  else if(k==="j")jackpot();
   else if(k==="x")overlay(null);
   else if(k==="a")ambient(!ambOn);
   else if(k==="d")ambient(false,true);

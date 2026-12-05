@@ -40,7 +40,7 @@ D = {
  "rv15": t("Projeté. Rien à jouer.", "Projected. Nothing to play.", "يُعرض. لا شيء لتأديته."),
  "rv16": t("Scène improvisée", "Improvised scene", "مشهد مرتجل"), "rv17": t("Rêve IV", "Dream IV", "الحلم الرابع"), "rv18": t("≈ 25 min · une carte tirée", "≈ 25 min · one drawn card", "≈ 25 د · بطاقة تُسحب"),
  "rv19": t("Les cartes sont à l'onglet « Rêve IV · La carte »", "The cards are in the tab “Dream IV · The card”", "البطاقات في تبويب «الحلم الرابع · البطاقة»"),
- "rv20": t("On joue la carte tirée ; le public peut interrompre et rejouer (théâtre-forum)", "You play the drawn card; the audience may interrupt and replay (forum theatre)", "نؤدّي البطاقة المسحوبة؛ ويمكن للجمهور أن يقاطع ويعيد (مسرح المنتدى)"),
+ "rv20": t("On joue la carte tirée, en improvisation", "You play the drawn card, improvised", "نؤدّي البطاقة المسحوبة ارتجالًا"),
  "rv21": t("Trois mots de Monsieur LeNoir", "Three words from Monsieur LeNoir", "ثلاث كلمات من السيد لونوار"),
  "rv22": t("« En jeu » : on joue", "“En jeu”: we play", "«En jeu»: نلعب"),
  "rv23": t("« Hors-jeu » : on sort du jeu pour en parler", "“Hors-jeu”: we step out of the game to talk", "«Hors-jeu»: نخرج من اللعب لنتحدث"),
