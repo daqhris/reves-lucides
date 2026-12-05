@@ -30,6 +30,7 @@ h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--di
 .slot{display:flex;justify-content:space-between;gap:.5rem;font-size:.9rem;padding:.25rem 0;border-bottom:1px solid var(--line)}
 .slot span.st{color:var(--dim)} .slot span.st.ok{color:var(--ok)}
 kbd{background:#222;border:1px solid #444;border-radius:4px;padding:0 .3rem;font:.8rem ui-monospace,monospace}
+label{display:grid;gap:.2rem;font-size:.85rem;color:var(--dim)}
 #warn{color:var(--bad);font-weight:700;min-height:1.4em}
 #stage{position:fixed;inset:0;background:#000;display:none;z-index:10;align-items:center;justify-content:center}
 #stage.on{display:flex}
@@ -37,6 +38,17 @@ kbd{background:#222;border:1px solid #444;border-radius:4px;padding:0 .3rem;font
 #overlay{position:absolute;left:50%;top:12%;transform:translateX(-50%);background:#f4f4f4;color:#111;border-radius:18px;padding:1rem 1.4rem;min-width:min(22rem,80vw);font:1.3rem system-ui;display:none;box-shadow:0 8px 40px #000a}
 #overlay.on{display:block}
 #overlay small{display:block;color:#666;font-size:.8rem}
+#nn{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:0 0 .8rem}
+#nn div{border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;background:#171717}
+#nn small{display:block;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;font-size:.7rem}
+#nn b{display:block;font-size:1.35rem;line-height:1.2;margin:.15rem 0}
+#nn .cd{font:700 1.5rem ui-monospace,monospace;color:var(--acc)}
+#nn .cd.late{color:var(--bad)}
+#nnow{border-color:var(--acc)!important;background:#1d1a12!important}
+#ready{font:700 .85rem ui-monospace,monospace;padding:.2rem .6rem;border-radius:20px;border:1px solid var(--bad);color:var(--bad)}
+#ready.ok{border-color:var(--ok);color:var(--ok)}
+button.arm{border-color:var(--bad);background:#3a1416;color:#fff}
+@media(max-width:800px){#nn{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -44,10 +56,12 @@ kbd{background:#222;border:1px solid #444;border-radius:4px;padding:0 .3rem;font
   <h1><a href="../" style="color:var(--acc);text-decoration:none">←</a> Rêves lucides · operator console (far laptop)</h1>
   <span id="clock">--:--:--</span>
   <span id="drift"></span>
+  <span id="ready" title="Films, sounds and vibration files chosen">media 0/4</span>
   <span id="warn"></span>
 </header>
 <main>
 <section>
+  <div id="nn"><div id="nnow"><small>Now</small><b id="nnowT">Not started</b><span class="note" id="nnowN">Start the show clock, then GO.</span></div><div><small>Next</small><b id="nnextT">—</b><span class="cd" id="nnextC"></span></div></div>
   <div class="row">
     <button class="go" id="go">GO <kbd>Space</kbd></button>
     <button id="back">Back <kbd>←</kbd></button>
@@ -121,6 +135,11 @@ function render(){
     li.innerHTML=`<span class="t">${pad(h)}:${pad(m)}</span><div><b>${c.name}</b>${c.cut?' <span class="cut">CUT MARK</span>':""}<div class="note">${c.note}</div></div><span class="note">${c.dur}'</span>`;
     ol.appendChild(li);
   });
+  const cur=CUES[idx],nx=CUES[idx+1];
+  $("#nnowT").textContent=cur?cur.name:(idx<0?"Not started":"");
+  $("#nnowN").textContent=cur?cur.note:"Start the show clock, then GO.";
+  $("#nnextT").textContent=nx?nx.name:"End of show";
+  const nowEl=ol.querySelector(".now");if(nowEl&&nowEl.scrollIntoView)nowEl.scrollIntoView({block:"center",behavior:"smooth"});
 }
 function tick(){
   const now=new Date();
@@ -134,6 +153,7 @@ function tick(){
     const next=CUES[idx+1];
     if(next){
       const toNext=(t0+next.at*60000+driftAt)-now.getTime();
+      const cd=$("#nnextC");cd.textContent=(toNext<0?"late ":"in ")+fmt(toNext).slice(1);cd.className="cd"+(toNext<0?" late":"");
       $("#warn").textContent=next.cut&&toNext<90000&&toNext>-5000?`CUT MARK in ${Math.max(0,Math.ceil(toNext/1000))} s`:"";
     } else $("#warn").textContent="";
   }
@@ -201,18 +221,24 @@ function mountSlots(){
     row.innerHTML=`<span>${label}</span><span class="st" id="st-${k}">none</span>`;
     const inp=document.createElement("input");inp.type="file";inp.accept=k.startsWith("film")?"video/*":"audio/*";
     inp.onchange=()=>{const f=inp.files[0];if(!f)return;if(media[k])URL.revokeObjectURL(media[k]);media[k]=URL.createObjectURL(f);
-      const s=$("#st-"+k);s.textContent=f.name;s.classList.add("ok")};
+      const s=$("#st-"+k);s.textContent=f.name;s.classList.add("ok");updateReady()};
     row.appendChild(inp);box.appendChild(row);
   });
 }
 $("#go").onclick=go;$("#back").onclick=back;
 $("#start").onclick=()=>startClock(false);
 $("#rehearse").onclick=()=>startClock(true);
-$("#black").onclick=black;
+let armed=null;
+function arm(id,fn){return()=>{const b=$(id);if(armed===id){armed=null;b.classList.remove("arm");b.firstChild.nodeValue=b.dataset.l;fn();return}
+  if(armed){const o=$(armed);o.classList.remove("arm");o.firstChild.nodeValue=o.dataset.l}
+  armed=id;b.dataset.l=b.firstChild.nodeValue;b.firstChild.nodeValue="Press again ";b.classList.add("arm");
+  setTimeout(()=>{if(armed===id){armed=null;b.classList.remove("arm");b.firstChild.nodeValue=b.dataset.l}},1800)}}
+const doBlack=arm("#black",black),doJack=arm("#jack",jackpot);
+$("#black").onclick=doBlack;
 $("#full").onclick=()=>document.documentElement.requestFullscreen?.();
 $("#vib").onclick=()=>vibration(false);
 $("#call").onclick=call;
-$("#jack").onclick=jackpot;
+$("#jack").onclick=doJack;
 $("#clearov").onclick=()=>overlay(null);
 $("#amb").onclick=()=>ambient(!ambOn);
 $("#ambdown").onclick=()=>ambient(false,true);
@@ -221,17 +247,20 @@ document.addEventListener("keydown",e=>{
   const k=e.key.toLowerCase();
   if(e.key===" "){e.preventDefault();go()}
   else if(e.key==="ArrowLeft")back();
-  else if(k==="b")black();
+  else if(k==="b")doBlack();
   else if(k==="f")$("#full").click();
   else if(k==="v")vibration(false);
   else if(k==="c")call();
-  else if(k==="j")jackpot();
+  else if(k==="j")doJack();
   else if(k==="x")overlay(null);
   else if(k==="a")ambient(!ambOn);
   else if(k==="d")ambient(false,true);
   else if(e.key==="Escape")showStage(false);
 });
-mountSlots();render();setInterval(tick,500);tick();
+function updateReady(){const n=SLOTS.filter(([k])=>media[k]).length,r=$("#ready");r.textContent="media "+n+"/"+SLOTS.length;r.className=n===SLOTS.length?"ok":""}
+try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{})}catch(e){}
+document.addEventListener("visibilitychange",()=>{try{if(!document.hidden&&navigator.wakeLock)navigator.wakeLock.request("screen").catch(()=>{})}catch(e){}});
+mountSlots();updateReady();render();setInterval(tick,500);tick();
 </script>
 </body>
 </html>
