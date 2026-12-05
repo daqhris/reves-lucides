@@ -14,6 +14,7 @@ FOOTER_FR = (
  '<p data-i18n="ft729">Rêves lucides d\'une santé sans-papiers · pièce de Chris-Armel Iradukunda · Kaaistudios, Bruxelles · 9 décembre 2026</p>'
  '<p data-i18n="ft730" data-i18n-mode="html">Écrite, mise en scène et jouée par <a href="https://daqhris.com/" rel="noopener" target="_blank">Chris-Armel Iradukunda</a>, dans le cadre du festival Globe Aroma « Seeds for Story, Trees for Telling » (Kaaitheater). La SASP n\'est pas co-autrice de cette pièce.</p>'
  '<p data-i18n="ft731" data-i18n-mode="html">Outil adapté du script de simulation théâtrale conçu pour les ateliers de la SASP : 1ère simulation, <a href="https://bellone.be/" rel="noopener" target="_blank">La Bellone</a>, 15 mai 2026 · 2ème simulation, <a href="https://cifas.be/fr/event/2026/feral-2026/on-le-fait.html" rel="noopener" target="_blank">Feral 2026 (Cifas)</a>, Maison Pelgrims, 24 septembre 2026.</p>'
+ '<p data-i18n="ft734" data-i18n-mode="html">Compagnon numérique : code ouvert, écrit par Chris-Armel Iradukunda avec Claude (Anthropic), comme le montre l\'historique des commits du <a href="https://github.com/daqhris/reves-lucides" rel="noopener" target="_blank">dépôt</a>.</p>'
  '<p data-i18n="ft733" data-i18n-mode="html">Droits de publication et réutilisation de l\'outil dramaturgique &amp; interface web : <a href="https://github.com/daqhris/reves-lucides" rel="noopener" target="_blank">Open Source sur GitHub</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en" rel="noopener" target="_blank">CC BY-NC 4.0</a> &amp; <a href="https://interoperable-europe.ec.europa.eu/sites/default/files/custom-page/attachment/2020-03/EUPL-1.2%20EN.txt" rel="noopener" target="_blank">EUPL 1.2</a></p>'
 )
 
@@ -51,6 +52,8 @@ for i, sc in enumerate(sc_list):
 for b in scenes.find_all("div", class_="card-break", recursive=False):
     b.decompose()
 scenes.find("h2").string = "Scène 1"
+for n in scenes.find_all(class_="scene-num"):
+    n.string = "1"
 scenes.find("h2")["data-i18n"] = "st_scene1"
 charte = s.find(id="charte")
 seen_h3 = 0
@@ -65,6 +68,19 @@ for c in list(charte.find_all(recursive=False)):
 ft = s.find("footer"); ft.clear()
 ft.append(BeautifulSoup(FOOTER_FR, "lxml").body)
 ft.body.unwrap()
+
+# 3c. update texts to the December 2026 rules (REINE) and charter: tools/reine_patch.json
+import html as _html, os
+PATCH = json.load(open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), "reine_patch.json"), encoding="utf-8"))
+for key, tr in PATCH.items():
+    for el in s.find_all(attrs={"data-i18n": key}):
+        el.clear()
+        if el.get("data-i18n-mode") == "html":
+            frag = BeautifulSoup(tr["fr"], "lxml").body
+            for c in list(frag.contents):
+                el.append(c)
+        else:
+            el.append(_html.unescape(tr["fr"]))
 
 # 4. navigation: four tabs, scenes first
 nav = s.find(id="nav")
@@ -101,6 +117,7 @@ h1.append(s.new_tag("br")); h1.append("d'une santé sans-papiers")
 hp = s.find("header").find("p")
 hp.clear(); hp["data-i18n"] = "hdr3"
 hp.append("Santé autogérée des sans-papiers (SASP-BXL). Fichier, cartes et projection pour les scènes de théâtre-forum. Le nom d'asbl reste fictif tant que l'association n'est pas inscrite.")
+back = s.new_tag("a", attrs={"class": "back-link", "href": "../"}); back.string = "← Rêves lucides"; s.find("header").insert(0, back)
 for bid in ["btn-sim1-open", "btn-sim1-hide"]:
     s.find(id=bid)["hidden"] = True
 s.title.string = "Rêves lucides · ordinateur de scène"
@@ -117,7 +134,9 @@ html = str(s)
 # 7. neutral names for storage keys; MASP -> SASP in text (not in the source URL)
 html = html.replace("masp-sim2-lang", "sasp-reves-lang").replace("masp-sim2-fichier-v1", "sasp-reves-fichier-v1")
 html = re.sub(r"MASP(?!_Script)", "SASP", html)
-html = html.replace("<style>", "<style>\n  :root { --notice-h: 0px; }", 1)
+html = html.replace("--notice-h: 5.5rem;", "--notice-h: 0px;")
+THEME = open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), "theme.css"), encoding="utf-8").read()
+html = html.replace("</head>", "<style>\n" + THEME + "</style>\n</head>", 1)
 
 # 8. closing-line behaviour + prune i18n to the keys still referenced
 html = re.sub(r"[ \t]*\$\('props-(open|close)'\)\.addEventListener[^\n]*\n", "", html)
@@ -130,13 +149,13 @@ html = html.replace("  /* état initial : langue sauvegardée", extra_js + "  /*
 
 used = set(re.findall(r'data-i18n(?:-[a-z-]+)?="([^"]+)"', html))
 new = {
-    "en": {"ft729": "Lucid Dreams of a Health Without Papers · a play by Chris-Armel Iradukunda · Kaaistudios, Brussels · 9 December 2026",
+    "en": {"ft734": "Digital companion: open source, written by Chris-Armel Iradukunda with Claude (Anthropic), as the <a href=\"https://github.com/daqhris/reves-lucides\" rel=\"noopener\" target=\"_blank\">repository</a>'s commit history shows.", "ft729": "Lucid Dreams of a Health Without Papers · a play by Chris-Armel Iradukunda · Kaaistudios, Brussels · 9 December 2026",
            "ft730": "Written, directed and performed by <a href=\"https://daqhris.com/\" rel=\"noopener\" target=\"_blank\">Chris-Armel Iradukunda</a>, as part of the Globe Aroma festival \"Seeds for Story, Trees for Telling\" (Kaaitheater). SASP is not a co-author of this play.",
            "ft731": "Tool adapted from the theatrical simulation script made for SASP workshops: 1st simulation, <a href=\"https://bellone.be/\" rel=\"noopener\" target=\"_blank\">La Bellone</a>, 15 May 2026 · 2nd simulation, <a href=\"https://cifas.be/fr/event/2026/feral-2026/on-le-fait.html\" rel=\"noopener\" target=\"_blank\">Feral 2026 (Cifas)</a>, Maison Pelgrims, 24 September 2026.",
            "st_scene1": "Scene 1", "st_close": "Closing line: +5 €", "hdr1": "Digital companion · play of 9 December 2026",
            "hdr2": "Lucid Dreams<br/>of a Health Without Papers",
            "hdr3": "Self-managed health for undocumented people (SASP-BXL). Ledger, cards and projection for the forum-theatre scenes. The non-profit's name stays fictional until the association is registered."},
-    "ar": {"ft729": "أحلام واعية عن صحة بلا أوراق · عمل لكريس-أرمل إيرادوكوندا · كايستوديوس، بروكسل · 9 ديسمبر 2026",
+    "ar": {"ft734": "الرفيق الرقمي: مفتوح المصدر، كتبه Chris-Armel Iradukunda بمساعدة Claude (Anthropic)، كما يظهر في سجلّ التعديلات في <a href=\"https://github.com/daqhris/reves-lucides\" rel=\"noopener\" target=\"_blank\">المستودع</a>.", "ft729": "أحلام واعية عن صحة بلا أوراق · عمل لكريس-أرمل إيرادوكوندا · كايستوديوس، بروكسل · 9 ديسمبر 2026",
            "ft730": "كتبه وأخرجه وأدّاه <a href=\"https://daqhris.com/\" rel=\"noopener\" target=\"_blank\">Chris-Armel Iradukunda</a> ضمن مهرجان Globe Aroma «Seeds for Story, Trees for Telling» (Kaaitheater). جمعية SASP ليست مشاركة في تأليف هذا العمل.",
            "ft731": "أداة مقتبسة من نص المحاكاة المسرحية المُعدّ لورش SASP: المحاكاة الأولى، <a href=\"https://bellone.be/\" rel=\"noopener\" target=\"_blank\">La Bellone</a>، 15 ماي 2026 · المحاكاة الثانية، <a href=\"https://cifas.be/fr/event/2026/feral-2026/on-le-fait.html\" rel=\"noopener\" target=\"_blank\">Feral 2026 (Cifas)</a>، Maison Pelgrims، 24 سبتمبر 2026.",
            "st_scene1": "المشهد 1", "st_close": "سطر الختام: +5 €", "hdr1": "الرفيق الرقمي · عرض 9 ديسمبر 2026",
@@ -147,6 +166,9 @@ pruned = {}
 for lang, d in i18n.items():
     pruned[lang] = {k: v for k, v in d.items() if k in used or k.startswith(("ttl_", "aria_", "ph_"))}
     pruned[lang].update(new[lang])
+for lang in ("en", "ar"):
+    for k, tr in PATCH.items():
+        pruned[lang][k] = tr[lang]
 html = html.replace("__I18N__", json.dumps(pruned, ensure_ascii=False))
 open(out, "w", encoding="utf-8").write("<!doctype html>\n" + html if not html.lstrip().startswith("<!") else html)
 print(out, len(html), "bytes;", {k: len(v) for k, v in pruned.items()}, "keys")
