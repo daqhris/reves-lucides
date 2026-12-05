@@ -1,0 +1,268 @@
+{
+ "cast": {
+  "Alex": {
+   "n": "Nuru",
+   "ar": "نورو"
+  },
+  "Claire": {
+   "n": "Mvua",
+   "ar": "مفوا"
+  },
+  "Rania": {
+   "n": "Baobab",
+   "ar": "باوباب"
+  }
+ },
+ "strings": {
+  "nav_rv": {
+   "fr": "Les rêves",
+   "en": "The dreams",
+   "ar": "الأحلام"
+  },
+  "nav8": {
+   "fr": "Les rôles",
+   "en": "The roles",
+   "ar": "الأدوار"
+  },
+  "st_scene1": {
+   "fr": "Rêve II · Fatou",
+   "en": "Dream II · Fatou",
+   "ar": "الحلم الثاني · فاتو"
+  },
+  "nav12": {
+   "fr": "Rêve IV · La carte",
+   "en": "Dream IV · The card",
+   "ar": "الحلم الرابع · البطاقة"
+  },
+  "nav13": {
+   "fr": "La caisse",
+   "en": "The common fund",
+   "ar": "الصندوق"
+  },
+  "pn54": {
+   "fr": "Les rôles",
+   "en": "The roles",
+   "ar": "الأدوار"
+  },
+  "ev423": {
+   "fr": "Rêve IV · La carte tirée",
+   "en": "Dream IV · The drawn card",
+   "ar": "الحلم الرابع · البطاقة المسحوبة"
+  },
+  "ch511": {
+   "fr": "La caisse commune",
+   "en": "The common fund",
+   "ar": "الصندوق المشترك"
+  },
+  "sc261": {
+   "fr": "Rêve II · Le guichet",
+   "en": "Dream II · The counter",
+   "ar": "الحلم الثاني · الشباك"
+  },
+  "ch514": {
+   "fr": "La caisse est ouverte à toutes et tous : le solde et les virements se consultent pendant les permanences et les AG. Seuls les montants apparaissent, avec des codes à la place des noms. Ici, le solde de départ est de <span data-sim=\"solde\">4 200 €</span>.",
+   "en": "The fund is open to all: the balance and transfers can be viewed during sessions and General Assemblies. Only amounts appear, with codes instead of names. Here, the starting balance is <span data-sim=\"solde\">4 200 €</span>.",
+   "ar": "الصندوق مفتوح للجميع: يمكن الاطلاع على الرصيد والتحويلات أثناء الجلسات والجمعيات العامة. تظهر المبالغ فقط، مع رموز بدل الأسماء. هنا، الرصيد الأولي هو <span data-sim=\"solde\">4 200 €</span>."
+  },
+  "rv1": {
+   "fr": "Les rêves",
+   "en": "The dreams",
+   "ar": "الأحلام"
+  },
+  "rv2": {
+   "fr": "Ce soir, quatre rêves se suivent : deux films, deux scènes jouées en direct. Entre eux, le sommeil de Monsieur LeNoir. Cette page ne contient que ce dont les interprètes ont besoin.",
+   "en": "Tonight four dreams follow one another: two films, two scenes played live. Between them, Monsieur LeNoir's sleep. This page holds only what the performers need.",
+   "ar": "الليلة تتتابع أربعة أحلام: فيلمان ومشهدان يُؤدَّيان مباشرة. وبينها نوم السيد لونوار. تحوي هذه الصفحة ما يحتاجه المؤدّون فقط."
+  },
+  "rv3": {
+   "fr": "Film",
+   "en": "Film",
+   "ar": "فيلم"
+  },
+  "rv4": {
+   "fr": "Rêve I",
+   "en": "Dream I",
+   "ar": "الحلم الأول"
+  },
+  "rv5": {
+   "fr": "10 min 14 s",
+   "en": "10 min 14 s",
+   "ar": "10 د 14 ث"
+  },
+  "rv6": {
+   "fr": "Projeté. Rien à jouer.",
+   "en": "Projected. Nothing to play.",
+   "ar": "يُعرض. لا شيء لتأديته."
+  },
+  "rv7": {
+   "fr": "Scène écrite",
+   "en": "Scripted scene",
+   "ar": "مشهد مكتوب"
+  },
+  "rv8": {
+   "fr": "Rêve II",
+   "en": "Dream II",
+   "ar": "الحلم الثاني"
+  },
+  "rv9": {
+   "fr": "≈ 25 min · Fatou",
+   "en": "≈ 25 min · Fatou",
+   "ar": "≈ 25 د · فاتو"
+  },
+  "rv10": {
+   "fr": "Le texte est à l'onglet « Rêve II · Fatou »",
+   "en": "The text is in the tab “Dream II · Fatou”",
+   "ar": "النص في تبويب «الحلم الثاني · فاتو»"
+  },
+  "rv11": {
+   "fr": "On entre en jeu au signal « En jeu », dit par Monsieur LeNoir",
+   "en": "You start on the cue “En jeu”, spoken by Monsieur LeNoir",
+   "ar": "نبدأ عند إشارة «En jeu» التي ينطق بها السيد لونوار"
+  },
+  "rv12": {
+   "fr": "Film",
+   "en": "Film",
+   "ar": "فيلم"
+  },
+  "rv13": {
+   "fr": "Rêve III",
+   "en": "Dream III",
+   "ar": "الحلم الثالث"
+  },
+  "rv14": {
+   "fr": "10 min 34 s",
+   "en": "10 min 34 s",
+   "ar": "10 د 34 ث"
+  },
+  "rv15": {
+   "fr": "Projeté. Rien à jouer.",
+   "en": "Projected. Nothing to play.",
+   "ar": "يُعرض. لا شيء لتأديته."
+  },
+  "rv16": {
+   "fr": "Scène improvisée",
+   "en": "Improvised scene",
+   "ar": "مشهد مرتجل"
+  },
+  "rv17": {
+   "fr": "Rêve IV",
+   "en": "Dream IV",
+   "ar": "الحلم الرابع"
+  },
+  "rv18": {
+   "fr": "≈ 25 min · une carte tirée",
+   "en": "≈ 25 min · one drawn card",
+   "ar": "≈ 25 د · بطاقة تُسحب"
+  },
+  "rv19": {
+   "fr": "Les cartes sont à l'onglet « Rêve IV · La carte »",
+   "en": "The cards are in the tab “Dream IV · The card”",
+   "ar": "البطاقات في تبويب «الحلم الرابع · البطاقة»"
+  },
+  "rv20": {
+   "fr": "On joue la carte tirée ; le public peut interrompre et rejouer (théâtre-forum)",
+   "en": "You play the drawn card; the audience may interrupt and replay (forum theatre)",
+   "ar": "نؤدّي البطاقة المسحوبة؛ ويمكن للجمهور أن يقاطع ويعيد (مسرح المنتدى)"
+  },
+  "rv21": {
+   "fr": "Trois mots de Monsieur LeNoir",
+   "en": "Three words from Monsieur LeNoir",
+   "ar": "ثلاث كلمات من السيد لونوار"
+  },
+  "rv22": {
+   "fr": "« En jeu » : on joue",
+   "en": "“En jeu”: we play",
+   "ar": "«En jeu»: نلعب"
+  },
+  "rv23": {
+   "fr": "« Hors-jeu » : on sort du jeu pour en parler",
+   "en": "“Hors-jeu”: we step out of the game to talk",
+   "ar": "«Hors-jeu»: نخرج من اللعب لنتحدث"
+  },
+  "rv24": {
+   "fr": "« Pause » : on s'arrête",
+   "en": "“Pause”: we stop",
+   "ar": "«Pause»: نتوقف"
+  },
+  "rv25": {
+   "fr": "Les films, ce qui les interrompt et la fin de la pièce ne sont pas décrits ici : ils se découvrent.",
+   "en": "The films, what interrupts them and the end of the play are not described here: they are to be discovered.",
+   "ar": "لا تُوصَف هنا الأفلام ولا ما يقاطعها ولا نهاية المسرحية: تُكتشف."
+  },
+  "rl1": {
+   "fr": "Quatre rôles, quatre interprètes : Nuru (« lumière »), Fatou, Mvua (« pluie ») et Baobab, l'arbre à palabres. Les noms sont ceux du rêve.",
+   "en": "Four roles, four performers: Nuru (“light”), Fatou, Mvua (“rain”) and Baobab, the palaver tree. The names are the dream's.",
+   "ar": "أربعة أدوار وأربعة مؤدّين: نورو («نور»)، فاتو، مفوا («مطر») وباوباب، شجرة الحوار. الأسماء هي أسماء الحلم."
+  },
+  "pn58": {
+   "fr": "Animateur·rice de permanence — Accueil & remboursements",
+   "en": "Session host — Welcome & reimbursements",
+   "ar": "مضيف/ة الجلسة — الاستقبال والاسترداد"
+  },
+  "pn86": {
+   "fr": "Alliée solidaire, puis journaliste — Don & questions",
+   "en": "Ally, then journalist — Donation & questions",
+   "ar": "حليفة ثم صحفية — تبرّع وأسئلة"
+  },
+  "pn87x": {
+   "fr": "Peut aussi jouer la journaliste d'une carte-événement",
+   "en": "Can also play the journalist of an event card",
+   "ar": "يمكنها أيضًا أداء دور الصحفية في إحدى البطاقات"
+  },
+  "pn91": {
+   "fr": "Comités",
+   "en": "Committees",
+   "ar": "اللجان"
+  },
+  "pn92": {
+   "fr": "Gestion, finances, bonne entente — Pour les cartes-événement",
+   "en": "Management, finance, good understanding — For the event cards",
+   "ar": "التسيير والمالية وحسن التفاهم — لبطاقات الأحداث"
+  },
+  "pn96x": {
+   "fr": "Tient selon la carte le rôle du comité de gestion, des finances ou de la bonne entente",
+   "en": "Plays, depending on the card, the management, finance or good-understanding committee",
+   "ar": "يؤدّي، بحسب البطاقة، دور لجنة التسيير أو المالية أو حسن التفاهم"
+  },
+  "ev429": {
+   "fr": "<strong>Qui joue :</strong> Nuru + Fatou",
+   "en": "<strong>Who plays:</strong> Nuru + Fatou",
+   "ar": "<strong>من يلعب:</strong> نورو + فاتو"
+  },
+  "ev436": {
+   "fr": "<strong>Qui joue :</strong> Nuru + Baobab (comité de gestion)",
+   "en": "<strong>Who plays:</strong> Nuru + Baobab (management committee)",
+   "ar": "<strong>من يلعب:</strong> نورو + باوباب (لجنة التسيير)"
+  },
+  "ev443": {
+   "fr": "<strong>Qui joue :</strong> Nuru, Fatou + Baobab",
+   "en": "<strong>Who plays:</strong> Nuru, Fatou + Baobab",
+   "ar": "<strong>من يلعب:</strong> نورو، فاتو + باوباب"
+  },
+  "ev450": {
+   "fr": "<strong>Qui joue :</strong> Nuru, Fatou + Baobab (comité de la bonne entente)",
+   "en": "<strong>Who plays:</strong> Nuru, Fatou + Baobab (good-understanding committee)",
+   "ar": "<strong>من يلعب:</strong> نورو، فاتو + باوباب (لجنة حسن التفاهم)"
+  },
+  "ev457": {
+   "fr": "<strong>Qui joue :</strong> Mvua, Nuru + Baobab (comité des finances)",
+   "en": "<strong>Who plays:</strong> Mvua, Nuru + Baobab (finance committee)",
+   "ar": "<strong>من يلعب:</strong> مفوا، نورو + باوباب (اللجنة المالية)"
+  },
+  "ev464": {
+   "fr": "<strong>Qui joue :</strong> Nuru + Mvua (en journaliste)",
+   "en": "<strong>Who plays:</strong> Nuru + Mvua (as the journalist)",
+   "ar": "<strong>من يلعب:</strong> نورو + مفوا (في دور الصحفية)"
+  },
+  "ev471": {
+   "fr": "<strong>Qui joue :</strong> Nuru, Fatou + Baobab",
+   "en": "<strong>Who plays:</strong> Nuru, Fatou + Baobab",
+   "ar": "<strong>من يلعب:</strong> نورو، فاتو + باوباب"
+  },
+  "ev478": {
+   "fr": "<strong>Qui joue :</strong> Nuru + Fatou",
+   "en": "<strong>Who plays:</strong> Nuru + Fatou",
+   "ar": "<strong>من يلعب:</strong> نورو + فاتو"
+  }
+ }
+}
