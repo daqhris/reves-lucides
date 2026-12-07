@@ -8,7 +8,7 @@ Offline operator console for the far laptop of *Rêves lucides d'une santé sans
 1. Copy the two films into `media\films\` and the street sounds (WAV) into `media\sounds\`.
 2. Double-click `tools\make-manifest.bat`. It lists the files for the console (`media\manifest.js`, not committed).
 3. Open `console\index.html` in Chrome or Edge from the folder (not from the website).
-4. Media panel: each slot picks a file from the lists (films in name order, sounds in name order by default). Check the durations shown (film 1 is 10:14, film 2 is 10:34; a warning shows otherwise) and use ▶ to listen to a sound before assigning it. The choice is remembered on that laptop. The badge turns green at 9/9. "Choose file" still works for a file outside the folder.
+4. Media panel: each slot picks a file from the lists (films in name order, sounds in name order by default). Check the durations shown (film 1 is 10:14, film 2 is 10:34; a warning shows otherwise) and use ▶ to listen to a sound before assigning it. The choice is remembered on that laptop. The badge turns green at 8/8 (2 films, 6 street sounds; the jackpot sound is optional). "Choose file" still works for a file outside the folder.
 5. Press **Start show clock** (planned 20:30) or **Rehearsal: start now**.
 6. Press **GO** (Space) each time the stage cue happens. Films end on black; each bedtime starts its own street sound; the jackpot (J) is pressed by hand.
 7. Red CUT MARK warnings appear 90 s before 21:19 and 22:08 (planned time plus live drift).
