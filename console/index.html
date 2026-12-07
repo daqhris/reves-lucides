@@ -60,7 +60,7 @@ button.arm{border-color:var(--bad);background:#3a1416;color:#fff}
   <h1><a href="../" style="color:var(--acc);text-decoration:none">←</a> Rêves lucides · operator console (far laptop)</h1>
   <span id="clock">--:--:--</span>
   <span id="drift"></span>
-  <span id="ready" title="Films and sounds chosen">media 0/9</span>
+  <span id="ready" title="Films and sounds chosen">media 0/8</span>
   <span id="warn"></span>
 </header>
 <main>
@@ -120,7 +120,7 @@ const CUES=[
  {id:"chorus",   at:104, dur:6,  name:"Chorus", note:"No media.", amb:"off"},
  {id:"closing",  at:110, dur:5,  name:"Closing", note:"Street sound 6; jackpot and black by hand (J, B).", amb:"closing"}
 ];
-const SLOTS=[["film1","Film 1 (video, sounds included)"],["film2","Film 2 (video, sounds included)"],["bed1","Street sound, bedtime 1 (audio)"],["bed2","Street sound, bedtime 2 (audio)"],["bed3","Street sound, bedtime 3 (audio)"],["bed4","Street sound, bedtime 4 (audio)"],["bed5","Street sound, bedtime 5 (audio)"],["closing","Street sound, closing (audio)"],["jackpot","Jackpot sound (audio)"]];
+const SLOTS=[["film1","Film 1 (video, sounds included)"],["film2","Film 2 (video, sounds included)"],["bed1","Street sound, bedtime 1 (audio)"],["bed2","Street sound, bedtime 2 (audio)"],["bed3","Street sound, bedtime 3 (audio)"],["bed4","Street sound, bedtime 4 (audio)"],["bed5","Street sound, bedtime 5 (audio)"],["closing","Street sound, closing (audio)"],["jackpot","Jackpot sound (audio, optional)"]];
 const $=s=>document.querySelector(s);
 const media={}; // slot -> object URL
 let t0=null, idx=-1, ambOn=false, ambTimer=null;
@@ -276,7 +276,7 @@ document.addEventListener("keydown",e=>{
   else if(k==="d")ambient(false,true,true);
   else if(e.key==="Escape")showStage(false);
 });
-function updateReady(){const n=SLOTS.filter(([k])=>media[k]).length,r=$("#ready");r.textContent="media "+n+"/"+SLOTS.length;r.className=n===SLOTS.length?"ok":""}
+function updateReady(){const req=SLOTS.filter(([k])=>k!=="jackpot"),n=req.filter(([k])=>media[k]).length,r=$("#ready");r.textContent="media "+n+"/"+req.length;r.className=n===req.length?"ok":""}
 try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{})}catch(e){}
 document.addEventListener("visibilitychange",()=>{try{if(!document.hidden&&navigator.wakeLock)navigator.wakeLock.request("screen").catch(()=>{})}catch(e){}});
 mountSlots();updateReady();render();setInterval(tick,500);tick();
