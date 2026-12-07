@@ -28,6 +28,10 @@ button.go{background:var(--acc);color:#000;font-weight:700;font-size:1.2rem;padd
 .row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}
 h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:1rem 0 .3rem}
 .slot{display:flex;justify-content:space-between;gap:.5rem;font-size:.9rem;padding:.25rem 0;border-bottom:1px solid var(--line)}
+.slot{flex-wrap:wrap;align-items:center}
+.slot select{max-width:15rem;background:#222;color:var(--fg);border:1px solid #444;border-radius:4px;padding:.25rem}
+.slot span.st.bad{color:var(--bad)}
+#found{font-size:.85rem;margin:.3rem 0}
 .slot span.st{color:var(--dim)} .slot span.st.ok{color:var(--ok)}
 kbd{background:#222;border:1px solid #444;border-radius:4px;padding:0 .3rem;font:.8rem ui-monospace,monospace}
 label{display:grid;gap:.2rem;font-size:.85rem;color:var(--dim)}
@@ -86,7 +90,8 @@ button.arm{border-color:var(--bad);background:#3a1416;color:#fff}
     <button id="amb">Street sound on/off <kbd>A</kbd></button>
     <button id="ambdown">Fade out <kbd>D</kbd></button>
   </div>
-  <h2>Media (choose files from this laptop)</h2>
+  <h2>Media</h2>
+  <div id="found" class="note"></div>
   <div id="slots"></div>
   <h2>Settings</h2>
   <div class="row">
@@ -97,6 +102,7 @@ button.arm{border-color:var(--bad);background:#3a1416;color:#fff}
 </main>
 <div id="stage"><video id="vid" playsinline></video><div id="overlay"></div></div>
 <audio id="amb-a" loop></audio><audio id="vib-a"></audio>
+<script src="../media/manifest.js"></script>
 <script>
 "use strict";
 // Run of show, minutes from the start (20:30). Update here if the doc changes.
@@ -200,15 +206,46 @@ function ambient(on,key,fade){
   else{clearInterval(ambTimer);ambOn=false;
     ambTimer=setInterval(()=>{a.volume=Math.max(0,a.volume-.05);if(a.volume<=0){a.pause();clearInterval(ambTimer)}},key===true||fade?150:300);}
 }
+const M=window.MEDIA||{films:[],sounds:[]};
+const EXPECT={film1:614,film2:634};
+const mmss=s=>Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0");
+const mediaUrl=(isFilm,n)=>"../media/"+(isFilm?"films/":"sounds/")+encodeURIComponent(n);
+function setMedia(k,u,name){
+  const st=$("#st-"+k),isFilm=k.startsWith("film");
+  st.className="st";st.textContent="loading…";delete media[k];updateReady();
+  const el=document.createElement(isFilm?"video":"audio");el.preload="metadata";
+  el.onloadedmetadata=()=>{media[k]=u;const d=el.duration;let msg=name+" · "+mmss(d);
+    if(EXPECT[k]&&Math.abs(d-EXPECT[k])>3)msg+=" (expected "+mmss(EXPECT[k])+")";
+    st.textContent=msg;st.classList.add(EXPECT[k]&&Math.abs(d-EXPECT[k])>3?"bad":"ok");updateReady()};
+  el.onerror=()=>{st.textContent=name+" · cannot play";st.classList.add("bad")};
+  el.src=u;
+}
+let pv=null,pvK=null;
+function preview(k){
+  if(pv){pv.pause();pv=null;if(pvK===k){pvK=null;return}}
+  if(!media[k])return;pv=new Audio(media[k]);pv.play();pvK=k;
+}
 function mountSlots(){
-  const box=$("#slots");
+  const box=$("#slots");let fi=0,si=0;
+  $("#found").textContent=(M.films.length||M.sounds.length)?("Found in media/: "+M.films.length+" film(s), "+M.sounds.length+" sound(s)."):"No files found in media/. Copy them there and run tools\\make-manifest.bat, or choose files below.";
   SLOTS.forEach(([k,label])=>{
+    const isFilm=k.startsWith("film"),list=isFilm?M.films:M.sounds;
     const row=document.createElement("div");row.className="slot";
     row.innerHTML=`<span>${label}</span><span class="st" id="st-${k}">none</span>`;
-    const inp=document.createElement("input");inp.type="file";inp.accept=k.startsWith("film")?"video/*":"audio/*";
-    inp.onchange=()=>{const f=inp.files[0];if(!f)return;if(media[k])URL.revokeObjectURL(media[k]);media[k]=URL.createObjectURL(f);
-      const s=$("#st-"+k);s.textContent=f.name;s.classList.add("ok");updateReady()};
+    const sel=document.createElement("select");sel.innerHTML='<option value="">— none —</option>'+list.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join("");
+    let saved=null;try{saved=localStorage.getItem("sel-"+k)}catch(e){}
+    const auto=isFilm?fi++:si++;
+    const pick=(saved!==null&&saved!==""&&list[+saved]!==undefined)?+saved:(saved===""?-1:(auto<list.length?auto:-1));
+    sel.value=pick>=0?String(pick):"";
+    const apply=()=>{const i=sel.value;try{localStorage.setItem("sel-"+k,i)}catch(e){}
+      if(i==="")return void(delete media[k],$("#st-"+k).textContent="none",updateReady());
+      setMedia(k,mediaUrl(isFilm,list[+i]),list[+i])};
+    sel.onchange=apply;row.appendChild(sel);
+    if(!isFilm){const b=document.createElement("button");b.textContent="▶";b.title="Listen";b.onclick=()=>preview(k);row.appendChild(b)}
+    const inp=document.createElement("input");inp.type="file";inp.accept=isFilm?"video/*":"audio/*";
+    inp.onchange=()=>{const f=inp.files[0];if(!f)return;if(media[k]&&media[k].startsWith("blob:"))URL.revokeObjectURL(media[k]);setMedia(k,URL.createObjectURL(f),f.name)};
     row.appendChild(inp);box.appendChild(row);
+    if(sel.value!=="")apply();
   });
 }
 $("#go").onclick=go;$("#back").onclick=back;
