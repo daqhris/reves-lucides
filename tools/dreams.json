@@ -194,11 +194,6 @@
    "en": "The films, what interrupts them and the end of the play are not described here: they are to be discovered.",
    "ar": "لا تُوصَف هنا الأفلام ولا ما يقاطعها ولا نهاية المسرحية: تُكتشف."
   },
-  "rl1": {
-   "fr": "Quatre rôles, quatre interprètes : Nuru (« lumière »), Fatou, Mvua (« pluie ») et Baobab, l'arbre à palabres. Les noms sont ceux du rêve.",
-   "en": "Four roles, four performers: Nuru (“light”), Fatou, Mvua (“rain”) and Baobab, the palaver tree. The names are the dream's.",
-   "ar": "أربعة أدوار وأربعة مؤدّين: نورو («نور»)، فاتو، مفوا («مطر») وباوباب، شجرة الحوار. الأسماء هي أسماء الحلم."
-  },
   "pn58": {
    "fr": "Animateur·rice de permanence — Accueil & remboursements",
    "en": "Session host — Welcome & reimbursements",
@@ -229,6 +224,86 @@
    "en": "Plays, depending on the card, the management, finance or good-understanding committee",
    "ar": "يؤدّي، بحسب البطاقة، دور لجنة التسيير أو المالية أو حسن التفاهم"
   },
+  "rl1": {
+   "fr": "Rêve II : Nuru tient le bureau, Fatou vient en visite. Rêve IV : Mvua (« pluie ») tient le bureau, Baobab (l'arbre à palabres) vient en visite, dans le rôle que donne la carte tirée.",
+   "en": "Dream II: Nuru runs the office, Fatou visits. Dream IV: Mvua (“rain”) runs the office, Baobab (the palaver tree) visits, in the role the drawn card gives.",
+   "ar": "الحلم الثاني: نورو في المكتب وفاتو تزور. الحلم الرابع: مفوا («مطر») في المكتب وباوباب (شجرة الحوار) يزور، في الدور الذي تحدده البطاقة المسحوبة."
+  },
+  "rm_b": {
+   "fr": "Bureau · Rêve IV",
+   "en": "Office · Dream IV",
+   "ar": "المكتب · الحلم الرابع"
+  },
+  "rm_t": {
+   "fr": "Tient la permanence — Accueil & réponses",
+   "en": "Runs the session — Welcome & answers",
+   "ar": "يدير الجلسة — الاستقبال والأجوبة"
+  },
+  "rm1": {
+   "fr": "Entre la première et s'installe au bureau, l'ordinateur sert d'accessoire",
+   "en": "Enters first and sits at the desk; the laptop is a prop",
+   "ar": "تدخل أولًا وتجلس إلى المكتب؛ الحاسوب مجرد أداة"
+  },
+  "rm2": {
+   "fr": "Cherche une réponse avec ce que dit le règlement (encadré de la carte)",
+   "en": "Looks for an answer with what the rules say (the card's box)",
+   "ar": "تبحث عن جواب بما ينص عليه النظام (إطار البطاقة)"
+  },
+  "rm3": {
+   "fr": "Sort la dernière : la lumière s'éteint après sa sortie",
+   "en": "Leaves last: the light goes off after she leaves",
+   "ar": "تخرج أخيرًا: يُطفأ الضوء بعد خروجها"
+  },
+  "rb_b": {
+   "fr": "Visite · Rêve IV",
+   "en": "Visitor · Dream IV",
+   "ar": "الزيارة · الحلم الرابع"
+  },
+  "rb_t": {
+   "fr": "La personne de la carte tirée — membre, journaliste…",
+   "en": "The person on the drawn card — member, journalist…",
+   "ar": "شخص البطاقة المسحوبة — عضو، صحفي…"
+  },
+  "rb1": {
+   "fr": "Découvre son rôle quand la carte est lue au micro",
+   "en": "Learns the role when the card is read out on the mic",
+   "ar": "يعرف دوره حين تُقرأ البطاقة في الميكروفون"
+  },
+  "rb2": {
+   "fr": "Entre après le bureau et pose la situation de la carte",
+   "en": "Enters after the office and sets out the card's situation",
+   "ar": "يدخل بعد المكتب ويعرض وضع البطاقة"
+  },
+  "rb3": {
+   "fr": "Sort le premier, à la fin du dialogue",
+   "en": "Leaves first, at the end of the dialogue",
+   "ar": "يخرج أولًا، في نهاية الحوار"
+  },
+  "ev425": {
+   "fr": "Imprimer les cartes (A4, 4 cartes, 1 page)",
+   "en": "Print the cards (A4, 4 cards, 1 page)",
+   "ar": "طباعة البطاقات (A4، 4 بطاقات، صفحة واحدة)"
+  },
+  "ev440": {
+   "fr": "Carte n°1 · Cas exceptionnel",
+   "en": "Card No. 1 · Exceptional Case",
+   "ar": "البطاقة رقم 1 · حالة استثنائية"
+  },
+  "ev447": {
+   "fr": "Carte n°2 · Conflit interne",
+   "en": "Card No. 2 · Internal Conflict",
+   "ar": "البطاقة رقم 2 · نزاع داخلي"
+  },
+  "ev461": {
+   "fr": "Carte n°3 · Question inattendue",
+   "en": "Card No. 3 · Unexpected Question",
+   "ar": "البطاقة رقم 3 · سؤال غير متوقع"
+  },
+  "ev475": {
+   "fr": "Carte n°4 · Pratique",
+   "en": "Card No. 4 · Practical",
+   "ar": "البطاقة رقم 4 · عملي"
+  },
   "ev429": {
    "fr": "<strong>Qui joue :</strong> Nuru + Fatou",
    "en": "<strong>Who plays:</strong> Nuru + Fatou",
@@ -240,34 +315,24 @@
    "ar": "<strong>من يلعب:</strong> نورو + باوباب (لجنة التسيير)"
   },
   "ev443": {
-   "fr": "<strong>Qui joue :</strong> Nuru, Fatou + Baobab",
-   "en": "<strong>Who plays:</strong> Nuru, Fatou + Baobab",
-   "ar": "<strong>من يلعب:</strong> نورو، فاتو + باوباب"
+   "fr": "<strong>Qui joue :</strong> Mvua (bureau) + Baobab (visite)",
+   "en": "<strong>Who plays:</strong> Mvua (office) + Baobab (visitor)",
+   "ar": "<strong>من يلعب:</strong> مفوا (المكتب) + باوباب (الزيارة)"
   },
   "ev450": {
-   "fr": "<strong>Qui joue :</strong> Nuru, Fatou + Baobab (comité de la bonne entente)",
-   "en": "<strong>Who plays:</strong> Nuru, Fatou + Baobab (good-understanding committee)",
-   "ar": "<strong>من يلعب:</strong> نورو، فاتو + باوباب (لجنة حسن التفاهم)"
-  },
-  "ev457": {
-   "fr": "<strong>Qui joue :</strong> Mvua, Nuru + Baobab (comité des finances)",
-   "en": "<strong>Who plays:</strong> Mvua, Nuru + Baobab (finance committee)",
-   "ar": "<strong>من يلعب:</strong> مفوا، نورو + باوباب (اللجنة المالية)"
+   "fr": "<strong>Qui joue :</strong> Mvua (bureau) + Baobab (visite)",
+   "en": "<strong>Who plays:</strong> Mvua (office) + Baobab (visitor)",
+   "ar": "<strong>من يلعب:</strong> مفوا (المكتب) + باوباب (الزيارة)"
   },
   "ev464": {
-   "fr": "<strong>Qui joue :</strong> Nuru + Mvua (en journaliste)",
-   "en": "<strong>Who plays:</strong> Nuru + Mvua (as the journalist)",
-   "ar": "<strong>من يلعب:</strong> نورو + مفوا (في دور الصحفية)"
-  },
-  "ev471": {
-   "fr": "<strong>Qui joue :</strong> Nuru, Fatou + Baobab",
-   "en": "<strong>Who plays:</strong> Nuru, Fatou + Baobab",
-   "ar": "<strong>من يلعب:</strong> نورو، فاتو + باوباب"
+   "fr": "<strong>Qui joue :</strong> Mvua (bureau) + Baobab (journaliste)",
+   "en": "<strong>Who plays:</strong> Mvua (office) + Baobab (journalist)",
+   "ar": "<strong>من يلعب:</strong> مفوا (المكتب) + باوباب (صحفي)"
   },
   "ev478": {
-   "fr": "<strong>Qui joue :</strong> Nuru + Fatou",
-   "en": "<strong>Who plays:</strong> Nuru + Fatou",
-   "ar": "<strong>من يلعب:</strong> نورو + فاتو"
+   "fr": "<strong>Qui joue :</strong> Mvua (bureau) + Baobab (visite)",
+   "en": "<strong>Who plays:</strong> Mvua (office) + Baobab (visitor)",
+   "ar": "<strong>من يلعب:</strong> مفوا (المكتب) + باوباب (الزيارة)"
   }
  }
 }
