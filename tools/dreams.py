@@ -64,15 +64,13 @@ D = {
  "rm2": t("Cherche une réponse avec ce que dit le règlement (encadré de la carte)", "Looks for an answer with what the rules say (the card's box)", "تبحث عن جواب بما ينص عليه النظام (إطار البطاقة)"),
  "rm3": t("Sort la dernière : la lumière s'éteint après sa sortie", "Leaves last: the light goes off after she leaves", "تخرج أخيرًا: يُطفأ الضوء بعد خروجها"),
  "rb_b": t("Visite · Rêve IV", "Visitor · Dream IV", "الزيارة · الحلم الرابع"),
- "rb_t": t("La personne de la carte tirée — membre, journaliste…", "The person on the drawn card — member, journalist…", "شخص البطاقة المسحوبة — عضو، صحفي…"),
+ "rb_t": t("La personne de la carte tirée — membre, journaliste, médecin…", "The person on the drawn card — member, journalist, doctor…", "شخص البطاقة المسحوبة — عضو، صحفية، طبيبة…"),
  "rb1": t("Découvre son rôle quand la carte est lue au micro", "Learns the role when the card is read out on the mic", "يعرف دوره حين تُقرأ البطاقة في الميكروفون"),
  "rb2": t("Entre après le bureau et pose la situation de la carte", "Enters after the office and sets out the card's situation", "يدخل بعد المكتب ويعرض وضع البطاقة"),
- "rb3": t("Sort le premier, à la fin du dialogue", "Leaves first, at the end of the dialogue", "يخرج أولًا، في نهاية الحوار"),
+ "rb3": t("Sort la première, à la fin du dialogue", "Leaves first, at the end of the dialogue", "يخرج أولًا، في نهاية الحوار"),
  "ev425": t("Imprimer les cartes (A4, 4 cartes, 1 page)", "Print the cards (A4, 4 cards, 1 page)", "طباعة البطاقات (A4، 4 بطاقات، صفحة واحدة)"),
- "ev440": t("Carte n°1 · Cas exceptionnel", "Card No. 1 · Exceptional Case", "البطاقة رقم 1 · حالة استثنائية"),
  "ev447": t("Carte n°2 · Conflit interne", "Card No. 2 · Internal Conflict", "البطاقة رقم 2 · نزاع داخلي"),
  "ev461": t("Carte n°3 · Question inattendue", "Card No. 3 · Unexpected Question", "البطاقة رقم 3 · سؤال غير متوقع"),
- "ev475": t("Carte n°4 · Pratique", "Card No. 4 · Practical", "البطاقة رقم 4 · عملي"),
 }
 def who(fr_list, en_list, ar_list): return t("<strong>Qui joue :</strong> "+fr_list, "<strong>Who plays:</strong> "+en_list, "<strong>من يلعب:</strong> "+ar_list)
 W = {
@@ -84,6 +82,20 @@ W = {
  "ev478": (f"{M} (bureau) + {B} (visite)", f"{M} (office) + {B} (visitor)", f"{ma} (المكتب) + {ba} (الزيارة)"),
 }
 for k, v in W.items(): D[k] = who(*v)
+D.update({
+ # card 1 becomes the medical emergency (first simulation), card 4 the visiting doctor
+ "ev440": t("Carte n°1 · Urgence médicale", "Card No. 1 · Medical Emergency", "البطاقة رقم 1 · حالة طبية طارئة"),
+ "ev441": t("Une personne arrive très malade", "Someone Arrives Very Ill", "شخص يصل وهو مريض جدًا"),
+ "ev442": t("Quelqu'un entre pendant la permanence, visiblement en détresse : fièvre, fortes douleurs. La SASP n'est pas un cabinet médical. Que fait-on tout de suite ? Qui appelle qui ?", "Someone walks in during the session, clearly in distress: fever, strong pain. SASP is not a medical practice. What do you do right away? Who calls whom?", "يدخل شخص أثناء الجلسة وهو في ضيق واضح: حمّى وآلام شديدة. SASP ليست عيادة طبية. ماذا نفعل فورًا؟ ومن يتصل بمن؟"),
+ "ev446": t("Le règlement ne prévoit rien pour une urgence pendant la permanence : la SASP rembourse des soins, elle n'en donne pas. En urgence, on appelle le 112.", "The rules say nothing about an emergency during a session: SASP reimburses care, it does not provide it. In an emergency, call 112.", "لا ينص النظام على شيء بشأن حالة طارئة أثناء الجلسة: SASP تسترد تكاليف العلاج ولا تقدّمه. في الحالات الطارئة نتصل بالرقم 112."),
+ "ev475": t("Carte n°4 · Offre de soins", "Card No. 4 · Offer of Care", "البطاقة رقم 4 · عرض رعاية"),
+ "ev476": t("Une médecin propose ses services", "A Doctor Offers Her Services", "طبيبة تعرض خدماتها"),
+ "ev477": t("Une médecin agréée passe à la permanence et propose des consultations gratuites aux membres, un soir par mois. Peut-on accepter ? Comment protéger l'anonymat des membres ? Qui décide ?", "A licensed doctor drops by the session and offers free consultations to members, one evening a month. Can you accept? How do you protect members' anonymity? Who decides?", "تمرّ طبيبة مرخّصة بالجلسة وتعرض استشارات مجانية للأعضاء، أمسية في الشهر. هل نقبل؟ كيف نحمي سرّية هوية الأعضاء؟ ومن يقرر؟"),
+ "ev481": t("Le règlement ne prévoit pas d'offre de soins par des bénévoles. Les décisions collectives se prennent par consentement en AG ; les comités n'ont pas de pouvoir de décision sans mandat exprès de l'AG. L'anonymat des membres reste garanti.", "The rules do not cover care offered by volunteers. Collective decisions are taken by consent at the General Assembly; committees have no decision-making power without an express mandate from it. Members' anonymity stays guaranteed.", "لا يتناول النظام الرعاية التي يقدّمها متطوعون. تُتخذ القرارات الجماعية بالتوافق في الجمعية العامة؛ ولا سلطة قرار للجان دون تفويض صريح منها. وتبقى سرّية هوية الأعضاء مضمونة."),
+ "ev464": who("Mvua (bureau) + Baobab (journaliste)", "Mvua (office) + Baobab (journalist)", "مفوا (المكتب) + باوباب (صحفية)"),
+ "ev478": who("Mvua (bureau) + Baobab (médecin)", "Mvua (office) + Baobab (doctor)", "مفوا (المكتب) + باوباب (طبيبة)"),
+ "ev443": who("Mvua (bureau) + Baobab (visite)", "Mvua (office) + Baobab (visitor)", "مفوا (المكتب) + باوباب (الزيارة)"),
+})
 if __name__ == "__main__":
     json.dump({"cast": CAST, "strings": D}, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dreams.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(D), "strings")
