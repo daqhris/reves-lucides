@@ -194,11 +194,6 @@
    "en": "The films, what interrupts them and the end of the play are not described here: they are to be discovered.",
    "ar": "لا تُوصَف هنا الأفلام ولا ما يقاطعها ولا نهاية المسرحية: تُكتشف."
   },
-  "rl1": {
-   "fr": "Quatre rôles, quatre interprètes : Nuru (« lumière »), Fatou, Mvua (« pluie ») et Baobab, l'arbre à palabres. Les noms sont ceux du rêve.",
-   "en": "Four roles, four performers: Nuru (“light”), Fatou, Mvua (“rain”) and Baobab, the palaver tree. The names are the dream's.",
-   "ar": "أربعة أدوار وأربعة مؤدّين: نورو («نور»)، فاتو، مفوا («مطر») وباوباب، شجرة الحوار. الأسماء هي أسماء الحلم."
-  },
   "pn58": {
    "fr": "Animateur·rice de permanence — Accueil & remboursements",
    "en": "Session host — Welcome & reimbursements",
@@ -229,6 +224,76 @@
    "en": "Plays, depending on the card, the management, finance or good-understanding committee",
    "ar": "يؤدّي، بحسب البطاقة، دور لجنة التسيير أو المالية أو حسن التفاهم"
   },
+  "rl1": {
+   "fr": "Rêve II : Nuru tient le bureau, Fatou vient en visite. Rêve IV : Mvua (« pluie ») tient le bureau, Baobab (l'arbre à palabres) vient en visite, dans le rôle que donne la carte tirée.",
+   "en": "Dream II: Nuru runs the office, Fatou visits. Dream IV: Mvua (“rain”) runs the office, Baobab (the palaver tree) visits, in the role the drawn card gives.",
+   "ar": "الحلم الثاني: نورو في المكتب وفاتو تزور. الحلم الرابع: مفوا («مطر») في المكتب وباوباب (شجرة الحوار) يزور، في الدور الذي تحدده البطاقة المسحوبة."
+  },
+  "rm_b": {
+   "fr": "Bureau · Rêve IV",
+   "en": "Office · Dream IV",
+   "ar": "المكتب · الحلم الرابع"
+  },
+  "rm_t": {
+   "fr": "Tient la permanence — Accueil & réponses",
+   "en": "Runs the session — Welcome & answers",
+   "ar": "يدير الجلسة — الاستقبال والأجوبة"
+  },
+  "rm1": {
+   "fr": "Entre la première et s'installe au bureau, l'ordinateur sert d'accessoire",
+   "en": "Enters first and sits at the desk; the laptop is a prop",
+   "ar": "تدخل أولًا وتجلس إلى المكتب؛ الحاسوب مجرد أداة"
+  },
+  "rm2": {
+   "fr": "Cherche une réponse avec ce que dit le règlement (encadré de la carte)",
+   "en": "Looks for an answer with what the rules say (the card's box)",
+   "ar": "تبحث عن جواب بما ينص عليه النظام (إطار البطاقة)"
+  },
+  "rm3": {
+   "fr": "Sort la dernière : la lumière s'éteint après sa sortie",
+   "en": "Leaves last: the light goes off after she leaves",
+   "ar": "تخرج أخيرًا: يُطفأ الضوء بعد خروجها"
+  },
+  "rb_b": {
+   "fr": "Visite · Rêve IV",
+   "en": "Visitor · Dream IV",
+   "ar": "الزيارة · الحلم الرابع"
+  },
+  "rb_t": {
+   "fr": "La personne de la carte tirée — membre, journaliste, médecin…",
+   "en": "The person on the drawn card — member, journalist, doctor…",
+   "ar": "شخص البطاقة المسحوبة — عضو، صحفية، طبيبة…"
+  },
+  "rb1": {
+   "fr": "Découvre son rôle quand la carte est lue au micro",
+   "en": "Learns the role when the card is read out on the mic",
+   "ar": "يعرف دوره حين تُقرأ البطاقة في الميكروفون"
+  },
+  "rb2": {
+   "fr": "Entre après le bureau et pose la situation de la carte",
+   "en": "Enters after the office and sets out the card's situation",
+   "ar": "يدخل بعد المكتب ويعرض وضع البطاقة"
+  },
+  "rb3": {
+   "fr": "Sort la première, à la fin du dialogue",
+   "en": "Leaves first, at the end of the dialogue",
+   "ar": "يخرج أولًا، في نهاية الحوار"
+  },
+  "ev425": {
+   "fr": "Imprimer les cartes (A4, 4 cartes, 1 page)",
+   "en": "Print the cards (A4, 4 cards, 1 page)",
+   "ar": "طباعة البطاقات (A4، 4 بطاقات، صفحة واحدة)"
+  },
+  "ev447": {
+   "fr": "Carte n°2 · Conflit interne",
+   "en": "Card No. 2 · Internal Conflict",
+   "ar": "البطاقة رقم 2 · نزاع داخلي"
+  },
+  "ev461": {
+   "fr": "Carte n°3 · Question inattendue",
+   "en": "Card No. 3 · Unexpected Question",
+   "ar": "البطاقة رقم 3 · سؤال غير متوقع"
+  },
   "ev429": {
    "fr": "<strong>Qui joue :</strong> Nuru + Fatou",
    "en": "<strong>Who plays:</strong> Nuru + Fatou",
@@ -240,34 +305,64 @@
    "ar": "<strong>من يلعب:</strong> نورو + باوباب (لجنة التسيير)"
   },
   "ev443": {
-   "fr": "<strong>Qui joue :</strong> Nuru, Fatou + Baobab",
-   "en": "<strong>Who plays:</strong> Nuru, Fatou + Baobab",
-   "ar": "<strong>من يلعب:</strong> نورو، فاتو + باوباب"
+   "fr": "<strong>Qui joue :</strong> Mvua (bureau) + Baobab (visite)",
+   "en": "<strong>Who plays:</strong> Mvua (office) + Baobab (visitor)",
+   "ar": "<strong>من يلعب:</strong> مفوا (المكتب) + باوباب (الزيارة)"
   },
   "ev450": {
-   "fr": "<strong>Qui joue :</strong> Nuru, Fatou + Baobab (comité de la bonne entente)",
-   "en": "<strong>Who plays:</strong> Nuru, Fatou + Baobab (good-understanding committee)",
-   "ar": "<strong>من يلعب:</strong> نورو، فاتو + باوباب (لجنة حسن التفاهم)"
-  },
-  "ev457": {
-   "fr": "<strong>Qui joue :</strong> Mvua, Nuru + Baobab (comité des finances)",
-   "en": "<strong>Who plays:</strong> Mvua, Nuru + Baobab (finance committee)",
-   "ar": "<strong>من يلعب:</strong> مفوا، نورو + باوباب (اللجنة المالية)"
+   "fr": "<strong>Qui joue :</strong> Mvua (bureau) + Baobab (visite)",
+   "en": "<strong>Who plays:</strong> Mvua (office) + Baobab (visitor)",
+   "ar": "<strong>من يلعب:</strong> مفوا (المكتب) + باوباب (الزيارة)"
   },
   "ev464": {
-   "fr": "<strong>Qui joue :</strong> Nuru + Mvua (en journaliste)",
-   "en": "<strong>Who plays:</strong> Nuru + Mvua (as the journalist)",
-   "ar": "<strong>من يلعب:</strong> نورو + مفوا (في دور الصحفية)"
-  },
-  "ev471": {
-   "fr": "<strong>Qui joue :</strong> Nuru, Fatou + Baobab",
-   "en": "<strong>Who plays:</strong> Nuru, Fatou + Baobab",
-   "ar": "<strong>من يلعب:</strong> نورو، فاتو + باوباب"
+   "fr": "<strong>Qui joue :</strong> Mvua (bureau) + Baobab (journaliste)",
+   "en": "<strong>Who plays:</strong> Mvua (office) + Baobab (journalist)",
+   "ar": "<strong>من يلعب:</strong> مفوا (المكتب) + باوباب (صحفية)"
   },
   "ev478": {
-   "fr": "<strong>Qui joue :</strong> Nuru + Fatou",
-   "en": "<strong>Who plays:</strong> Nuru + Fatou",
-   "ar": "<strong>من يلعب:</strong> نورو + فاتو"
+   "fr": "<strong>Qui joue :</strong> Mvua (bureau) + Baobab (médecin)",
+   "en": "<strong>Who plays:</strong> Mvua (office) + Baobab (doctor)",
+   "ar": "<strong>من يلعب:</strong> مفوا (المكتب) + باوباب (طبيبة)"
+  },
+  "ev440": {
+   "fr": "Carte n°1 · Urgence médicale",
+   "en": "Card No. 1 · Medical Emergency",
+   "ar": "البطاقة رقم 1 · حالة طبية طارئة"
+  },
+  "ev441": {
+   "fr": "Une personne arrive très malade",
+   "en": "Someone Arrives Very Ill",
+   "ar": "شخص يصل وهو مريض جدًا"
+  },
+  "ev442": {
+   "fr": "Quelqu'un entre pendant la permanence, visiblement en détresse : fièvre, fortes douleurs. La SASP n'est pas un cabinet médical. Que fait-on tout de suite ? Qui appelle qui ?",
+   "en": "Someone walks in during the session, clearly in distress: fever, strong pain. SASP is not a medical practice. What do you do right away? Who calls whom?",
+   "ar": "يدخل شخص أثناء الجلسة وهو في ضيق واضح: حمّى وآلام شديدة. SASP ليست عيادة طبية. ماذا نفعل فورًا؟ ومن يتصل بمن؟"
+  },
+  "ev446": {
+   "fr": "Le règlement ne prévoit rien pour une urgence pendant la permanence : la SASP rembourse des soins, elle n'en donne pas. En urgence, on appelle le 112.",
+   "en": "The rules say nothing about an emergency during a session: SASP reimburses care, it does not provide it. In an emergency, call 112.",
+   "ar": "لا ينص النظام على شيء بشأن حالة طارئة أثناء الجلسة: SASP تسترد تكاليف العلاج ولا تقدّمه. في الحالات الطارئة نتصل بالرقم 112."
+  },
+  "ev475": {
+   "fr": "Carte n°4 · Offre de soins",
+   "en": "Card No. 4 · Offer of Care",
+   "ar": "البطاقة رقم 4 · عرض رعاية"
+  },
+  "ev476": {
+   "fr": "Une médecin propose ses services",
+   "en": "A Doctor Offers Her Services",
+   "ar": "طبيبة تعرض خدماتها"
+  },
+  "ev477": {
+   "fr": "Une médecin agréée passe à la permanence et propose des consultations gratuites aux membres, un soir par mois. Peut-on accepter ? Comment protéger l'anonymat des membres ? Qui décide ?",
+   "en": "A licensed doctor drops by the session and offers free consultations to members, one evening a month. Can you accept? How do you protect members' anonymity? Who decides?",
+   "ar": "تمرّ طبيبة مرخّصة بالجلسة وتعرض استشارات مجانية للأعضاء، أمسية في الشهر. هل نقبل؟ كيف نحمي سرّية هوية الأعضاء؟ ومن يقرر؟"
+  },
+  "ev481": {
+   "fr": "Le règlement ne prévoit pas d'offre de soins par des bénévoles. Les décisions collectives se prennent par consentement en AG ; les comités n'ont pas de pouvoir de décision sans mandat exprès de l'AG. L'anonymat des membres reste garanti.",
+   "en": "The rules do not cover care offered by volunteers. Collective decisions are taken by consent at the General Assembly; committees have no decision-making power without an express mandate from it. Members' anonymity stays guaranteed.",
+   "ar": "لا يتناول النظام الرعاية التي يقدّمها متطوعون. تُتخذ القرارات الجماعية بالتوافق في الجمعية العامة؛ ولا سلطة قرار للجان دون تفويض صريح منها. وتبقى سرّية هوية الأعضاء مضمونة."
   }
  }
 }

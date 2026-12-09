@@ -88,12 +88,19 @@ for c in cards:
     if c.find(class_="role-name").get_text() in ("Sam", "Mohamed"):
         c.decompose()
 pers.find("h2").insert_after(tag("p", key="rl1", text="x", style="font-size:14px;color:var(--gray);margin:0 0 14px"))
+# Dream IV: two performers, one at the office desk (Mvua), one visiting (Baobab), whatever the drawn card
 for c in pers.find_all("div", class_="role-card"):
     nm = c.find(class_="role-name").get_text()
-    if nm == "Claire":
-        c.find("ul").append(tag("li", key="pn87x", text="x"))
-    if nm == "Rania":
-        c.find("ul").append(tag("li", key="pn96x", text="x"))
+    if nm in ("Claire", "Rania"):
+        pre = "rm" if nm == "Claire" else "rb"
+        c.find(class_="role-badge")["data-i18n"] = pre + "_b"
+        c.find(class_="role-title")["data-i18n"] = pre + "_t"
+        ul = c.find("ul"); ul.clear()
+        for i in (1, 2, 3): ul.append(tag("li", key=f"{pre}{i}", text="x"))
+# event cards: keep four two-person cards (old n°3, 4, 6, 8), renumbered 1-4
+deck = s.find(id="evenements").find_all("div", class_="event-card")
+for i, c in enumerate(deck):
+    if i not in (2, 3, 5, 7): c.decompose()
 def dcard(color, b, n, ti, lis):
     c = tag("div", "role-card " + color)
     c.append(tag("span", "role-badge", b, text="x")); c.append(tag("div", "role-name", n, text="x")); c.append(tag("div", "role-title", ti, text="x"))
