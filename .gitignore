@@ -12,3 +12,5 @@
 *.srt
 *.vtt
 media/manifest.js
+# archived show material (small files only)
+!archive/*.mp4

@@ -23,6 +23,14 @@ h1{font:700 clamp(2.4rem,9vw,4.2rem)/1.05 system-ui,'Segoe UI',sans-serif;margin
 .practical{margin:1.6rem 0;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:12px;background:var(--card);font:15px/1.6 system-ui,sans-serif;color:var(--dim)}
 .practical b{color:var(--ink)}
 nav.tools{display:grid;gap:.7rem;margin:.6rem 0 0}
+.after{font:15px/1.6 system-ui,sans-serif;color:var(--dim);border-left:3px solid var(--acc);padding:.2rem 0 .2rem .8rem;margin:1rem 0}
+.after b{color:var(--ink)}
+.credits h2{font:700 1.4rem system-ui,sans-serif;margin:2.6rem 0 .8rem}
+.credits dl{margin:0;font:15px/1.5 system-ui,sans-serif}
+.credits dt{color:var(--dim);font-size:13px;margin-top:.7rem}
+.credits dd{margin:0}
+.credits .links{font:15px/1.6 system-ui,sans-serif;margin-top:1.2rem}
+.credits a{color:#f2c46d}
 h2.team{font:12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:3rem 0 0;padding-top:1.2rem;border-top:1px solid var(--line)}
 .synopsis{font-size:1.08rem}
 .practical{border-color:rgba(233,178,79,.45)}
@@ -53,6 +61,7 @@ footer a{color:#f2c46d}
     <p class="cta">Dream along!</p>
     <div class="practical"><b>Practical:</b> in French and English, with Dutch surtitles · 2 hours (20:30–22:30)<br>
       Wednesday 9 December 2026 · Kaaistudios, Onze-Lieve-Vrouw van Vaakstraat 81, Brussels · Globe Aroma festival «&nbsp;Seeds for Story, Trees for Telling&nbsp;»</div>
+    <p class="after"><b>On the night:</b> English served as the shared language and there were no Dutch surtitles in the end. In the roleplay directed by the audience, the drawn card was n°3, the journalist.</p>
   </section>
 
   <section class="synopsis" data-l="fr" hidden>
@@ -62,6 +71,7 @@ footer a{color:#f2c46d}
     <p class="cta">Rêvez avec nous !</p>
     <div class="practical"><b>Pratique :</b> en français et en anglais, avec surtitres néerlandais · 2 heures (20h30–22h30)<br>
       Mercredi 9 décembre 2026 · Kaaistudios, Onze-Lieve-Vrouw van Vaakstraat 81, Bruxelles · festival Globe Aroma «&nbsp;Seeds for Story, Trees for Telling&nbsp;»</div>
+    <p class="after"><b>Le soir même :</b> l’anglais a servi de langue commune et il n’y a finalement pas eu de surtitres néerlandais. Dans le jeu de rôle dirigé par le public, la carte tirée était la n°3, le·la journaliste.</p>
   </section>
 
   <section class="synopsis" data-l="nl" hidden>
@@ -71,12 +81,37 @@ footer a{color:#f2c46d}
     <p class="cta">Droom mee!</p>
     <div class="practical"><b>Praktisch:</b> in het Frans en het Engels, met Nederlandse boventiteling · 2 uur (20.30–22.30 u.)<br>
       Woensdag 9 december 2026 · Kaaistudios, Onze-Lieve-Vrouw van Vaakstraat 81, Brussel · Globe Aroma-festival «&nbsp;Seeds for Story, Trees for Telling&nbsp;»</div>
+    <p class="after"><b>Op de avond zelf:</b> het Engels diende als gemeenschappelijke taal en uiteindelijk was er geen Nederlandse boventiteling. In het rollenspel dat het publiek regisseerde, was de getrokken kaart nr. 3, de journalist.</p>
   </section>
+
+
+  <section class="credits" aria-labelledby="credits-h">
+    <h2 id="credits-h">Credits</h2>
+    <dl>
+      <dt>Concept, writing, direction · LeNoir</dt><dd>Chris-Armel Iradukunda</dd>
+      <dt>Performers</dt><dd>Edie De Vere, Béatrice Meguem, Blandine Ngalo Binza, Anne Nathalie Ngo Nnodi, Lynda Karmen Ndona Malonga, Patience</dd>
+      <dt>Coaches · stage managers</dt><dd>Silke Huysmans, Dounia Mahammed (Globe Aroma)</dd>
+      <dt>Dramaturgy adviser (surrealism)</dt><dd>Olivia Ardui</dd>
+      <dt>Film editing · subtitles</dt><dd>Hannes Dereere</dd>
+      <dt>Camera</dt><dd>Pieterjan Volckaert</dd>
+      <dt>Lights · sound · technical support</dt><dd>Louise · Zappa · Ludo Dury, Sil</dd>
+      <dt>Digital companion</dt><dd>Chris-Armel Iradukunda with Claude (Anthropic)</dd>
+    </dl>
+    <p class="links">Trying Things Out, part 1: <a href="https://www.globearoma.be/evenement/trying-things-out-part-1-chris-armel-iradukunda/" rel="noopener">Globe Aroma</a> · <a href="https://kaaitheater.be/en/agenda/26-27/trying-things-out-part-1" rel="noopener">Kaaitheater</a></p>
+  </section>
+
+  <h2 class="team">Archive · 9 December 2026</h2>
+  <nav class="tools" aria-label="Archive">
+    <a href="archive/show-sheet-en.pdf">Show sheet (EN, PDF)<small>The timed structure shared by performers and the technical team</small></a>
+    <a href="archive/conduite-fr.pdf">Conduite (FR, PDF)<small>La même page en français</small></a>
+    <a href="archive/jackpot-dream-don-de-noel.mp4">Jackpot dream · 60 s video<small>Closing image and coin-shower sound (FR · EN · NL)</small></a>
+    <a href="archive/qa-screen-sasp-bxl-donations.png">Q&amp;A screen · donations to SASP-BXL<small>Shown behind the after-show talk</small></a>
+  </nav>
 
   <h2 class="team">For the team · laptops on show night</h2>
   <nav class="tools" aria-label="Digital companion">
     <a href="stage/">Onstage laptop<small>Dreams, roles, Fatou scene, drawn card, common fund, projection mode (FR · EN · NL · AR)</small></a>
-    <a href="console/">Far laptop · operator console<small>Cue list, films, sounds, cut marks</small></a>
+    <a href="console/">Far laptop · operator console<small>Cue list, films, sounds · not used on the night (the venue ran its own control room); kept as a reusable tool</small></a>
   </nav>
 
   <footer>
