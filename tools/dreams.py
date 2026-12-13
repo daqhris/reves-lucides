@@ -27,6 +27,11 @@ D = {
             "The fund is open to all: the balance and transfers can be viewed during sessions and General Assemblies. Only amounts appear, with codes instead of names. Here, the starting balance is <span data-sim=\"solde\">4 200 €</span>.",
             "الصندوق مفتوح للجميع: يمكن الاطلاع على الرصيد والتحويلات أثناء الجلسات والجمعيات العامة. تظهر المبالغ فقط، مع رموز بدل الأسماء. هنا، الرصيد الأولي هو <span data-sim=\"solde\">4 200 €</span>."),
  "ch523": t("Mettre à jour le fichier", "Update the ledger", "تحديث السجل"),
+ "nav_don": t("Faire un don", "Donate", "تبرّع"),
+ "don1": t("Faire un don à la SASP-BXL", "Donate to SASP-BXL", "تبرّع لـ SASP-BXL"),
+ "don2": t("Objectif de fin d'année : 5 000 € avant le 31 décembre, pour soigner 100 personnes au lieu de 75 (adultes et enfants).", "End-of-year goal: €5,000 before 31 December, to cover care for 100 people instead of 75 (adults and children).", "هدف نهاية العام: 5000 € قبل 31 ديسمبر، لتغطية علاج 100 شخص بدل 75 (بالغين وأطفال)."),
+ "don3": t('<strong>IBAN</strong> BE65 5230 8110 3896<br/><strong>BIC</strong> TRIO BE BB<br/><strong>Bénéficiaire</strong> Fondation Marius Jacob<br/><strong>Communication</strong> SASP-BXL', '<strong>IBAN</strong> BE65 5230 8110 3896<br/><strong>BIC</strong> TRIO BE BB<br/><strong>Beneficiary</strong> Fondation Marius Jacob<br/><strong>Reference</strong> SASP-BXL', '<strong>IBAN</strong> BE65 5230 8110 3896<br/><strong>BIC</strong> TRIO BE BB<br/><strong>المستفيد</strong> Fondation Marius Jacob<br/><strong>البيان</strong> SASP-BXL'),
+ "don4": t("Soutien régulier : 15 € par mois (180 € par an). Contact : sasp-bxl@bruxxel.org", "Regular support: €15 a month (€180 a year). Contact: sasp-bxl@bruxxel.org", "دعم منتظم: 15 € شهريًا (180 € سنويًا). للتواصل: sasp-bxl@bruxxel.org"),
  # overview
  "rv1": t("Les rêves", "The dreams", "الأحلام"),
  "rv2": t("Ce soir, quatre rêves se suivent : deux films, deux scènes jouées en direct. Entre eux, le sommeil de Monsieur LeNoir. Cette page ne contient que ce dont les interprètes ont besoin.",

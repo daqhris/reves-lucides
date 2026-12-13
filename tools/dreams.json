@@ -69,6 +69,31 @@
    "en": "Update the ledger",
    "ar": "تحديث السجل"
   },
+  "nav_don": {
+   "fr": "Faire un don",
+   "en": "Donate",
+   "ar": "تبرّع"
+  },
+  "don1": {
+   "fr": "Faire un don à la SASP-BXL",
+   "en": "Donate to SASP-BXL",
+   "ar": "تبرّع لـ SASP-BXL"
+  },
+  "don2": {
+   "fr": "Objectif de fin d'année : 5 000 € avant le 31 décembre, pour soigner 100 personnes au lieu de 75 (adultes et enfants).",
+   "en": "End-of-year goal: €5,000 before 31 December, to cover care for 100 people instead of 75 (adults and children).",
+   "ar": "هدف نهاية العام: 5000 € قبل 31 ديسمبر، لتغطية علاج 100 شخص بدل 75 (بالغين وأطفال)."
+  },
+  "don3": {
+   "fr": "<strong>IBAN</strong> BE65 5230 8110 3896<br/><strong>BIC</strong> TRIO BE BB<br/><strong>Bénéficiaire</strong> Fondation Marius Jacob<br/><strong>Communication</strong> SASP-BXL",
+   "en": "<strong>IBAN</strong> BE65 5230 8110 3896<br/><strong>BIC</strong> TRIO BE BB<br/><strong>Beneficiary</strong> Fondation Marius Jacob<br/><strong>Reference</strong> SASP-BXL",
+   "ar": "<strong>IBAN</strong> BE65 5230 8110 3896<br/><strong>BIC</strong> TRIO BE BB<br/><strong>المستفيد</strong> Fondation Marius Jacob<br/><strong>البيان</strong> SASP-BXL"
+  },
+  "don4": {
+   "fr": "Soutien régulier : 15 € par mois (180 € par an). Contact : sasp-bxl@bruxxel.org",
+   "en": "Regular support: €15 a month (€180 a year). Contact: sasp-bxl@bruxxel.org",
+   "ar": "دعم منتظم: 15 € شهريًا (180 € سنويًا). للتواصل: sasp-bxl@bruxxel.org"
+  },
   "rv1": {
    "fr": "Les rêves",
    "en": "The dreams",
