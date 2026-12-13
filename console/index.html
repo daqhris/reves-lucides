@@ -20,7 +20,7 @@ li.cue.done{opacity:.4}
 li.cue.now{border-color:var(--acc);background:#1d1a12}
 li.cue.next{border-style:dashed}
 .t{font:600 .95rem ui-monospace,monospace;color:var(--acc)}
-.cut{color:var(--bad);font-weight:700}
+.lt{color:#c9a24a;font-size:.8rem;margin-top:.15rem}
 .note{color:var(--dim);font-size:.85rem}
 button,label.btn{background:#222;color:var(--fg);border:1px solid #444;border-radius:6px;padding:.5rem .8rem;font:inherit;cursor:pointer}
 button:hover,label.btn:hover{border-color:var(--acc)}
@@ -39,9 +39,6 @@ label{display:grid;gap:.2rem;font-size:.85rem;color:var(--dim)}
 #stage{position:fixed;inset:0;background:#000;display:none;z-index:10;align-items:center;justify-content:center}
 #stage.on{display:flex}
 #stage video{max-width:100%;max-height:100%}
-#overlay{position:absolute;left:50%;top:12%;transform:translateX(-50%);background:#f4f4f4;color:#111;border-radius:18px;padding:1rem 1.4rem;min-width:min(22rem,80vw);font:1.3rem system-ui;display:none;box-shadow:0 8px 40px #000a}
-#overlay.on{display:block}
-#overlay small{display:block;color:#666;font-size:.8rem}
 #nn{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:0 0 .8rem}
 #nn div{border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;background:#171717}
 #nn small{display:block;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;font-size:.7rem}
@@ -60,7 +57,7 @@ button.arm{border-color:var(--bad);background:#3a1416;color:#fff}
   <h1><a href="../" style="color:var(--acc);text-decoration:none">←</a> Rêves lucides · operator console (far laptop)</h1>
   <span id="clock">--:--:--</span>
   <span id="drift"></span>
-  <span id="ready" title="Films and sounds chosen">media 0/8</span>
+  <span id="ready" title="Films and sounds chosen">media 0/9</span>
   <span id="warn"></span>
 </header>
 <main>
@@ -82,8 +79,7 @@ button.arm{border-color:var(--bad);background:#3a1416;color:#fff}
     <button id="full">Fullscreen <kbd>F</kbd></button>
   </div>
   <div class="row">
-    <button id="jack">Jackpot flash + sound <kbd>J</kbd></button>
-    <button id="clearov">Clear overlay <kbd>X</kbd></button>
+    <button id="jack">Jackpot video <kbd>J</kbd></button>
   </div>
   <h2>Sound</h2>
   <div class="row">
@@ -93,34 +89,31 @@ button.arm{border-color:var(--bad);background:#3a1416;color:#fff}
   <h2>Media</h2>
   <div id="found" class="note"></div>
   <div id="slots"></div>
-  <h2>Settings</h2>
-  <div class="row">
-    <label>Jackpot text <input id="jackText" value="+ 5 000 €"></label>
-  </div>
-  <p class="note">Planned cut marks (red) and drift show how far the live show is from the run of show.</p>
+  <p class="note">Times are estimates from the show sheet; drift only shows how far the live show is from them. Black (B) and the jackpot (J) need two presses.</p>
 </section>
 </main>
-<div id="stage"><video id="vid" playsinline></video><div id="overlay"></div></div>
-<audio id="amb-a" loop></audio><audio id="vib-a"></audio>
+<div id="stage"><video id="vid" playsinline></video></div>
+<audio id="amb-a" loop></audio>
 <script src="../media/manifest.js"></script>
 <script>
 "use strict";
 // Run of show, minutes from the start (20:30). Update here if the doc changes.
 const START_H=20, START_M=30;
 const CUES=[
- {id:"prologue", at:0,   dur:10, name:"Prologue, bedtime 1", note:"Street sound 1.", amb:"bed1"},
- {id:"film1",    at:10,  dur:11, name:"Film 1 (10'14\")", note:"Plays to the end, then black.", media:"film1", amb:"off"},
- {id:"bed2",     at:21,  dur:3,  name:"Bedtime 2", note:"Street sound 2.", amb:"bed2"},
- {id:"scene1",   at:24,  dur:25, name:"Scene 1", note:"No media."},
- {id:"bed3",     at:49,  dur:3,  name:"Bedtime 3", note:"Street sound 3.", cut:true, amb:"bed3"},
- {id:"film2",    at:52,  dur:11, name:"Film 2 (10'34\")", note:"Plays to the end, then black.", media:"film2", amb:"off"},
- {id:"bed4",     at:63,  dur:10, name:"Bedtime 4", note:"Street sound 4.", amb:"bed4"},
- {id:"scene2",   at:73,  dur:25, name:"Scene 2", note:"No media.", amb:"off"},
- {id:"bed5",     at:98,  dur:6,  name:"Bedtime 5", note:"Street sound 5. Cut mark: ends scene 2 on time.", cut:true, amb:"bed5"},
- {id:"chorus",   at:104, dur:6,  name:"Chorus", note:"No media.", amb:"off"},
- {id:"closing",  at:110, dur:5,  name:"Closing", note:"Street sound 6; jackpot and black by hand (J, B).", amb:"closing"}
+ {id:"bed1",    at:0,   dur:10, name:"Bedtime 1 · prologue", light:"Streetlamp pool", note:"LeNoir rides in on the bike, unrolls the bag, falls asleep with the phone.", amb:"bed1"},
+ {id:"film1",   at:10,  dur:11, name:"Dream I · Film 1, the geek (10'14\")", light:"Smoke, then stage black", note:"Ends on a phone notification (vibration), then black.", media:"film1", amb:"off"},
+ {id:"bed2",    at:21,  dur:3,  name:"Bedtime 2", light:"Lamp pool back slowly", note:"The vibration wakes him; he mutters a few words, murmurs « En jeu ».", amb:"bed2"},
+ {id:"dream2",  at:24,  dur:20, name:"Dream II · Fatou (scripted, FR)", light:"Spotlights; off after Nuru leaves", note:"Nuru (office) enters from the right, then Fatou (visitor). Fatou leaves first, then Nuru.", amb:"off"},
+ {id:"bed3",    at:44,  dur:3,  name:"Bedtime 3", light:"Lamp pool", note:"He turns over.", amb:"bed3"},
+ {id:"film2",   at:47,  dur:11, name:"Dream III · Film 2, painter and cleaner (10'34\")", light:"Smoke, then stage black", note:"Ends on a phone call (ringtone), then black.", media:"film2", amb:"off"},
+ {id:"bed4",    at:58,  dur:10, name:"Bedtime 4 · ID control", light:"Lamp pool", note:"The ringtone wakes him: cue for the federal agent (FBI jacket) to enter from the left.", amb:"bed4"},
+ {id:"dream4",  at:68,  dur:20, name:"Dream IV · the drawn card (improvised)", light:"House lights for the draw; spotlights; off after Mvua leaves", note:"An audience member draws a card; a stage manager reads it on the handheld mic. Mvua (office) enters, then Baobab. Baobab leaves first, then Mvua.", amb:"off"},
+ {id:"bed5",    at:88,  dur:6,  name:"Bedtime 5 · Dégage", light:"Lamp pool", note:"Back in the bag; the Bastogne jacket evicts him (from the left).", amb:"bed5"},
+ {id:"chorus",  at:94,  dur:6,  name:"Chorus", light:"Warm pulse; house lights up with the singing, down with the hum", note:"« Je rêve d'une santé sans-papiers », sung on repeat in French, voices lowering, back into the sleeping bag.", amb:"off"},
+ {id:"closing", at:100, dur:5,  name:"Closing · bedtime 6", light:"Lamp pool, then slow dim to black", note:"He sleeps; press J for the jackpot video (flash, coin shower), scream of joy, back to sleep for good.", amb:"closing"}
 ];
-const SLOTS=[["film1","Film 1 (video, sounds included)"],["film2","Film 2 (video, sounds included)"],["bed1","Street sound, bedtime 1 (audio)"],["bed2","Street sound, bedtime 2 (audio)"],["bed3","Street sound, bedtime 3 (audio)"],["bed4","Street sound, bedtime 4 (audio)"],["bed5","Street sound, bedtime 5 (audio)"],["closing","Street sound, closing (audio)"],["jackpot","Jackpot sound (audio, optional)"]];
+const SLOTS=[["film1","Film 1 (video)"],["film2","Film 2 (video)"],["jackpot","Jackpot (video, 60 s)"],["bed1","Street sound, bedtime 1"],["bed2","Street sound, bedtime 2"],["bed3","Street sound, bedtime 3"],["bed4","Street sound, bedtime 4"],["bed5","Street sound, bedtime 5"],["closing","Street sound, closing"]];
+const VIDEO=new Set(["film1","film2","jackpot"]);
 const $=s=>document.querySelector(s);
 const media={}; // slot -> object URL
 let t0=null, idx=-1, ambOn=false, ambTimer=null;
@@ -135,12 +128,12 @@ function render(){
     const li=document.createElement("li");
     li.className="cue"+(i<idx?" done":"")+(i===idx?" now":"")+(i===idx+1?" next":"");
     const h=Math.floor((START_M+c.at)/60)+START_H,m=(START_M+c.at)%60;
-    li.innerHTML=`<span class="t">${pad(h)}:${pad(m)}</span><div><b>${c.name}</b>${c.cut?' <span class="cut">CUT MARK</span>':""}<div class="note">${c.note}</div></div><span class="note">${c.dur}'</span>`;
+    li.innerHTML=`<span class="t">${pad(h)}:${pad(m)}</span><div><b>${c.name}</b><div class="note">${c.note}</div><div class="lt">Light: ${c.light}</div></div><span class="note">${c.dur}'</span>`;
     ol.appendChild(li);
   });
   const cur=CUES[idx],nx=CUES[idx+1];
   $("#nnowT").textContent=cur?cur.name:(idx<0?"Not started":"");
-  $("#nnowN").textContent=cur?cur.note:"Start the show clock, then GO.";
+  $("#nnowN").textContent=cur?cur.note+" Light: "+cur.light+".":"Start the show clock, then GO.";
   $("#nnextT").textContent=nx?nx.name:"End of show";
   const nowEl=ol.querySelector(".now");if(nowEl&&nowEl.scrollIntoView)nowEl.scrollIntoView({block:"center",behavior:"smooth"});
 }
@@ -157,8 +150,7 @@ function tick(){
     if(next){
       const toNext=(t0+next.at*60000+driftAt)-now.getTime();
       const cd=$("#nnextC");cd.textContent=(toNext<0?"late ":"in ")+fmt(toNext).slice(1);cd.className="cd"+(toNext<0?" late":"");
-      $("#warn").textContent=next.cut&&toNext<90000&&toNext>-5000?`CUT MARK in ${Math.max(0,Math.ceil(toNext/1000))} s`:"";
-    } else $("#warn").textContent="";
+    }
   }
 }
 let driftAt=0;
@@ -182,18 +174,13 @@ function playFilm(c){
   const url=media[c.media];
   if(!url){$("#warn").textContent="No file chosen for "+c.media;return}
   const v=$("#vid");$("#stage").classList.add("on");
-  v.src=url;v.currentTime=0;v.play();
+  v.src=url;v.currentTime=0;v.play().catch(()=>{});
   v.onended=()=>black();
 }
 function stopFilm(){const v=$("#vid");v.pause();v.onended=null}
 function showStage(on){$("#stage").classList.toggle("on",on)}
-function black(){stopFilm();$("#vid").removeAttribute("src");$("#vid").load();overlay(null);showStage(true)}
-function overlay(html){const o=$("#overlay");if(html){o.innerHTML=html;o.classList.add("on")}else o.classList.remove("on")}
-function jackpot(){
-  const a=$("#vib-a");if(media.jackpot){a.src=media.jackpot;a.currentTime=0;a.play()}
-  overlay(`<small>Paiement reçu</small>${esc($("#jackText").value)}`);
-  setTimeout(()=>overlay(null),4000);
-}
+function black(){stopFilm();$("#vid").removeAttribute("src");$("#vid").load();showStage(true)}
+function jackpot(){playFilm({media:"jackpot"})}
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let curAmb=null;
 function ambient(on,key,fade){
@@ -201,17 +188,17 @@ function ambient(on,key,fade){
   if(on===true&&typeof key==="string"){curAmb=key}
   if(on===true){const k=curAmb||"bed1",u=media[k];if(!u){$("#warn").textContent="No street sound chosen for "+k;return}
     clearInterval(ambTimer);if(a.dataset.s!==u){a.pause();a.src=u;a.dataset.s=u}
-    a.volume=0;a.play();ambOn=true;
+    a.volume=0;a.play().catch(()=>{});ambOn=true;
     ambTimer=setInterval(()=>{a.volume=Math.min(1,a.volume+.05);if(a.volume>=1)clearInterval(ambTimer)},200);}
   else{clearInterval(ambTimer);ambOn=false;
     ambTimer=setInterval(()=>{a.volume=Math.max(0,a.volume-.05);if(a.volume<=0){a.pause();clearInterval(ambTimer)}},key===true||fade?150:300);}
 }
 const M=window.MEDIA||{films:[],sounds:[]};
-const EXPECT={film1:614,film2:634};
+const EXPECT={film1:614,film2:634,jackpot:60};
 const mmss=s=>Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0");
 const mediaUrl=(isFilm,n)=>"../media/"+(isFilm?"films/":"sounds/")+encodeURIComponent(n);
 function setMedia(k,u,name){
-  const st=$("#st-"+k),isFilm=k.startsWith("film");
+  const st=$("#st-"+k),isFilm=VIDEO.has(k);
   st.className="st";st.textContent="loading…";delete media[k];updateReady();
   const el=document.createElement(isFilm?"video":"audio");el.preload="metadata";
   el.onloadedmetadata=()=>{media[k]=u;const d=el.duration;let msg=name+" · "+mmss(d);
@@ -223,13 +210,13 @@ function setMedia(k,u,name){
 let pv=null,pvK=null;
 function preview(k){
   if(pv){pv.pause();pv=null;if(pvK===k){pvK=null;return}}
-  if(!media[k])return;pv=new Audio(media[k]);pv.play();pvK=k;
+  if(!media[k])return;pv=new Audio(media[k]);pv.play().catch(()=>{});pvK=k;
 }
 function mountSlots(){
   const box=$("#slots");let fi=0,si=0;
   $("#found").textContent=(M.films.length||M.sounds.length)?("Found in media/: "+M.films.length+" film(s), "+M.sounds.length+" sound(s)."):"No files found in media/. Copy them there and run tools\\make-manifest.bat, or choose files below.";
   SLOTS.forEach(([k,label])=>{
-    const isFilm=k.startsWith("film"),list=isFilm?M.films:M.sounds;
+    const isFilm=VIDEO.has(k),list=isFilm?M.films:M.sounds;
     const row=document.createElement("div");row.className="slot";
     row.innerHTML=`<span>${label}</span><span class="st" id="st-${k}">none</span>`;
     const sel=document.createElement("select");sel.innerHTML='<option value="">— none —</option>'+list.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join("");
@@ -260,7 +247,6 @@ const doBlack=arm("#black",black),doJack=arm("#jack",jackpot);
 $("#black").onclick=doBlack;
 $("#full").onclick=()=>document.documentElement.requestFullscreen?.();
 $("#jack").onclick=doJack;
-$("#clearov").onclick=()=>overlay(null);
 $("#amb").onclick=()=>ambient(!ambOn);
 $("#ambdown").onclick=()=>ambient(false,true,true);
 document.addEventListener("keydown",e=>{
@@ -271,12 +257,11 @@ document.addEventListener("keydown",e=>{
   else if(k==="b")doBlack();
   else if(k==="f")$("#full").click();
   else if(k==="j")doJack();
-  else if(k==="x")overlay(null);
   else if(k==="a")ambient(!ambOn);
   else if(k==="d")ambient(false,true,true);
   else if(e.key==="Escape")showStage(false);
 });
-function updateReady(){const req=SLOTS.filter(([k])=>k!=="jackpot"),n=req.filter(([k])=>media[k]).length,r=$("#ready");r.textContent="media "+n+"/"+req.length;r.className=n===req.length?"ok":""}
+function updateReady(){const req=SLOTS,n=req.filter(([k])=>media[k]).length,r=$("#ready");r.textContent="media "+n+"/"+req.length;r.className=n===req.length?"ok":""}
 try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{})}catch(e){}
 document.addEventListener("visibilitychange",()=>{try{if(!document.hidden&&navigator.wakeLock)navigator.wakeLock.request("screen").catch(()=>{})}catch(e){}});
 mountSlots();updateReady();render();setInterval(tick,500);tick();
