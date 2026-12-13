@@ -121,6 +121,15 @@ cmd.find(class_="role-title")["data-i18n"] = "rv21"
 rv.append(cmd)
 rv.append(tag("p", key="rv25", text="x", style="font-size:13px;color:var(--gray);margin-top:14px;font-style:italic"))
 s.find(id="scenes").insert_before(rv)
+# donations tab: the end-of-year call for SASP-BXL (image in ../archive/)
+dn = tag("section", "section", role="tabpanel", id="don")
+dn.append(tag("h2", key="don1", text="x"))
+dn.append(tag("p", key="don2", text="x", style="font-size:16px;margin:0 0 14px"))
+im = tag("img", src="../archive/qa-screen-sasp-bxl-donations.png", alt="Don de Noël · SASP-BXL", style="width:100%;max-width:960px;height:auto;border-radius:10px;display:block;margin:0 0 16px")
+dn.append(im)
+acct = tag("p", key="don3", text="x", style="font-size:16px;line-height:1.7;margin:0 0 10px"); acct["data-i18n-mode"] = "html"; dn.append(acct)
+dn.append(tag("p", key="don4", text="x", style="font-size:14px;color:var(--gray)"))
+s.find(id="charte").insert_after(dn)
 
 # 3c. update texts to the December 2026 rules (REINE) and charter: tools/reine_patch.json
 import html as _html, os
@@ -138,13 +147,14 @@ for key, tr in PATCH.items():
 
 # 4. navigation: four tabs, scenes first
 nav = s.find(id="nav")
-keep = {"reves": None, "scenes": None, "personnages": None, "evenements": None, "charte": None}
+keep = {"reves": None, "scenes": None, "personnages": None, "evenements": None, "charte": None, "don": None}
 btns = {b["data-target"]: b for b in nav.find_all("button")}
 nb = s.new_tag("button", attrs={"class": "nav-btn", "data-target": "reves", "onclick": "show('reves')", "role": "tab", "data-i18n": "nav_rv"}); nb.string = "Les rêves"; nav.append(nb); btns["reves"] = nb
+db = s.new_tag("button", attrs={"class": "nav-btn", "data-target": "don", "onclick": "show('don')", "role": "tab", "data-i18n": "nav_don"}); db.string = "Faire un don"; nav.append(db); btns["don"] = db
 for t, b in btns.items():
     if t not in keep:
         b.decompose()
-order = ["reves", "scenes", "personnages", "evenements", "charte"]
+order = ["reves", "scenes", "personnages", "evenements", "charte", "don"]
 for t in order:
     nav.append(btns[t].extract())
 for t, b in btns.items():
@@ -159,7 +169,7 @@ for sec in s.find_all("section", class_="section"):
 # order sections like the tabs
 body_secs = {sec["id"]: sec for sec in s.find_all("section", class_="section")}
 anchor = body_secs["reves"]
-for t in ["scenes", "personnages", "evenements", "charte"]:
+for t in ["scenes", "personnages", "evenements", "charte", "don"]:
     anchor.insert_after(body_secs[t].extract())
     anchor = body_secs[t]
 

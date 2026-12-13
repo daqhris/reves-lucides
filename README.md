@@ -32,9 +32,9 @@ Fonts load from Google Fonts when online and fall back to system fonts offline.
 ## Archive (after 9 December 2026)
 - `archive/show-sheet-en.md` and `archive/conduite-fr.md`: the timed show sheet shared by the performers and the Kaaistudios technical team, with one-page PDFs.
 - `archive/jackpot-dream-don-de-noel.mp4`: the 60 s closing video (coin-shower sound built in).
-- `archive/qa-screen-sasp-bxl-donations.png`: the image shown behind the after-show talk.
+- `archive/qa-screen-sasp-bxl-donations.png`: the donations image for SASP-BXL (Christmas goal), also shown in the onstage page's "Faire un don" tab.
 
-On the night, English served as the shared language and there were no Dutch surtitles. The venue ran films and sounds from its own control room, so the operator console was not used; it stays here as a reusable tool. The card drawn by the audience was n°3, the journalist.
+On the night, English served as the shared language. The venue ran films and sounds from its own control room, so the operator console was not used; it stays here as a reusable tool. The card drawn by the audience was n°3, the journalist. The full performance was filmed; the recording will be published after editing.
 
 ## Not built yet
 - Surtitle stepper for the spoken parts (films carry their subtitles).
